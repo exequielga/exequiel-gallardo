@@ -5,3 +5,5 @@
 *.webp binary
 *.png binary
 *.webm binary
+*.avif binary
+*.jpg binary

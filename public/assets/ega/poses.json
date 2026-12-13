@@ -7,12 +7,12 @@
       "x": 0,
       "y": 0,
       "bounds": [
-        58,
+        64,
         14,
-        246,
+        256,
         289
       ],
-      "durationMs": null,
+      "durationMs": 74,
       "distance": 3.125,
       "orientation": "lateral"
     },
@@ -22,12 +22,12 @@
       "x": 300,
       "y": 0,
       "bounds": [
-        88,
+        87,
         16,
-        196,
+        192,
         289
       ],
-      "durationMs": null,
+      "durationMs": 74,
       "distance": 3.125,
       "orientation": "lateral"
     },
@@ -37,12 +37,12 @@
       "x": 600,
       "y": 0,
       "bounds": [
-        103,
+        107,
         13,
-        182,
+        187,
         289
       ],
-      "durationMs": null,
+      "durationMs": 74,
       "distance": 3.125,
       "orientation": "lateral"
     },
@@ -52,12 +52,12 @@
       "x": 900,
       "y": 0,
       "bounds": [
-        99,
+        95,
         10,
-        199,
+        208,
         289
       ],
-      "durationMs": null,
+      "durationMs": 74,
       "distance": 3.125,
       "orientation": "lateral"
     },
@@ -67,12 +67,12 @@
       "x": 0,
       "y": 300,
       "bounds": [
-        53,
+        61,
         14,
-        253,
+        258,
         289
       ],
-      "durationMs": null,
+      "durationMs": 74,
       "distance": 3.125,
       "orientation": "lateral"
     },
@@ -82,12 +82,12 @@
       "x": 300,
       "y": 300,
       "bounds": [
-        89,
+        85,
         16,
-        192,
+        204,
         289
       ],
-      "durationMs": null,
+      "durationMs": 74,
       "distance": 3.125,
       "orientation": "lateral"
     },
@@ -97,12 +97,12 @@
       "x": 600,
       "y": 300,
       "bounds": [
-        101,
+        108,
         13,
-        181,
+        187,
         289
       ],
-      "durationMs": null,
+      "durationMs": 74,
       "distance": 3.125,
       "orientation": "lateral"
     },
@@ -112,12 +112,12 @@
       "x": 900,
       "y": 300,
       "bounds": [
-        92,
+        94,
         10,
-        203,
+        222,
         289
       ],
-      "durationMs": null,
+      "durationMs": 74,
       "distance": 3.125,
       "orientation": "lateral"
     },
@@ -127,9 +127,9 @@
       "x": 0,
       "y": 600,
       "bounds": [
-        87,
+        97,
         10,
-        199,
+        203,
         289
       ],
       "durationMs": 1800,
@@ -142,9 +142,9 @@
       "x": 300,
       "y": 600,
       "bounds": [
-        87,
+        100,
         10,
-        198,
+        204,
         289
       ],
       "durationMs": 900,
@@ -157,9 +157,9 @@
       "x": 600,
       "y": 600,
       "bounds": [
-        87,
+        98,
         10,
-        199,
+        204,
         289
       ],
       "durationMs": 110,
@@ -172,9 +172,9 @@
       "x": 900,
       "y": 600,
       "bounds": [
-        87,
+        95,
         10,
-        198,
+        203,
         289
       ],
       "durationMs": 1600,
@@ -187,9 +187,9 @@
       "x": 0,
       "y": 900,
       "bounds": [
-        90,
+        94,
         10,
-        209,
+        208,
         289
       ],
       "durationMs": 90,
@@ -202,9 +202,9 @@
       "x": 300,
       "y": 900,
       "bounds": [
-        89,
+        91,
         10,
-        206,
+        209,
         289
       ],
       "durationMs": 100,
@@ -217,7 +217,7 @@
       "x": 600,
       "y": 900,
       "bounds": [
-        88,
+        93,
         10,
         261,
         289
@@ -232,714 +232,9 @@
       "x": 900,
       "y": 900,
       "bounds": [
-        95,
-        10,
-        223,
-        289
-      ],
-      "durationMs": 160,
-      "distance": 0,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 2,
-      "frame": 0,
-      "x": 0,
-      "y": 0,
-      "bounds": [
-        57,
-        14,
-        244,
-        289
-      ],
-      "durationMs": null,
-      "distance": 3.125,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 2,
-      "frame": 1,
-      "x": 300,
-      "y": 0,
-      "bounds": [
-        88,
-        16,
-        195,
-        289
-      ],
-      "durationMs": null,
-      "distance": 3.125,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 2,
-      "frame": 2,
-      "x": 600,
-      "y": 0,
-      "bounds": [
-        103,
-        13,
-        180,
-        289
-      ],
-      "durationMs": null,
-      "distance": 3.125,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 2,
-      "frame": 3,
-      "x": 900,
-      "y": 0,
-      "bounds": [
-        101,
-        10,
-        199,
-        289
-      ],
-      "durationMs": null,
-      "distance": 3.125,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 2,
-      "frame": 4,
-      "x": 0,
-      "y": 300,
-      "bounds": [
-        54,
-        14,
-        251,
-        289
-      ],
-      "durationMs": null,
-      "distance": 3.125,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 2,
-      "frame": 5,
-      "x": 300,
-      "y": 300,
-      "bounds": [
-        89,
-        16,
-        191,
-        289
-      ],
-      "durationMs": null,
-      "distance": 3.125,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 2,
-      "frame": 6,
-      "x": 600,
-      "y": 300,
-      "bounds": [
-        101,
-        13,
-        180,
-        289
-      ],
-      "durationMs": null,
-      "distance": 3.125,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 2,
-      "frame": 7,
-      "x": 900,
-      "y": 300,
-      "bounds": [
-        95,
-        10,
-        202,
-        289
-      ],
-      "durationMs": null,
-      "distance": 3.125,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 2,
-      "frame": 8,
-      "x": 0,
-      "y": 600,
-      "bounds": [
-        89,
-        10,
-        199,
-        289
-      ],
-      "durationMs": 1800,
-      "distance": 0,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 2,
-      "frame": 9,
-      "x": 300,
-      "y": 600,
-      "bounds": [
-        90,
-        10,
-        198,
-        289
-      ],
-      "durationMs": 900,
-      "distance": 0,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 2,
-      "frame": 10,
-      "x": 600,
-      "y": 600,
-      "bounds": [
-        91,
-        10,
-        198,
-        289
-      ],
-      "durationMs": 110,
-      "distance": 0,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 2,
-      "frame": 11,
-      "x": 900,
-      "y": 600,
-      "bounds": [
-        90,
-        10,
-        197,
-        289
-      ],
-      "durationMs": 1600,
-      "distance": 0,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 2,
-      "frame": 12,
-      "x": 0,
-      "y": 900,
-      "bounds": [
-        93,
-        10,
-        203,
-        289
-      ],
-      "durationMs": 90,
-      "distance": 0,
-      "orientation": "frente"
-    },
-    {
-      "stage": 2,
-      "frame": 13,
-      "x": 300,
-      "y": 900,
-      "bounds": [
-        95,
-        10,
-        205,
-        289
-      ],
-      "durationMs": 100,
-      "distance": 0,
-      "orientation": "espalda"
-    },
-    {
-      "stage": 2,
-      "frame": 14,
-      "x": 600,
-      "y": 900,
-      "bounds": [
-        93,
-        10,
-        260,
-        289
-      ],
-      "durationMs": 160,
-      "distance": 0,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 2,
-      "frame": 15,
-      "x": 900,
-      "y": 900,
-      "bounds": [
-        99,
-        10,
-        222,
-        289
-      ],
-      "durationMs": 160,
-      "distance": 0,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 3,
-      "frame": 0,
-      "x": 0,
-      "y": 0,
-      "bounds": [
-        58,
-        14,
-        248,
-        289
-      ],
-      "durationMs": null,
-      "distance": 3.125,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 3,
-      "frame": 1,
-      "x": 300,
-      "y": 0,
-      "bounds": [
-        88,
-        16,
-        198,
-        289
-      ],
-      "durationMs": null,
-      "distance": 3.125,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 3,
-      "frame": 2,
-      "x": 600,
-      "y": 0,
-      "bounds": [
-        102,
-        13,
-        181,
-        289
-      ],
-      "durationMs": null,
-      "distance": 3.125,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 3,
-      "frame": 3,
-      "x": 900,
-      "y": 0,
-      "bounds": [
-        101,
-        10,
-        200,
-        289
-      ],
-      "durationMs": null,
-      "distance": 3.125,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 3,
-      "frame": 4,
-      "x": 0,
-      "y": 300,
-      "bounds": [
-        54,
-        14,
-        256,
-        289
-      ],
-      "durationMs": null,
-      "distance": 3.125,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 3,
-      "frame": 5,
-      "x": 300,
-      "y": 300,
-      "bounds": [
-        88,
-        16,
-        193,
-        289
-      ],
-      "durationMs": null,
-      "distance": 3.125,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 3,
-      "frame": 6,
-      "x": 600,
-      "y": 300,
-      "bounds": [
-        102,
-        13,
-        181,
-        289
-      ],
-      "durationMs": null,
-      "distance": 3.125,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 3,
-      "frame": 7,
-      "x": 900,
-      "y": 300,
-      "bounds": [
-        95,
-        10,
-        207,
-        289
-      ],
-      "durationMs": null,
-      "distance": 3.125,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 3,
-      "frame": 8,
-      "x": 0,
-      "y": 600,
-      "bounds": [
-        87,
-        10,
-        199,
-        289
-      ],
-      "durationMs": 1800,
-      "distance": 0,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 3,
-      "frame": 9,
-      "x": 300,
-      "y": 600,
-      "bounds": [
-        89,
-        10,
-        199,
-        289
-      ],
-      "durationMs": 900,
-      "distance": 0,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 3,
-      "frame": 10,
-      "x": 600,
-      "y": 600,
-      "bounds": [
-        88,
-        10,
-        200,
-        289
-      ],
-      "durationMs": 110,
-      "distance": 0,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 3,
-      "frame": 11,
-      "x": 900,
-      "y": 600,
-      "bounds": [
-        88,
-        10,
-        198,
-        289
-      ],
-      "durationMs": 1600,
-      "distance": 0,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 3,
-      "frame": 12,
-      "x": 0,
-      "y": 900,
-      "bounds": [
-        92,
-        10,
-        207,
-        289
-      ],
-      "durationMs": 90,
-      "distance": 0,
-      "orientation": "frente"
-    },
-    {
-      "stage": 3,
-      "frame": 13,
-      "x": 300,
-      "y": 900,
-      "bounds": [
-        93,
-        10,
-        204,
-        289
-      ],
-      "durationMs": 100,
-      "distance": 0,
-      "orientation": "espalda"
-    },
-    {
-      "stage": 3,
-      "frame": 14,
-      "x": 600,
-      "y": 900,
-      "bounds": [
-        90,
-        10,
-        260,
-        289
-      ],
-      "durationMs": 160,
-      "distance": 0,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 3,
-      "frame": 15,
-      "x": 900,
-      "y": 900,
-      "bounds": [
-        95,
-        10,
-        222,
-        289
-      ],
-      "durationMs": 160,
-      "distance": 0,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 4,
-      "frame": 0,
-      "x": 0,
-      "y": 0,
-      "bounds": [
-        59,
-        14,
-        247,
-        289
-      ],
-      "durationMs": null,
-      "distance": 3.125,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 4,
-      "frame": 1,
-      "x": 300,
-      "y": 0,
-      "bounds": [
-        88,
-        16,
-        199,
-        289
-      ],
-      "durationMs": null,
-      "distance": 3.125,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 4,
-      "frame": 2,
-      "x": 600,
-      "y": 0,
-      "bounds": [
-        103,
-        13,
-        181,
-        289
-      ],
-      "durationMs": null,
-      "distance": 3.125,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 4,
-      "frame": 3,
-      "x": 900,
-      "y": 0,
-      "bounds": [
         102,
         10,
-        201,
-        289
-      ],
-      "durationMs": null,
-      "distance": 3.125,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 4,
-      "frame": 4,
-      "x": 0,
-      "y": 300,
-      "bounds": [
-        53,
-        14,
-        253,
-        289
-      ],
-      "durationMs": null,
-      "distance": 3.125,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 4,
-      "frame": 5,
-      "x": 300,
-      "y": 300,
-      "bounds": [
-        91,
-        16,
-        193,
-        289
-      ],
-      "durationMs": null,
-      "distance": 3.125,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 4,
-      "frame": 6,
-      "x": 600,
-      "y": 300,
-      "bounds": [
-        102,
-        13,
-        181,
-        289
-      ],
-      "durationMs": null,
-      "distance": 3.125,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 4,
-      "frame": 7,
-      "x": 900,
-      "y": 300,
-      "bounds": [
-        95,
-        10,
-        206,
-        289
-      ],
-      "durationMs": null,
-      "distance": 3.125,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 4,
-      "frame": 8,
-      "x": 0,
-      "y": 600,
-      "bounds": [
-        89,
-        10,
-        202,
-        289
-      ],
-      "durationMs": 1800,
-      "distance": 0,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 4,
-      "frame": 9,
-      "x": 300,
-      "y": 600,
-      "bounds": [
-        90,
-        10,
-        201,
-        289
-      ],
-      "durationMs": 900,
-      "distance": 0,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 4,
-      "frame": 10,
-      "x": 600,
-      "y": 600,
-      "bounds": [
-        90,
-        10,
-        201,
-        289
-      ],
-      "durationMs": 110,
-      "distance": 0,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 4,
-      "frame": 11,
-      "x": 900,
-      "y": 600,
-      "bounds": [
-        89,
-        10,
-        201,
-        289
-      ],
-      "durationMs": 1600,
-      "distance": 0,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 4,
-      "frame": 12,
-      "x": 0,
-      "y": 900,
-      "bounds": [
-        94,
-        10,
-        205,
-        289
-      ],
-      "durationMs": 90,
-      "distance": 0,
-      "orientation": "frente"
-    },
-    {
-      "stage": 4,
-      "frame": 13,
-      "x": 300,
-      "y": 900,
-      "bounds": [
-        96,
-        10,
-        205,
-        289
-      ],
-      "durationMs": 100,
-      "distance": 0,
-      "orientation": "espalda"
-    },
-    {
-      "stage": 4,
-      "frame": 14,
-      "x": 600,
-      "y": 900,
-      "bounds": [
-        91,
-        10,
-        262,
+        233,
         289
       ],
       "durationMs": 160,
@@ -947,32 +242,737 @@
       "orientation": "lateral"
     },
     {
-      "stage": 4,
-      "frame": 15,
-      "x": 900,
-      "y": 900,
-      "bounds": [
-        97,
-        10,
-        222,
-        289
-      ],
-      "durationMs": 160,
-      "distance": 0,
-      "orientation": "lateral"
-    },
-    {
-      "stage": 5,
+      "stage": 2,
       "frame": 0,
       "x": 0,
       "y": 0,
       "bounds": [
         56,
         14,
-        250,
+        249,
         289
       ],
-      "durationMs": null,
+      "durationMs": 74,
+      "distance": 3.125,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 2,
+      "frame": 1,
+      "x": 300,
+      "y": 0,
+      "bounds": [
+        86,
+        16,
+        188,
+        289
+      ],
+      "durationMs": 74,
+      "distance": 3.125,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 2,
+      "frame": 2,
+      "x": 600,
+      "y": 0,
+      "bounds": [
+        112,
+        13,
+        187,
+        289
+      ],
+      "durationMs": 74,
+      "distance": 3.125,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 2,
+      "frame": 3,
+      "x": 900,
+      "y": 0,
+      "bounds": [
+        96,
+        10,
+        204,
+        289
+      ],
+      "durationMs": 74,
+      "distance": 3.125,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 2,
+      "frame": 4,
+      "x": 0,
+      "y": 300,
+      "bounds": [
+        53,
+        14,
+        252,
+        289
+      ],
+      "durationMs": 74,
+      "distance": 3.125,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 2,
+      "frame": 5,
+      "x": 300,
+      "y": 300,
+      "bounds": [
+        90,
+        16,
+        198,
+        289
+      ],
+      "durationMs": 74,
+      "distance": 3.125,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 2,
+      "frame": 6,
+      "x": 600,
+      "y": 300,
+      "bounds": [
+        108,
+        13,
+        185,
+        289
+      ],
+      "durationMs": 74,
+      "distance": 3.125,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 2,
+      "frame": 7,
+      "x": 900,
+      "y": 300,
+      "bounds": [
+        87,
+        10,
+        217,
+        289
+      ],
+      "durationMs": 74,
+      "distance": 3.125,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 2,
+      "frame": 8,
+      "x": 0,
+      "y": 600,
+      "bounds": [
+        100,
+        10,
+        204,
+        289
+      ],
+      "durationMs": 1800,
+      "distance": 0,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 2,
+      "frame": 9,
+      "x": 300,
+      "y": 600,
+      "bounds": [
+        100,
+        10,
+        205,
+        289
+      ],
+      "durationMs": 900,
+      "distance": 0,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 2,
+      "frame": 10,
+      "x": 600,
+      "y": 600,
+      "bounds": [
+        99,
+        10,
+        203,
+        289
+      ],
+      "durationMs": 110,
+      "distance": 0,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 2,
+      "frame": 11,
+      "x": 900,
+      "y": 600,
+      "bounds": [
+        99,
+        10,
+        203,
+        289
+      ],
+      "durationMs": 1600,
+      "distance": 0,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 2,
+      "frame": 12,
+      "x": 0,
+      "y": 900,
+      "bounds": [
+        94,
+        10,
+        206,
+        289
+      ],
+      "durationMs": 90,
+      "distance": 0,
+      "orientation": "frente"
+    },
+    {
+      "stage": 2,
+      "frame": 13,
+      "x": 300,
+      "y": 900,
+      "bounds": [
+        94,
+        10,
+        206,
+        289
+      ],
+      "durationMs": 100,
+      "distance": 0,
+      "orientation": "espalda"
+    },
+    {
+      "stage": 2,
+      "frame": 14,
+      "x": 600,
+      "y": 900,
+      "bounds": [
+        95,
+        10,
+        266,
+        289
+      ],
+      "durationMs": 160,
+      "distance": 0,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 2,
+      "frame": 15,
+      "x": 900,
+      "y": 900,
+      "bounds": [
+        100,
+        10,
+        231,
+        289
+      ],
+      "durationMs": 160,
+      "distance": 0,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 3,
+      "frame": 0,
+      "x": 0,
+      "y": 0,
+      "bounds": [
+        61,
+        14,
+        252,
+        289
+      ],
+      "durationMs": 74,
+      "distance": 3.125,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 3,
+      "frame": 1,
+      "x": 300,
+      "y": 0,
+      "bounds": [
+        84,
+        16,
+        188,
+        289
+      ],
+      "durationMs": 74,
+      "distance": 3.125,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 3,
+      "frame": 2,
+      "x": 600,
+      "y": 0,
+      "bounds": [
+        105,
+        13,
+        185,
+        289
+      ],
+      "durationMs": 74,
+      "distance": 3.125,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 3,
+      "frame": 3,
+      "x": 900,
+      "y": 0,
+      "bounds": [
+        90,
+        10,
+        200,
+        289
+      ],
+      "durationMs": 74,
+      "distance": 3.125,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 3,
+      "frame": 4,
+      "x": 0,
+      "y": 300,
+      "bounds": [
+        54,
+        14,
+        253,
+        289
+      ],
+      "durationMs": 74,
+      "distance": 3.125,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 3,
+      "frame": 5,
+      "x": 300,
+      "y": 300,
+      "bounds": [
+        85,
+        16,
+        198,
+        289
+      ],
+      "durationMs": 74,
+      "distance": 3.125,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 3,
+      "frame": 6,
+      "x": 600,
+      "y": 300,
+      "bounds": [
+        98,
+        13,
+        185,
+        289
+      ],
+      "durationMs": 74,
+      "distance": 3.125,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 3,
+      "frame": 7,
+      "x": 900,
+      "y": 300,
+      "bounds": [
+        87,
+        10,
+        217,
+        289
+      ],
+      "durationMs": 74,
+      "distance": 3.125,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 3,
+      "frame": 8,
+      "x": 0,
+      "y": 600,
+      "bounds": [
+        96,
+        10,
+        206,
+        289
+      ],
+      "durationMs": 1800,
+      "distance": 0,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 3,
+      "frame": 9,
+      "x": 300,
+      "y": 600,
+      "bounds": [
+        97,
+        10,
+        206,
+        289
+      ],
+      "durationMs": 900,
+      "distance": 0,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 3,
+      "frame": 10,
+      "x": 600,
+      "y": 600,
+      "bounds": [
+        95,
+        10,
+        205,
+        289
+      ],
+      "durationMs": 110,
+      "distance": 0,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 3,
+      "frame": 11,
+      "x": 900,
+      "y": 600,
+      "bounds": [
+        94,
+        10,
+        205,
+        289
+      ],
+      "durationMs": 1600,
+      "distance": 0,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 3,
+      "frame": 12,
+      "x": 0,
+      "y": 900,
+      "bounds": [
+        90,
+        10,
+        210,
+        289
+      ],
+      "durationMs": 90,
+      "distance": 0,
+      "orientation": "frente"
+    },
+    {
+      "stage": 3,
+      "frame": 13,
+      "x": 300,
+      "y": 900,
+      "bounds": [
+        89,
+        10,
+        210,
+        289
+      ],
+      "durationMs": 100,
+      "distance": 0,
+      "orientation": "espalda"
+    },
+    {
+      "stage": 3,
+      "frame": 14,
+      "x": 600,
+      "y": 900,
+      "bounds": [
+        91,
+        10,
+        263,
+        289
+      ],
+      "durationMs": 160,
+      "distance": 0,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 3,
+      "frame": 15,
+      "x": 900,
+      "y": 900,
+      "bounds": [
+        97,
+        10,
+        234,
+        289
+      ],
+      "durationMs": 160,
+      "distance": 0,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 4,
+      "frame": 0,
+      "x": 0,
+      "y": 0,
+      "bounds": [
+        53,
+        14,
+        247,
+        289
+      ],
+      "durationMs": 74,
+      "distance": 3.125,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 4,
+      "frame": 1,
+      "x": 300,
+      "y": 0,
+      "bounds": [
+        88,
+        16,
+        193,
+        289
+      ],
+      "durationMs": 74,
+      "distance": 3.125,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 4,
+      "frame": 2,
+      "x": 600,
+      "y": 0,
+      "bounds": [
+        110,
+        13,
+        191,
+        289
+      ],
+      "durationMs": 74,
+      "distance": 3.125,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 4,
+      "frame": 3,
+      "x": 900,
+      "y": 0,
+      "bounds": [
+        98,
+        10,
+        218,
+        289
+      ],
+      "durationMs": 74,
+      "distance": 3.125,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 4,
+      "frame": 4,
+      "x": 0,
+      "y": 300,
+      "bounds": [
+        56,
+        14,
+        254,
+        289
+      ],
+      "durationMs": 74,
+      "distance": 3.125,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 4,
+      "frame": 5,
+      "x": 300,
+      "y": 300,
+      "bounds": [
+        87,
+        16,
+        202,
+        289
+      ],
+      "durationMs": 74,
+      "distance": 3.125,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 4,
+      "frame": 6,
+      "x": 600,
+      "y": 300,
+      "bounds": [
+        108,
+        13,
+        186,
+        289
+      ],
+      "durationMs": 74,
+      "distance": 3.125,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 4,
+      "frame": 7,
+      "x": 900,
+      "y": 300,
+      "bounds": [
+        89,
+        10,
+        223,
+        289
+      ],
+      "durationMs": 74,
+      "distance": 3.125,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 4,
+      "frame": 8,
+      "x": 0,
+      "y": 600,
+      "bounds": [
+        97,
+        10,
+        206,
+        289
+      ],
+      "durationMs": 1800,
+      "distance": 0,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 4,
+      "frame": 9,
+      "x": 300,
+      "y": 600,
+      "bounds": [
+        97,
+        10,
+        206,
+        289
+      ],
+      "durationMs": 900,
+      "distance": 0,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 4,
+      "frame": 10,
+      "x": 600,
+      "y": 600,
+      "bounds": [
+        95,
+        10,
+        206,
+        289
+      ],
+      "durationMs": 110,
+      "distance": 0,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 4,
+      "frame": 11,
+      "x": 900,
+      "y": 600,
+      "bounds": [
+        93,
+        10,
+        205,
+        289
+      ],
+      "durationMs": 1600,
+      "distance": 0,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 4,
+      "frame": 12,
+      "x": 0,
+      "y": 900,
+      "bounds": [
+        91,
+        10,
+        211,
+        289
+      ],
+      "durationMs": 90,
+      "distance": 0,
+      "orientation": "frente"
+    },
+    {
+      "stage": 4,
+      "frame": 13,
+      "x": 300,
+      "y": 900,
+      "bounds": [
+        89,
+        10,
+        210,
+        289
+      ],
+      "durationMs": 100,
+      "distance": 0,
+      "orientation": "espalda"
+    },
+    {
+      "stage": 4,
+      "frame": 14,
+      "x": 600,
+      "y": 900,
+      "bounds": [
+        95,
+        10,
+        266,
+        289
+      ],
+      "durationMs": 160,
+      "distance": 0,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 4,
+      "frame": 15,
+      "x": 900,
+      "y": 900,
+      "bounds": [
+        98,
+        10,
+        233,
+        289
+      ],
+      "durationMs": 160,
+      "distance": 0,
+      "orientation": "lateral"
+    },
+    {
+      "stage": 5,
+      "frame": 0,
+      "x": 0,
+      "y": 0,
+      "bounds": [
+        57,
+        14,
+        249,
+        289
+      ],
+      "durationMs": 74,
       "distance": 3.125,
       "orientation": "lateral"
     },
@@ -982,12 +982,12 @@
       "x": 300,
       "y": 0,
       "bounds": [
-        87,
+        85,
         16,
-        189,
+        186,
         289
       ],
-      "durationMs": null,
+      "durationMs": 74,
       "distance": 3.125,
       "orientation": "lateral"
     },
@@ -997,12 +997,12 @@
       "x": 600,
       "y": 0,
       "bounds": [
-        110,
+        111,
         13,
-        184,
+        186,
         289
       ],
-      "durationMs": null,
+      "durationMs": 74,
       "distance": 3.125,
       "orientation": "lateral"
     },
@@ -1012,12 +1012,12 @@
       "x": 900,
       "y": 0,
       "bounds": [
-        97,
+        95,
         10,
-        201,
+        202,
         289
       ],
-      "durationMs": null,
+      "durationMs": 74,
       "distance": 3.125,
       "orientation": "lateral"
     },
@@ -1027,12 +1027,12 @@
       "x": 0,
       "y": 300,
       "bounds": [
-        53,
+        54,
         14,
         250,
         289
       ],
-      "durationMs": null,
+      "durationMs": 74,
       "distance": 3.125,
       "orientation": "lateral"
     },
@@ -1042,12 +1042,12 @@
       "x": 300,
       "y": 300,
       "bounds": [
-        90,
+        88,
         16,
-        196,
+        197,
         289
       ],
-      "durationMs": null,
+      "durationMs": 74,
       "distance": 3.125,
       "orientation": "lateral"
     },
@@ -1062,7 +1062,7 @@
         184,
         289
       ],
-      "durationMs": null,
+      "durationMs": 74,
       "distance": 3.125,
       "orientation": "lateral"
     },
@@ -1072,12 +1072,12 @@
       "x": 900,
       "y": 300,
       "bounds": [
-        90,
+        88,
         10,
-        214,
+        216,
         289
       ],
-      "durationMs": null,
+      "durationMs": 74,
       "distance": 3.125,
       "orientation": "lateral"
     },
@@ -1087,9 +1087,9 @@
       "x": 0,
       "y": 600,
       "bounds": [
-        93,
+        97,
         10,
-        199,
+        204,
         289
       ],
       "durationMs": 1800,
@@ -1102,9 +1102,9 @@
       "x": 300,
       "y": 600,
       "bounds": [
-        95,
+        96,
         10,
-        202,
+        205,
         289
       ],
       "durationMs": 900,
@@ -1117,9 +1117,9 @@
       "x": 600,
       "y": 600,
       "bounds": [
-        95,
+        94,
         10,
-        202,
+        204,
         289
       ],
       "durationMs": 110,
@@ -1132,9 +1132,9 @@
       "x": 900,
       "y": 600,
       "bounds": [
-        93,
+        92,
         10,
-        201,
+        204,
         289
       ],
       "durationMs": 1600,
@@ -1147,9 +1147,9 @@
       "x": 0,
       "y": 900,
       "bounds": [
-        92,
+        91,
         10,
-        208,
+        210,
         289
       ],
       "durationMs": 90,
@@ -1162,9 +1162,9 @@
       "x": 300,
       "y": 900,
       "bounds": [
-        90,
+        89,
         10,
-        208,
+        210,
         289
       ],
       "durationMs": 100,
@@ -1177,9 +1177,9 @@
       "x": 600,
       "y": 900,
       "bounds": [
-        98,
+        93,
         10,
-        263,
+        262,
         289
       ],
       "durationMs": 160,
@@ -1192,9 +1192,9 @@
       "x": 900,
       "y": 900,
       "bounds": [
-        99,
+        100,
         10,
-        231,
+        233,
         289
       ],
       "durationMs": 160,
