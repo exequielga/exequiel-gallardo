@@ -1,0 +1,11 @@
+node_modules/
+.env*
+.DS_Store
+
+# Recursos generados
+dist/
+playwright-report/
+test-results/
+debug.log
+entrega/
+/referencias-privadas/
