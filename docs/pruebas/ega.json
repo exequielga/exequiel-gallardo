@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "EGA-02 suelo continuo",
+    "EGA-03/04/16 llegada única al ancla y foco",
+    "EGA-10 interacción cercana",
+    "EGA-05 segundo objeto",
+    "EGA-06 suelo cancela",
+    "EGA-07 cambio de etapa",
+    "EGA-08 teclado",
+    "EGA-11 puerta y guía",
+    "EGA-01/12 sincronización y llegada reducida",
+    "EGA-13/15 cinco hitos visibles y pulsables en seis tamaños",
+    "EGA-14 salto desde proyectos"
+  ],
+  "errors": []
+}

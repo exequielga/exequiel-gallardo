@@ -1,0 +1,46 @@
+{
+  "log": [
+    "Chromium 159.0.8154.6 · Node v22.17.0",
+    "CV, sonido, pantalla completa, ayuda, foco, teclado, cambio de etapa y conversación",
+    "Cinco salas, 15 hallazgos, demostraciones, mapa, persistencia y reinicio confirmado",
+    "Guía completa con pausa, avance y retroceso. Terminal, sugerencias, Tab y entrada desconocida",
+    "Perfil sin JavaScript, enlace de LinkedIn, quince rutas de caso y mapa directo",
+    "Toque, movimiento reducido y ancho 390 × 844",
+    "Toque, movimiento reducido y ancho 768 × 1024",
+    "Toque, movimiento reducido y ancho 1920 × 1080",
+    "Toque, movimiento reducido y ancho 320 × 640",
+    "Toque, movimiento reducido y ancho 1024 × 768",
+    "Sin excepciones, errores de consola, respuestas HTTP fallidas ni solicitudes externas"
+  ],
+  "errors": [],
+  "access": [
+    [
+      "inicio",
+      []
+    ],
+    [
+      "escenario",
+      []
+    ],
+    [
+      "simulación",
+      []
+    ],
+    [
+      "mapa",
+      []
+    ],
+    [
+      "terminal",
+      []
+    ],
+    [
+      "perfil",
+      []
+    ],
+    [
+      "caso",
+      []
+    ]
+  ]
+}

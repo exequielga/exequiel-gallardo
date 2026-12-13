@@ -1,0 +1,182 @@
+[
+  {
+    "width": 1366,
+    "sel": ".intro h1",
+    "min": 12.61,
+    "limit": 3
+  },
+  {
+    "width": 1366,
+    "sel": ".intro h2",
+    "min": 12.01,
+    "limit": 3
+  },
+  {
+    "width": 1366,
+    "sel": ".intro p",
+    "min": 11.24,
+    "limit": 4.5
+  },
+  {
+    "width": 1366,
+    "sel": "#explore",
+    "min": 12.42,
+    "limit": 4.5
+  },
+  {
+    "width": 1366,
+    "sel": ".intro a.btn",
+    "min": 16.19,
+    "limit": 4.5
+  },
+  {
+    "width": 1440,
+    "sel": ".intro h1",
+    "min": 10.53,
+    "limit": 3
+  },
+  {
+    "width": 1440,
+    "sel": ".intro h2",
+    "min": 11.44,
+    "limit": 3
+  },
+  {
+    "width": 1440,
+    "sel": ".intro p",
+    "min": 11.03,
+    "limit": 4.5
+  },
+  {
+    "width": 1440,
+    "sel": "#explore",
+    "min": 12.42,
+    "limit": 4.5
+  },
+  {
+    "width": 1440,
+    "sel": ".intro a.btn",
+    "min": 16.09,
+    "limit": 4.5
+  },
+  {
+    "width": 1920,
+    "sel": ".intro h1",
+    "min": 12.97,
+    "limit": 3
+  },
+  {
+    "width": 1920,
+    "sel": ".intro h2",
+    "min": 12.13,
+    "limit": 3
+  },
+  {
+    "width": 1920,
+    "sel": ".intro p",
+    "min": 11.24,
+    "limit": 4.5
+  },
+  {
+    "width": 1920,
+    "sel": "#explore",
+    "min": 12.42,
+    "limit": 4.5
+  },
+  {
+    "width": 1920,
+    "sel": ".intro a.btn",
+    "min": 16.5,
+    "limit": 4.5
+  },
+  {
+    "width": 390,
+    "sel": ".intro h1",
+    "min": 16.89,
+    "limit": 3
+  },
+  {
+    "width": 390,
+    "sel": ".intro h2",
+    "min": 13.26,
+    "limit": 4.5
+  },
+  {
+    "width": 390,
+    "sel": ".intro p",
+    "min": 14.52,
+    "limit": 4.5
+  },
+  {
+    "width": 390,
+    "sel": "#explore",
+    "min": 12.42,
+    "limit": 4.5
+  },
+  {
+    "width": 390,
+    "sel": ".intro a.btn",
+    "min": 13.67,
+    "limit": 4.5
+  },
+  {
+    "width": 320,
+    "sel": ".intro h1",
+    "min": 16.89,
+    "limit": 3
+  },
+  {
+    "width": 320,
+    "sel": ".intro h2",
+    "min": 13.26,
+    "limit": 4.5
+  },
+  {
+    "width": 320,
+    "sel": ".intro p",
+    "min": 14.52,
+    "limit": 4.5
+  },
+  {
+    "width": 320,
+    "sel": "#explore",
+    "min": 12.42,
+    "limit": 4.5
+  },
+  {
+    "width": 320,
+    "sel": ".intro a.btn",
+    "min": 16.5,
+    "limit": 4.5
+  },
+  {
+    "width": 768,
+    "sel": ".intro h1",
+    "min": 16.89,
+    "limit": 3
+  },
+  {
+    "width": 768,
+    "sel": ".intro h2",
+    "min": 13.26,
+    "limit": 3
+  },
+  {
+    "width": 768,
+    "sel": ".intro p",
+    "min": 14.52,
+    "limit": 4.5
+  },
+  {
+    "width": 768,
+    "sel": "#explore",
+    "min": 12.42,
+    "limit": 4.5
+  },
+  {
+    "width": 768,
+    "sel": ".intro a.btn",
+    "min": 16.5,
+    "limit": 4.5
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "version": "12.8.2",
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+  "formFactor": "mobile",
+  "throttling": "simulate",
+  "scores": {
+    "performance": 0.97,
+    "accessibility": 1
+  },
+  "metrics": {
+    "firstContentfulPaint": 1436,
+    "largestContentfulPaint": 2556,
+    "interactive": 2571,
+    "speedIndex": 1436,
+    "totalBlockingTime": 0,
+    "maxPotentialFID": 22,
+    "cumulativeLayoutShift": 0.00031191707334092,
+    "cumulativeLayoutShiftMainFrame": 0.00031191707334092,
+    "lcpLoadStart": 453,
+    "lcpLoadEnd": 604,
+    "timeToFirstByte": 453,
+    "observedTimeOrigin": 0,
+    "observedTimeOriginTs": 84920127602,
+    "observedNavigationStart": 0,
+    "observedNavigationStartTs": 84920127602,
+    "observedFirstPaint": 74,
+    "observedFirstPaintTs": 84920201566,
+    "observedFirstContentfulPaint": 74,
+    "observedFirstContentfulPaintTs": 84920201566,
+    "observedFirstContentfulPaintAllFrames": 74,
+    "observedFirstContentfulPaintAllFramesTs": 84920201566,
+    "observedLargestContentfulPaint": 74,
+    "observedLargestContentfulPaintTs": 84920201566,
+    "observedLargestContentfulPaintAllFrames": 74,
+    "observedLargestContentfulPaintAllFramesTs": 84920201566,
+    "observedTraceEnd": 2447,
+    "observedTraceEndTs": 84922574115,
+    "observedLoad": 86,
+    "observedLoadTs": 84920213909,
+    "observedDomContentLoaded": 73,
+    "observedDomContentLoadedTs": 84920200919,
+    "observedCumulativeLayoutShift": 0.00031191707334092,
+    "observedCumulativeLayoutShiftMainFrame": 0.00031191707334092,
+    "observedFirstVisualChange": 74,
+    "observedFirstVisualChangeTs": 84920201602,
+    "observedLastVisualChange": 2429,
+    "observedLastVisualChangeTs": 84922556602,
+    "observedSpeedIndex": 104,
+    "observedSpeedIndexTs": 84920232012
+  },
+  "issues": [
+    [
+      "largest-contentful-paint",
+      "2,6 s"
+    ],
+    [
+      "largest-contentful-paint-element",
+      "2560 ms"
+    ],
+    [
+      "uses-long-cache-ttl",
+      "Se han encontrado 25 recursos"
+    ],
+    [
+      "cache-insight",
+      "Ahorro estimado de 234 KiB"
+    ],
+    [
+      "image-delivery-insight",
+      "Ahorro estimado de 79 KiB"
+    ],
+    [
+      "network-dependency-tree-insight",
+      null
+    ]
+  ]
+}

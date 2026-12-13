@@ -1,0 +1,102 @@
+{
+  "errors": [],
+  "read": [
+    {
+      "path": "/",
+      "width": 320,
+      "status": 200
+    },
+    {
+      "path": "/perfil.html",
+      "width": 320,
+      "status": 200
+    },
+    {
+      "path": "/casos/certificates.html",
+      "width": 320,
+      "status": 200
+    },
+    {
+      "path": "/casos/register.html",
+      "width": 320,
+      "status": 200
+    },
+    {
+      "path": "/casos/tenders.html",
+      "width": 320,
+      "status": 200
+    },
+    {
+      "path": "/casos/simulator.html",
+      "width": 320,
+      "status": 200
+    },
+    {
+      "path": "/casos/rag.html",
+      "width": 320,
+      "status": 200
+    },
+    {
+      "path": "/casos/graph.html",
+      "width": 320,
+      "status": 200
+    },
+    {
+      "path": "/casos/control.html",
+      "width": 320,
+      "status": 200
+    },
+    {
+      "path": "/casos/creative.html",
+      "width": 320,
+      "status": 200
+    },
+    {
+      "path": "/casos/sep.html",
+      "width": 320,
+      "status": 200
+    },
+    {
+      "path": "/casos/compras.html",
+      "width": 320,
+      "status": 200
+    },
+    {
+      "path": "/casos/cesantia.html",
+      "width": 320,
+      "status": 200
+    },
+    {
+      "path": "/casos/contingencia.html",
+      "width": 320,
+      "status": 200
+    },
+    {
+      "path": "/casos/boleta.html",
+      "width": 320,
+      "status": 200
+    },
+    {
+      "path": "/casos/rural.html",
+      "width": 320,
+      "status": 200
+    },
+    {
+      "path": "/casos/electoral.html",
+      "width": 320,
+      "status": 200
+    }
+  ],
+  "visibilitySource": "Evento simulado en Chromium",
+  "visibility": [
+    "solicitud",
+    "marcha",
+    "cancelación",
+    "hidden",
+    "visible"
+  ],
+  "pause": true,
+  "guidedFromMap": true,
+  "keyboard": true,
+  "touch": true
+}
