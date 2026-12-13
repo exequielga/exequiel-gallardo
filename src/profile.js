@@ -1,3 +1,4 @@
+import { juegos, clasificar, comparar } from "./archivo.js";
 import {
   career,
   education,
@@ -7,11 +8,19 @@ import {
   certifications,
 } from "./original-data.js";
 export { career, education, principles, knowledge, certifications };
+for (const [i, summary] of [
+  "Lidero el control interno y la modernización de procesos del Registro.",
+  "Mejoré la calidad de los datos para asignar locales de votación cercanos.",
+  "Diseñé soluciones de conectividad rural y de emisión de boletas.",
+  "Coordiné el desarrollo de dos plataformas de beneficios del CAE.",
+  "Participé en sistemas de evaluación SEP y seguimiento de compras.",
+].entries())
+  career[i].summary = summary;
 export const profile = {
   name: "Exequiel Gallardo Avila",
   location: "Santiago, Chile",
   linkedin: "https://www.linkedin.com/in/exequiel-gallardo-4b65a628b/",
-  email: "",
+  email: "exequielga@gmail.com",
   headline: "Liderazgo tecnológico y transformación digital.",
   description:
     "Ingeniero Informático con más de 16 años de trayectoria. Integro estrategia, dirección de proyectos, arquitectura de soluciones y seguridad de la información.",
@@ -23,7 +32,10 @@ const original = [
     kind: "systems",
     label: "Ingeniería / Seguridad",
     link: "https://certificadosproveedores.mop.gob.cl/",
-    title: "Certificados digitales",
+    title: "Certificados digitales de vigencia",
+    status: "Plataforma pública",
+    summary:
+      "El servicio permite ingresar el RUT, elegir la inscripción y descargar un PDF oficial con código y QR de verificación.",
   },
   {
     ...cases[1],
@@ -37,9 +49,9 @@ const original = [
     number: "03",
     kind: "map",
     label: "Datos / Visualización",
-    title: "Mapa de licitaciones",
+    title: "Mapa público de contratistas y consultores",
     summary:
-      "Consulta territorial de oportunidades de contratación pública mediante filtros e indicadores.",
+      "Consulta de empresas vigentes y licitaciones abiertas por territorio y registro, con filtros de especialidad y categoría según corresponda.",
     challenge: "Facilitar el acceso a información territorial de licitaciones.",
     approach: "Visualización geográfica, filtros e indicadores de consulta.",
     value: "Facilitar la exploración de oportunidades públicas.",
@@ -52,9 +64,9 @@ const original = [
     number: "04",
     kind: "calc",
     label: "Automatización / UX",
-    title: "Simulador de Obras",
+    title: "Simulador integral RCC",
     summary:
-      "Evaluación referencial de requisitos de experiencia y capacidad económica.",
+      "El Simulador de Obras permite estimar la experiencia en obras y la capacidad económica por separado o en una evaluación conjunta.",
     challenge: "Facilitar la comprensión de requisitos de contratación.",
     approach:
       "Reglas de evaluación y presentación de resultados referenciales.",
@@ -267,13 +279,20 @@ export const projects = [
     return { ...p, stage, role, team };
   }),
   ...casosDeTrayectoria,
-].map((p, i) => ({
-  ...p,
-  number: String(i + 1).padStart(2, "0"),
-  value: p.value
-    .replace(/^Objetivo: (.)/, (_, x) => x.toUpperCase())
-    .replace("; no implica", ". No implica"),
-}));
-export const destacados = ["cesantia", "rural", "electoral", "simulator"].map(
-  (id) => projects.find((p) => p.id === id),
-);
+  ...juegos,
+]
+  .map((p) => clasificar(p, career))
+  .sort(comparar)
+  .map((p, i) => ({
+    ...p,
+    number: String(i + 1).padStart(2, "0"),
+    value: p.value
+      .replace(/^Objetivo: (.)/, (_, x) => x.toUpperCase())
+      .replace("; no implica", ". No implica"),
+  }));
+export const destacados = [
+  "cesantia",
+  "contingencia",
+  "electoral",
+  "simulator",
+].map((id) => projects.find((p) => p.id === id));

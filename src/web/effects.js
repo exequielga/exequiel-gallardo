@@ -40,6 +40,20 @@ const routes = {
 };
 export function illuminate(ctx, art, time) {
   const seconds = time / 1000;
+  if (art === "inicio" || art === "mop") {
+    // Destellos del ventanal sobre el suelo pulido y bruma del cielo.
+    ctx.save();
+    ctx.fillStyle = art === "inicio" ? "#ffc386" : "#bceefa";
+    for (let i = 0; i < 19; i++) {
+      ctx.globalAlpha = 0.055 + 0.046 * Math.sin(1.5 * seconds + i * 4);
+      ctx.fillRect(315 + ((i * 137) % 372), 392 + i * 4, 8 + (i % 6) * 4, 2);
+    }
+    const drift = Math.floor(17 * Math.sin(seconds * 0.14));
+    ctx.globalAlpha = 0.08;
+    for (let i = 0; i < 7; i++)
+      ctx.fillRect(415 + drift + i * 9, 94 + (i % 3) * 2, 26, 2);
+    ctx.restore();
+  }
   if (routes[art]) trace(ctx, routes[art], seconds * 0.68, "#ceffff");
   if (art === "servel") {
     for (let i = 0; i < 12; i++) {

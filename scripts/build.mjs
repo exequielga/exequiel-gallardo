@@ -18,7 +18,22 @@ for (const path of ["../public/", "../src/web/"])
     recursive: true,
     filter: (src) => !/colegas[0-3]\.webp$/i.test(src),
   });
-const emit = (file, body) => writeFile(new URL(file, dist), body);
+const site = process.env.SITE_URL ? new URL(process.env.SITE_URL).origin : "";
+const emit = (file, body) =>
+  writeFile(
+    new URL(file, dist),
+    file.endsWith(".html") && site
+      ? body.replace(
+          'content="/assets/social.jpg"',
+          `content="${site}/assets/social.jpg"`,
+        )
+      : body,
+  );
+if (site)
+  await emit(
+    "sitemap.xml",
+    `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["/", "/perfil.html", ...projects.map((p) => "/casos/" + p.id + ".html")].map((route) => `<url><loc>${site}${route}</loc></url>`).join("")}</urlset>`,
+  );
 // Solo la portada incorpora su CSS crítico para evitar solicitudes bloqueantes.
 const links = [
   ...home.matchAll(/<link rel="stylesheet" href="\/([\w-]+\.css)">/g),
@@ -32,7 +47,7 @@ await emit(
   "index.html",
   landing.replace(
     "<head>",
-    `<head><link rel="preload" href="/assets/movil.webp" as="image" fetchpriority="high" media="(max-width:760px)">`,
+    `<head><link rel="preload" href="/assets/movil.avif" type="image/avif" as="image" fetchpriority="high" media="(max-width:760px)">`,
   ),
 );
 await emit("perfil.html", reading);

@@ -1,5 +1,5 @@
 import { seen, keys, saveProgress } from "./progress.js";
-import { tone } from "./audio.js";
+import { tone, ambiente } from "./audio.js";
 import { rooms, discoveries, career, projects } from "./data.js";
 import { approach, cancel, moving } from "./navigation.js";
 import { enter } from "./navigation.js";
@@ -14,7 +14,15 @@ function scene(config, index) {
     started = true;
     engine ??= import("./engine.js");
     engine.then((m) => {
-      if (version === epoch) m.scene(config, index);
+      if (version !== epoch) return;
+      m.scene(config, index);
+      if (index)
+        requestAnimationFrame(() => {
+          if (version !== epoch) return;
+          scrollTo({ top: 0, behavior: "instant" });
+          if (!guided && !dialog.open && !moving())
+            $("#place").focus({ preventScroll: true });
+        });
     });
   };
   if (index || engine) load();
@@ -113,8 +121,11 @@ function door(direction, then, destination = (room + direction + 5) % 5) {
   );
 }
 function goObject(i, inGuide = false, trigger) {
-  if (trigger || $("#stage").getBoundingClientRect().top < 0)
-    scrollTo({ top: 0, behavior: "instant" });
+  if (trigger || $("#stage").getBoundingClientRect().top < 0) {
+    if (matchMedia("(max-height:530px)").matches)
+      $("#world").scrollIntoView({ block: "end", behavior: "instant" });
+    else scrollTo({ top: 0, behavior: "instant" });
+  }
   cancel("otro objeto");
   const button = all(".spot[data-id]")[i];
   guided = inGuide;
@@ -282,9 +293,10 @@ function placeChat(chat) {
   else $("#spots").append(chat);
 }
 compact.onchange = () => placeChat($(".chat"));
-function change(i, focus = true) {
+function change(i, focus = true, record = true) {
   cancel("capítulo");
   room = i;
+  ambiente(i + 1);
   const c = scenes[i + 1],
     job = career[4 - i],
     playing = i >= 0;
@@ -294,6 +306,8 @@ function change(i, focus = true) {
     $("#dates").textContent = job.period;
     $("#place").textContent = rooms[i].place;
     $("#role").textContent = job.role;
+    $("#brief p").textContent = job.summary;
+    $("#brief a").href = "/perfil.html#etapa-" + (i + 1);
   }
   rail.forEach((a, n) =>
     n === i
@@ -388,12 +402,15 @@ function change(i, focus = true) {
   update();
   if (playing) import("./demos.js");
   if (focus) tone(330 + 40 * i);
-  if (focus || guided)
-    history.replaceState(null, "", i < 0 ? "/" : "/?etapa=" + (i + 1));
-  if (focus) {
-    scrollTo(0, 0);
-    $("#world").focus({ preventScroll: true });
-  }
+  const url = i < 0 ? "/" : "/?etapa=" + (i + 1);
+  if (
+    record &&
+    (focus || guided) &&
+    location.pathname + location.search !== url
+  )
+    history[guided ? "replaceState" : "pushState"](null, "", url);
+  if (focus || playing) scrollTo({ top: 0, behavior: "instant" });
+  if (focus && !playing) $("#explore").focus({ preventScroll: true });
 }
 rail.forEach(
   (a, i) =>
@@ -402,12 +419,32 @@ rail.forEach(
       change(i);
     }),
 );
+$("#verZona").onclick = () => {
+  const terrain = $("#world");
+  terrain.focus({ preventScroll: true });
+  terrain.scrollIntoView({ block: "end", behavior: "instant" });
+};
 $("#explore").onclick = () => change(0);
 $("#backHome").onclick = () => change(-1);
-const start = Number(new URLSearchParams(location.search).get("etapa"));
-change(
-  Number.isInteger(start) && start > 0 && start <= 5 ? start - 1 : -1,
-  false,
-);
-const initial = new URLSearchParams(location.search).get("guia");
-if (keys.includes(initial)) guide(keys.indexOf(initial));
+function restore() {
+  leaveDialog();
+  guided = false;
+  const start = Number(new URLSearchParams(location.search).get("etapa"));
+  change(
+    Number.isInteger(start) && start > 0 && start <= 5 ? start - 1 : -1,
+    false,
+    false,
+  );
+  const initial = new URLSearchParams(location.search).get("guia");
+  if (keys.includes(initial)) guide(keys.indexOf(initial));
+}
+history.scrollRestoration = "manual";
+addEventListener("popstate", restore);
+restore();
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('dialog a[href^="/?etapa="]');
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  history.pushState(null, "", link.href);
+  restore();
+});

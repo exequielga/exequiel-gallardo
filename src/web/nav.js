@@ -35,3 +35,50 @@ if (bar) {
   window.addEventListener("scroll", sync, { passive: true });
   sync();
 }
+const fold = document.querySelector(".fold");
+if (fold) {
+  const timeline = fold.closest(".timeline");
+  fold.onclick = () => {
+    const small = timeline.classList.toggle("compact");
+    fold.setAttribute("aria-expanded", !small);
+    fold.title = (small ? "Ampliar" : "Compactar") + " trayectoria";
+    fold.setAttribute("aria-label", fold.title);
+  };
+  if (!bar && matchMedia("(max-height:530px)").matches) fold.click();
+  const measure = () =>
+    document.documentElement.style.setProperty(
+      "--occupied",
+      timeline.offsetHeight + "px",
+    );
+  new ResizeObserver(measure).observe(timeline);
+  measure();
+  document.addEventListener("focusin", ({ target }) => {
+    if (target.closest("dialog,.timeline,header") || target.id === "place")
+      return;
+    const bottom = target.getBoundingClientRect().bottom;
+    const overlap = bottom - timeline.getBoundingClientRect().top;
+    if (
+      overlap > 0 &&
+      target.offsetHeight < innerHeight - timeline.offsetHeight
+    )
+      scrollBy({ top: overlap + 10, behavior: "instant" });
+  });
+}
+const copy = document.querySelector("#copiar");
+if (copy)
+  copy.onclick = async () => {
+    const link = document.querySelector(".correo a"),
+      feedback = document.querySelector("#respuesta");
+    try {
+      await navigator.clipboard.writeText(link.textContent);
+      feedback.textContent = "Correo copiado.";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(link);
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      feedback.textContent =
+        "Correo seleccionado. Usa Copiar en tu dispositivo.";
+    }
+  };

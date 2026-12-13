@@ -1,0 +1,357 @@
+html {
+  scroll-padding-bottom: calc(var(--occupied, var(--reserve)) + 14px);
+}
+body {
+  padding-bottom: var(--occupied, var(--reserve));
+}
+:root:has(.compact) {
+  --strip: 66px;
+}
+body:has(.reader) {
+  --strip: inherit;
+}
+.timeline.reader:not(.compact) {
+  height: calc(123px + var(--safe));
+}
+.timeline .fold {
+  position: absolute;
+  right: 1%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  border: 1px solid var(--line);
+  color: var(--mint);
+  border-radius: 50%;
+  font: 22px Mono;
+  padding-bottom: 8px;
+}
+.compact .fold {
+  transform: translateY(-50%) rotate(180deg);
+}
+.timeline.compact {
+  min-height: 0;
+  height: calc(66px + var(--safe));
+  padding-block: 4px calc(4px + var(--safe));
+}
+.timeline.compact .bar,
+.compact .track i,
+.compact .track img {
+  display: none;
+}
+.compact .track {
+  margin: 0;
+  height: 100%;
+}
+.compact .track a {
+  border: none;
+  border-left: 1px solid var(--line);
+  padding: 0 6px 0 12px;
+  align-items: center;
+}
+.compact .track strong {
+  font-size: 13px;
+  max-width: none;
+}
+.compact .track span {
+  font-size: 12px;
+  margin-bottom: 2px;
+}
+.track [aria-current] :is(strong, small):before {
+  content: "▸ ";
+  color: var(--oro);
+}
+#brief {
+  width: 34%;
+  padding-left: 1.4vw;
+  border-left: 2px solid var(--oro);
+  margin-left: auto;
+  pointer-events: auto;
+}
+#stage .roomInfo #brief p {
+  font: clamp(14px, 1.1vw, 19px)/1.35 Plex;
+  color: #fff;
+}
+#brief a {
+  display: inline-flex;
+  align-items: center;
+  color: var(--mint);
+  font-weight: 600;
+  font-size: clamp(14px, 1.1vw, 18px);
+  min-height: 33px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#stage .roomInfo {
+  background: linear-gradient(#060f1cf7, #070c18de 72%, transparent);
+}
+#place:focus {
+  outline: none;
+}
+#place:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--mint);
+  text-underline-offset: 4px;
+}
+@media (min-width: 971px) {
+  .timeline {
+    padding-right: max(5vw, 58px);
+  }
+  .roomInfo > div:nth-child(2) {
+    max-width: 42%;
+  }
+  .roomInfo .roomNav {
+    margin-left: 1vw;
+  }
+  .playing #stage .roomInfo {
+    gap: 12px;
+  }
+  .playing #stage .roomInfo h2 {
+    font-size: clamp(18px, 1.65vw, 32px);
+  }
+  .playing #stage #role {
+    max-width: 34vw;
+  }
+}
+@media (max-width: 970px) {
+  .timeline .track {
+    margin-right: 46px;
+  }
+  .timeline .fold {
+    top: auto;
+    bottom: calc(14px + var(--safe));
+    transform: none;
+  }
+  .timeline.compact .fold {
+    transform: rotate(180deg);
+  }
+  .compact .track a {
+    padding: 0;
+    justify-content: center;
+    align-items: center;
+  }
+  .compact .track small {
+    font-size: clamp(11px, 3.4vw, 15px);
+  }
+  .compact .track a[aria-current] {
+    border-top: 3px solid var(--mint);
+  }
+  .timeline.reader:not(.compact) {
+    height: calc(92px + var(--safe));
+  }
+  .roomInfo {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    width: 100%;
+  }
+  .roomInfo > div:nth-child(2),
+  #brief {
+    grid-column: 1/-1;
+    width: 100%;
+  }
+  .roomNav {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  #backHome {
+    justify-self: start;
+  }
+  #brief {
+    border: 0;
+    padding: 0;
+  }
+  #stage .roomInfo #brief p {
+    font-size: 13px;
+  }
+  #stage .roomInfo {
+    background: var(--bg, #0d111a);
+  }
+}
+@media (min-width: 761px) and (max-width: 970px) {
+  .playing #stage {
+    min-height: 0;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 58px;
+  }
+  .playing #stage .roomInfo {
+    position: static;
+    order: -1;
+    gap: 6px;
+    padding: 12px var(--side);
+  }
+  .playing #stage #scene {
+    position: relative;
+    bottom: 0;
+    left: 0;
+  }
+}
+@media (max-width: 760px) {
+  .playing #stage .roomInfo {
+    gap: 5px;
+    padding-block: 7px;
+  }
+  .playing #stage #place {
+    margin: 2px auto;
+  }
+  .timeline.reader:not(.compact) {
+    height: calc(80px + var(--safe));
+  }
+  .timeline .fold {
+    bottom: calc(11px + var(--safe));
+  }
+  .timeline .track {
+    margin-right: 40px;
+  }
+  .track small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 360px) {
+  .playing #stage .roomInfo h2 {
+    font-size: 16px;
+  }
+  .timeline .actions button {
+    font-size: 10.5px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand img {
+    animation: encendido 0.45s ease-out;
+  }
+  @keyframes encendido {
+    from {
+      opacity: 0.3;
+      transform: translateY(3px);
+    }
+  }
+}
+@media (max-width: 970px) {
+  .roomInfo > div:nth-child(2) {
+    order: 0;
+    grid-row: 2;
+  }
+  #brief {
+    grid-row: 3;
+  }
+}
+.compact .track a strong {
+  margin-top: 0;
+}
+.musica {
+  position: relative;
+}
+.musica label:not([hidden]),
+#avisoAudio:not(:empty) {
+  position: absolute;
+  z-index: 6;
+  top: 100%;
+  left: 50%;
+  translate: -50%;
+  background: #101b2a;
+  color: var(--mint);
+  border: 1px solid #568482;
+  border-radius: 8px;
+  padding: 8px 12px;
+  width: 186px;
+  font-size: 14px;
+}
+.musica label:not([hidden]) {
+  display: none;
+}
+.musica:is(:hover, :focus-within) label:not([hidden]) {
+  display: block;
+}
+#volumen {
+  display: block;
+  width: 100%;
+  height: 34px;
+  accent-color: var(--mint);
+}
+@media (hover: none) {
+  .musica:focus-within label:not([hidden]) {
+    display: block;
+  }
+}
+@media (max-width: 760px) {
+  .musica label:not([hidden]),
+  #avisoAudio:not(:empty) {
+    translate: -44%;
+  }
+}
+#backHome {
+  white-space: nowrap;
+}
+#verZona,
+.pista {
+  display: none;
+}
+@media (min-width: 1180px) and (min-height: 760px) {
+  body:not(.playing) #stage:not(:has(#status:not(:empty))) .pista {
+    display: block;
+    z-index: 2;
+    position: absolute;
+    right: 3%;
+    bottom: 10px;
+    color: #fff;
+    font: 13px Plex;
+    background: #0b101bed;
+    padding: 5px 12px;
+    border-radius: 4px;
+    pointer-events: none;
+  }
+  body:not(.playing) #stage .spot[aria-label]:not([download]) span {
+    opacity: 1;
+    bottom: 5px;
+    right: 100%;
+  }
+}
+@media (max-height: 530px) {
+  #brief #verZona {
+    display: inline-flex;
+    margin-left: 14px;
+    padding: 6px 9px;
+    font-size: 13px;
+    color: var(--mint);
+  }
+  .playing #stage #world {
+    scroll-margin-top: 6px;
+  }
+}
+@media (min-width: 971px) and (max-width: 1180px) {
+  .playing #stage .roomInfo {
+    gap: 8px;
+  }
+  .playing #stage .roomNav {
+    gap: 7px;
+  }
+  .playing #stage .roomInfo button {
+    padding-inline: 9px;
+  }
+  .playing #stage .roomInfo h2 {
+    font-size: 17px;
+  }
+  .timeline .track strong {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand img {
+    animation: none;
+  }
+}
+@media (max-width: 1179px) {
+  body:not(.playing) #stage .spot[aria-label]:not([download]) span {
+    opacity: 1;
+    right: 95%;
+    bottom: 11px;
+    min-height: 26px;
+  }
+}
+@media (max-width: 760px) {
+  body:not(.playing) #stage .spot[aria-label]:not([download]) span {
+    bottom: 12px;
+  }
+}

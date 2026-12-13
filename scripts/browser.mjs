@@ -347,7 +347,7 @@ try {
   assert.equal(await plain.locator(".project").count(), projects.length);
   await plain.close();
   record(
-    "Perfil sin JavaScript, enlace de LinkedIn, quince rutas de caso y mapa directo",
+    "Perfil sin JavaScript, enlace de LinkedIn, diecisiete rutas de caso y mapa directo",
   );
   for (const [w, h] of [
     [390, 844],

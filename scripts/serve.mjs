@@ -17,6 +17,7 @@ const types = {
   ".txt": "text/plain; charset=utf-8",
   ".png": "image/png",
   ".jpg": "image/jpeg",
+  ".avif": "image/avif",
   ".webp": "image/webp",
   ".ico": "image/x-icon",
 };

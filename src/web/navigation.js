@@ -276,6 +276,7 @@ function moveTo(next) {
 document.addEventListener("keydown", (e) => {
   if (
     document.querySelector("dialog[open]") ||
+    e.target.matches?.("input,select,textarea,[contenteditable]") ||
     e.ctrlKey ||
     e.altKey ||
     e.metaKey
@@ -286,7 +287,13 @@ document.addEventListener("keydown", (e) => {
     return;
   }
   const key = controls[e.key.toLowerCase()];
-  if (document.activeElement !== world && !order && !held.size) return;
+  if (
+    document.activeElement !== world &&
+    document.activeElement !== byId("place") &&
+    !order &&
+    !held.size
+  )
+    return;
   if (key) {
     e.preventDefault();
     if (order) {
@@ -303,7 +310,7 @@ document.addEventListener("keydown", (e) => {
     }
   } else if (
     ["e", "E", "Enter"].includes(e.key) &&
-    document.activeElement === world &&
+    [world, byId("place")].includes(document.activeElement) &&
     !e.repeat
   ) {
     e.preventDefault();

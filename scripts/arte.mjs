@@ -32,6 +32,13 @@ for (const name of ["inicio", "ufro", "ingresa", "estudio", "servel", "mop"]) {
       .clone()
       .resize(900, 450)
       .extract({ left: 400, top: 0, width: 500, height: 450 })
+      .avif({ quality: 50, effort: 6 })
+      .toFile(dest + "movil.avif");
+  if (name === "inicio")
+    await art
+      .clone()
+      .resize(900, 450)
+      .extract({ left: 400, top: 0, width: 500, height: 450 })
       .webp({ quality: 83, effort: 5 })
       .toFile(dest + "movil.webp");
   await art
@@ -104,3 +111,4 @@ const boundaries = [0, 485, 896, 1275, 1648, 2172];
 for (let i = 0; i < 5; i++)
   await cut("iconos", [boundaries[i], 0, boundaries[i + 1], 724], 96, i);
 await cut("plantas", [0, 0, 1536, 1024], 330, "");
+await import("./portadas.mjs");

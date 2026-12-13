@@ -117,7 +117,10 @@ try {
     if (path === "/perfil.html") {
       await plain.waitForTimeout(550);
       await plain.screenshot({ path: out + "perfil-sin-js.png" });
-      assert.equal(await plain.locator(".project:visible").count(), 15);
+      assert.equal(
+        await plain.locator(".project:visible").count(),
+        projects.length,
+      );
     }
   }
   const m = await chrome.newPage({

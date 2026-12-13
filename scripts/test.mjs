@@ -61,8 +61,8 @@ test("Arte y poses distintas", async () => {
   );
   assert.equal(new Set(poses).size, 5);
 });
-test("Quince casos y enlaces externos declarados", async () => {
-  assert.equal(projects.length, 15);
+test("Diecisiete casos y enlaces externos declarados", async () => {
+  assert.equal(projects.length, 17);
   for (const p of projects) {
     const txt = await readFile("dist/casos/" + p.id + ".html", "utf8");
     for (const s of [p.title, p.approach, p.challenge, p.value, p.link].filter(
@@ -84,6 +84,10 @@ test("Enlaces internos, archivos y anclas estáticas", async () => {
     const doc = await readFile("dist/" + f, "utf8");
     for (const [, link] of doc.matchAll(/(?:href|src)="([^"]+)"/g)) {
       if (link.startsWith("https:")) continue;
+      if (link.startsWith("mailto:")) {
+        assert.equal(link, "mailto:exequielga@gmail.com");
+        continue;
+      }
       const url = new URL(link, "http://local/" + f.replaceAll("\\", "/"));
       const file =
         "dist" + (url.pathname === "/" ? "/index.html" : url.pathname);
@@ -183,10 +187,12 @@ test("EGA-18 · fotos excluidas de distribución e índice", async () => {
   }
   assert.match(await readFile("dist/index.html", "utf8"), /EGA/);
 });
-test("A22 · Quince fichas coherentes y siete incorporaciones", async () => {
+test("A22 · Diecisiete fichas coherentes y nueve incorporaciones", async () => {
   const ids = projects.map((p) => p.id);
-  assert.equal(new Set(ids).size, 15);
+  assert.equal(new Set(ids).size, 17);
   for (const id of [
+    "hormigon",
+    "michis",
     "sep",
     "compras",
     "cesantia",
@@ -214,7 +220,10 @@ test("A22 · Quince fichas coherentes y siete incorporaciones", async () => {
     /\.(html|js)$/.test(f),
   ))
     assert.doesNotMatch(
-      await readFile("dist/" + file, "utf8"),
+      (await readFile("dist/" + file, "utf8")).replaceAll(
+        "exequielga@gmail.com",
+        "",
+      ),
       /septiembre(?: de)? 2022|enero(?: de)? 2022|referencias-privadas|@(?:gmail|hotmail)\./i,
     );
 });

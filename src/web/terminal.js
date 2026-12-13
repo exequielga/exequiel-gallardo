@@ -34,7 +34,7 @@ export function terminal(show, openMap, tone) {
     ],
     proyectos: [projects.length + " casos profesionales"],
     contacto: [
-      profile.name + " · Santiago, Chile",
+      profile.name + " · " + profile.location + "\n" + profile.email,
       profile.linkedin,
       "Conectar en LinkedIn",
     ],
@@ -95,6 +95,8 @@ export function terminal(show, openMap, tone) {
     ];
     add("p", text);
     if (href) add("a", label + " ↗", href);
+    if (k === "contacto")
+      add("a", "Escribir por correo ↗", "mailto:" + profile.email);
     if (k === "proyectos")
       for (const p of projects)
         add("a", p.number + " · " + p.title, "/casos/" + p.id + ".html");

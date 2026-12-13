@@ -28,13 +28,14 @@ export const download = `<a class="btn cv" href="${cv}" download>${icon("descarg
 export const contact = `<a class="btn solid" href="${profile.linkedin}" target="_blank" rel="noopener noreferrer">Conectar en LinkedIn ↗</a>`;
 export function head(title, home = false) {
   return `<!doctype html><html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EGA · ${title}</title>
+ <meta property="og:title" content="EGA · ${title}"><meta property="og:type" content="website"><meta property="og:description" content="${profile.description}"><meta property="og:image" content="/assets/social.jpg"><meta name="twitter:card" content="summary_large_image">
  <meta name="description" content="${profile.description}"><meta name="theme-color" content="#0b1019">
- <link rel="icon" href="/assets/sello.svg"><link rel="stylesheet" href="/styles.css">${home ? "" : '<link rel="stylesheet" href="/reading.css">'}<link rel="stylesheet" href="/panels.css"><link rel="stylesheet" href="/rail.css"><link rel="stylesheet" href="/edicion.css">
+ <link rel="icon" href="/assets/sello.svg"><link rel="stylesheet" href="/styles.css">${home ? "" : '<link rel="stylesheet" href="/reading.css">'}<link rel="stylesheet" href="/panels.css"><link rel="stylesheet" href="/rail.css"><link rel="stylesheet" href="/edicion.css"><link rel="stylesheet" href="/viaje.css">
  <link rel="preload" as="font" type="font/woff2" href="/fonts/space-grotesk-wght.woff2" crossorigin>
  </head><body><a class="skip" href="#contenido">Saltar al contenido</a>
  <header><a class="brand" aria-label="EGA · Exequiel Gallardo Avila, inicio" href="/"><img src="/assets/mark.svg" width="77" height="34" alt="EGA"></a>
  <nav aria-label="Principal"><a href="/" ${home ? 'aria-current="page"' : ""}>Inicio</a>${["Trayectoria", "Proyectos", "Formación", "Contacto"].map((name, i) => `<a href="/perfil.html#${["trayectoria", "proyectos", "formacion", "contacto"][i]}">${name}</a>`).join("")}</nav>
- <div class="actions">${home ? `<button id="sound" class="square js" aria-label="Sonido" title="Activar sonido" aria-pressed="false">${icon("audio")}${icon("sonido")}</button>` : ""}<a class="contacto-corto" href="/perfil.html#contacto">Contacto</a>${download}<button id="menu" class="square js" aria-expanded="false" aria-label="Menú">${icon("menu")}</button></div></header>
+ <div class="actions">${home ? `<div class="musica js"><button id="sound" class="square js" aria-label="Activar música" title="Activar música" aria-pressed="false">${icon("audio")}${icon("sonido")}</button><label hidden>Música y efectos <input id="volumen" type="range" min="0" max="100" value="20"></label><span role="status" id="avisoAudio"></span></div>` : ""}<a class="contacto-corto" href="/perfil.html#contacto">Contacto</a>${download}<button id="menu" class="square js" aria-expanded="false" aria-label="Menú">${icon("menu")}</button></div></header>
  <script type="module" src="/nav.js"></script>`;
 }
 export const dialog = `<dialog aria-labelledby="title"><div class="bar"><img id="face" alt="" hidden><span class="mono" id="context"></span><button aria-label="Cerrar" id="close" class="square">${icon("close")}</button></div><div id="panel"></div></dialog>`;

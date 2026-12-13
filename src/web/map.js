@@ -27,14 +27,14 @@ const links = [
   [3, 6],
 ];
 const cases = [
-  [8, 9],
-  [10, 11],
-  [12, 13],
-  [14, 5],
-  [0, 14],
-  [1, 3],
-  [4, 7],
-];
+  ["sep", "compras"],
+  ["cesantia", "contingencia"],
+  ["boleta", "rural"],
+  ["electoral", "graph"],
+  ["certificates", "electoral"],
+  ["register", "simulator"],
+  ["rag", "creative", "hormigon", "michis"],
+].map((ids) => ids.map((id) => projects.find((p) => p.id === id)));
 const stages = ["UFRO", "Ingresa", "Consultoría", "Servel", "MOP"];
 const ys = [28, 89, 150, 211, 272],
   xs = labels.map((_, i) => (300 * (i + 0.5)) / labels.length);
@@ -68,12 +68,12 @@ export function mapPanel(show, updated, selected = 0) {
         const path = `<path class="${on ? "lit " : ""}${s === j ? "selected" : ""}" d="M0 ${ys[i]} C145 ${ys[i]} 155 ${xs[j]} 300 ${xs[j]}"/>`;
         edges = s === j ? edges + path : path + edges;
         if (j === s)
-          items += `<li><a href="/perfil.html#etapa-${i + 1}">${stages[i]} ↗</a> · ${career[4 - i].role}<br> ${ids.map((id) => (seen.has(id) ? "✓ " : "") + discoveries[id][0]).join(" · ")} · <a href="/?etapa=${i + 1}&guia=${ids[0]}">Recorrer →</a></li>`;
+          items += `<li><a href="/perfil.html#etapa-${i + 1}">${stages[i]} ↗</a> · ${career[4 - i].role}<br>${career[4 - i].summary}<br> ${ids.map((id) => (seen.has(id) ? "✓ " : "") + discoveries[id][0]).join(" · ")} · <a href="/?etapa=${i + 1}&guia=${ids[0]}">Recorrer →</a></li>`;
       }
     });
     document.querySelector(".matrix svg").innerHTML = edges;
     document.querySelector("#evidence").innerHTML =
-      `<h3>${labels[s]}</h3><ul>${items}</ul><strong>Casos relacionados</strong><div>${cases[s].map((n) => `<a href="/casos/${projects[n].id}.html">${projects[n].title} ↗</a>`).join(" · ")}</div>`;
+      `<h3>${labels[s]}</h3><ul>${items}</ul><strong>Casos relacionados</strong><div>${cases[s].map((n) => `<a href="/casos/${n.id}.html">${n.title} ↗</a>`).join(" · ")}</div>`;
   }
   buttons.forEach((b, i) => (b.onclick = () => select(i)));
   select(selected);

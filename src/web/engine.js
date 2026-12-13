@@ -80,6 +80,7 @@ export function scene(c, index) {
   const back = el("back");
   if (back.getAttribute("src") !== "/assets/" + c.art + ".webp") {
     el("portrait").media = c.art === "inicio" ? "(max-width:760px)" : "not all";
+    el("mobileAvif").media = el("portrait").media;
     back.sizes = "(max-width: 600px) 450px, 100vw";
     back.srcset = `/assets/compacta-${c.art}.webp 900w, /assets/${c.art}.webp 1728w`;
     back.src = "/assets/" + c.art + ".webp";

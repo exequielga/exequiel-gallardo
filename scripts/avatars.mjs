@@ -29,7 +29,7 @@ const manifest = {
 
 for (let stage = 1; stage <= 6; stage++) {
   const npc = stage === 6;
-  const src = npc ? "arte/equipo.png" : "arte/ega" + stage + ".png";
+  const src = npc ? "arte/equipo.png" : "arte/actual" + stage + ".png";
   await access(src);
   const { width, height, hasAlpha } = await sharp(src).metadata();
   if (!hasAlpha) throw Error("Falta transparencia en " + src);
@@ -129,8 +129,7 @@ for (let stage = 1; stage <= 6; stage++) {
       x: col * 300,
       y: row * 300,
       bounds: [l, t, r, b],
-      durationMs:
-        i < 8 ? null : [1800, 900, 110, 1600, 90, 100, 160, 160][i - 8],
+      durationMs: i < 8 ? 74 : [1800, 900, 110, 1600, 90, 100, 160, 160][i - 8],
       distance: i < 8 ? 25 / 8 : 0,
       orientation: i === 12 ? "frente" : i === 13 ? "espalda" : "lateral",
     });

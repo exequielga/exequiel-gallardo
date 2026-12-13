@@ -100,29 +100,30 @@ aside strong:not(:first-child) {
 }
 figure {
   margin: 0;
-  text-align: center;
-  background:
-    radial-gradient(#415166 1px, transparent 1px) 0 0/14px 14px,
-    #101e2e;
-  color: #9cdaf5;
-  padding: 16px 4px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #101e2e;
 }
-figure svg {
-  display: block;
+figure img,
+.feature figure img {
   width: 100%;
+  height: auto;
+  display: block;
+  image-rendering: pixelated;
+  margin: 0;
 }
 figcaption {
-  font: 12px Mono;
-  color: #cad4df;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  font: 11px Mono;
+  color: #ebf4ff;
+  background: #0a1226e8;
+  padding: 4px 7px;
 }
-.project:nth-of-type(3n + 1) figure,
-.case figure {
-  color: var(--mint);
-}
-.project:nth-of-type(3n + 2) figure {
-  color: #ffcb8b;
+.feature figure {
+  margin: 0 0 12px;
 }
 .credentials {
   align-items: start;
@@ -328,4 +329,291 @@ footer img {
   padding-block: 9px;
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+#proyectos {
+  border-block: 1px solid var(--line);
+}
+#proyectos h2 {
+  margin-bottom: 14px;
+}
+.coleccion,
+.mar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 42px 2.5%;
+}
+.coleccion .project {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  align-items: stretch;
+  gap: 18px;
+  padding: 0;
+  border: 0;
+}
+.coleccion figure img {
+  aspect-ratio: 1.75;
+  object-fit: cover;
+}
+.coleccion .mono {
+  font-size: 12px;
+  color: #ffc883;
+}
+.coleccion .project h3 {
+  font-size: clamp(23px, 1.85vw, 29px);
+  margin: 10px 0;
+  line-height: 1.13;
+}
+.coleccion .project p {
+  font-size: 16px;
+  margin: 0;
+  line-height: 1.5;
+}
+.tipos {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.tipos button,
+.correo button {
+  padding: 9px 13px;
+  color: var(--mint);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-weight: 600;
+  min-height: 44px;
+}
+.tipos [aria-pressed="true"] {
+  background: var(--mint);
+  color: #0d111a;
+}
+#filtrar select {
+  background: #182330;
+  border: 1px solid #758092;
+  border-radius: 6px;
+}
+#cantidad {
+  font: 14px Mono;
+}
+#formacion {
+  background: #121c2b;
+}
+.biblioteca {
+  background:
+    linear-gradient(90deg, #0a111cf7 6%, #0a111ceb 35%, #0a111c1c 88%),
+    url(/assets/archivo/biblioteca.webp) right 54% / 66% auto no-repeat,
+    #0a111c;
+  padding: 42px 4%;
+  margin-bottom: 40px;
+  border-radius: 6px;
+}
+.biblioteca h2 {
+  margin-bottom: 0;
+  max-width: 12ch;
+}
+.credentials h2 {
+  font-size: clamp(27px, 2.4vw, 36px);
+  margin: 8px 0 17px;
+}
+.credentials article {
+  border-color: #455269;
+}
+.credentials h3 {
+  margin: 6px 0;
+}
+.credentials p {
+  margin: 0;
+  font-size: 16px;
+}
+.credentials .period {
+  color: var(--mint);
+}
+.credentials strong {
+  color: #ffcf91;
+  font-weight: 400;
+}
+#intereses .mar {
+  margin-bottom: 18px;
+  gap: 18px;
+}
+#intereses small {
+  color: var(--muted);
+}
+.mar summary {
+  cursor: pointer;
+  list-style: none;
+}
+.mar summary::-webkit-details-marker {
+  display: none;
+}
+.mar summary strong {
+  font: 600 21px Space;
+  display: block;
+  margin-top: 10px;
+}
+.mar summary strong:after {
+  content: "+";
+  float: right;
+  color: var(--mint);
+}
+.mar details[open] strong:after {
+  content: "−";
+}
+.mar p {
+  font-size: 16px;
+}
+.paisaje {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.paisaje img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.75;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+.credencial {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.credencial .actions {
+  margin-left: auto;
+  flex-direction: column;
+  align-items: stretch;
+}
+.credencial .btn {
+  justify-content: center;
+}
+.retrato {
+  image-rendering: pixelated;
+  width: clamp(90px, 11vw, 156px);
+  height: auto;
+  border: 1px solid #a3cae4aa;
+  border-radius: 8px;
+  background: #14243c;
+}
+footer {
+  background:
+    linear-gradient(95deg, #101825 30%, #101825d9),
+    url(/assets/mini-inicio.webp) center/cover;
+  border-top: 1px solid #405068;
+}
+.correo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.correo a {
+  color: var(--mint);
+  font: clamp(16px, 1.65vw, 23px) Mono;
+  text-decoration: underline;
+}
+.correo button {
+  border-color: #667885;
+}
+#respuesta {
+  display: block;
+  min-height: 26px;
+  color: #ffd098;
+}
+@media (max-width: 980px) {
+  .coleccion {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .credencial .actions {
+    margin: 0;
+    flex-direction: row;
+  }
+}
+@media (max-width: 740px) {
+  .coleccion,
+  .mar {
+    grid-template-columns: 1fr;
+    row-gap: 34px;
+  }
+  .coleccion .project {
+    gap: 12px;
+  }
+  .mar .paisaje img {
+    aspect-ratio: 2.25;
+  }
+  .biblioteca {
+    padding: 32px 12px;
+    background-size: cover;
+  }
+  .biblioteca h2 {
+    font-size: 26px;
+  }
+  .credencial {
+    gap: 12px;
+  }
+  .tipos button {
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+  .credencial .actions {
+    gap: 10px;
+  }
+  .reading h3 {
+    overflow-wrap: anywhere;
+  }
+  .feature figcaption {
+    font-size: 10px;
+  }
+  .correo a {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project figure img {
+    transition: scale 0.35s ease-out;
+  }
+  .project:hover figure img {
+    scale: 1.04;
+  }
+  .paisaje.live:after {
+    content: "";
+    position: absolute;
+    bottom: 16%;
+    left: 8%;
+    width: 12%;
+    height: 2px;
+    background: #fff9;
+    box-shadow:
+      12px 6px #fff8,
+      210px -10px #ffeda075,
+      190px 2px #fff6,
+      100px 12px #fff6;
+    animation: olas 3s alternate infinite ease-in-out;
+  }
+  .buceo.live:after {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    left: 55%;
+    bottom: 56%;
+    box-shadow:
+      -6px 4px white,
+      -9px -6px #fff8;
+    animation: burbujas 3s infinite ease-out;
+  }
+  @keyframes olas {
+    to {
+      opacity: 0.12;
+      translate: 16px 2px;
+    }
+  }
+  @keyframes burbujas {
+    to {
+      opacity: 0;
+      translate: -40px -88px;
+    }
+  }
 }
