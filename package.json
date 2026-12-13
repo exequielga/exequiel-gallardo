@@ -11,10 +11,11 @@
     "dev": "node scripts/build.mjs && node scripts/serve.mjs",
     "preview": "node scripts/serve.mjs",
     "test": "node scripts/build.mjs && node --test scripts/test.mjs",
-    "test:ega":"node scripts/ega.mjs",
+    "test:ega": "node scripts/ega.mjs",
     "test:browser": "node scripts/browser.mjs",
     "arte": "node scripts/arte.mjs",
-    "format": "prettier --write src scripts"
+    "format": "prettier --write src scripts",
+    "test:pies": "node scripts/pies.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/space-grotesk": "^5.3.1",

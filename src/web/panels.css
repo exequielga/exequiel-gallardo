@@ -1,0 +1,372 @@
+.roomNav,
+.links,
+.guidebar,
+.quick,
+#term {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.roomNav {
+  margin-left: auto;
+  pointer-events: auto;
+  white-space: nowrap;
+  font: 14px Mono;
+}
+.roomNav button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.chat {
+  position: absolute;
+  translate: -50% -100%;
+  top: 45%;
+  background: #101d2c;
+  color: #ffdd96;
+  font: bold 19px Mono;
+  border-radius: 8px;
+  border: 1px solid #ffda96;
+  min-width: 40px;
+  height: 33px;
+}
+.chat:after {
+  content: "";
+  position: absolute;
+  left: 45%;
+  bottom: -6px;
+  border: solid transparent;
+  border-top-color: #ffda96;
+  border-width: 6px 6px 0;
+}
+.chat:hover,
+.chat.near {
+  background: #ffdd96;
+  color: #111;
+}
+.spot.visited span {
+  color: #ffdf9f;
+  border-color: currentColor;
+}
+.spot.visited:hover span,
+.spot.visited.near span {
+  background: #412714;
+}
+.spot.visited b {
+  background: #ffc778;
+  animation: none;
+}
+#back,
+.plant,
+.npc {
+  transition:
+    translate 0.3s ease-out,
+    transform 0.3s ease-out;
+}
+.npc {
+  translate: calc(var(--pan, 0px) * 0.16);
+}
+#world.enter:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #050b14;
+  pointer-events: none;
+  opacity: 0;
+  animation: iris 0.48s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@keyframes iris {
+  0% {
+    opacity: 0.9;
+    clip-path: inset(0);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(47% 0);
+  }
+}
+#world[data-art="servel"] .plant {
+  display: none;
+}
+#world[data-art="ingresa"] .plant,
+#world[data-art="estudio"] .plant {
+  right: auto;
+  left: -8%;
+  scale: -1 1;
+}
+#world[data-art="servel"] #person img {
+  filter: hue-rotate(-7deg) saturate(0.8);
+}
+#world[data-art="ufro"] #person img,
+#world[data-art="mop"] #person img {
+  filter: brightness(1.15);
+}
+.links,
+.guidebar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 15px;
+}
+.links,
+.quick button,
+#output a,
+#output button,
+#evidence a {
+  color: var(--mint);
+}
+.links :is(button, a):hover,
+#evidence a:hover {
+  text-decoration: underline;
+}
+.guidebar {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 17px;
+}
+.guidebar button,
+.links button,
+.links a {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.demo .actions {
+  gap: 9px;
+}
+.demo button[aria-pressed="true"] {
+  border-color: var(--mint);
+  color: var(--mint);
+  background: #173937;
+}
+.demo label {
+  display: grid;
+  gap: 6px;
+}
+.demo input,
+.demo select {
+  max-width: 100%;
+  padding-inline: 10px;
+}
+.demo output {
+  white-space: pre-line;
+}
+.risk {
+  display: grid;
+  grid-template-columns: repeat(3, 30px);
+  gap: 2px;
+}
+.risk i {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: #182d3b;
+  font: 14px Mono;
+}
+.risk .current {
+  background: #ffd58f;
+  color: #121927;
+}
+#output,
+#term,
+.quick {
+  font: 14px/1.55 Mono;
+  overflow-wrap: anywhere;
+}
+#output {
+  height: min(250px, 35svh);
+  overflow: auto;
+  padding: 16px;
+  white-space: pre-wrap;
+  background: #081713;
+  border: 1px solid #285944;
+  color: var(--mint);
+}
+#output a,
+#output button {
+  display: block;
+  text-decoration: underline;
+  margin-bottom: 8px;
+}
+#output p {
+  margin: 6px 0 12px;
+  color: #d4eee0;
+}
+#term {
+  background: #0b231b;
+  padding: 12px;
+  color: var(--mint);
+}
+#term input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: white;
+  background: transparent;
+  border: 0;
+}
+.quick {
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.quick button {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.quick button:hover,
+.matrix button:hover {
+  border-color: var(--mint);
+}
+.matrix {
+  height: 290px;
+  display: grid;
+  grid-template-columns: 135px 1fr 135px;
+  background: radial-gradient(#37465c 1px, transparent 1px) center/18px 18px;
+}
+.matrix > div {
+  display: grid;
+  align-items: center;
+}
+.matrix svg {
+  width: 100%;
+  height: 100%;
+}
+.matrix path {
+  fill: none;
+  stroke: #526078;
+  stroke-width: 1.2;
+  stroke-dasharray: 5 5;
+  vector-effect: non-scaling-stroke;
+}
+.matrix path.lit {
+  stroke: var(--mint);
+  stroke-dasharray: none;
+  stroke-width: 2;
+}
+.matrix path.selected {
+  stroke: #ffcb7d;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 4px #ffbc4d80);
+}
+.matrix button,
+.matrix a {
+  font: 14px Plex;
+  border: 1px solid #434f62;
+  background: #0c1623;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  border-radius: 5px;
+  padding: 6px 10px;
+  gap: 8px;
+  justify-content: center;
+}
+.matrix a {
+  justify-content: flex-start;
+}
+.matrix img {
+  width: 25px;
+  height: 25px;
+}
+.matrix button[aria-pressed="true"] {
+  background: #ffcf8c;
+  color: #111927;
+  font-weight: 600;
+}
+#evidence {
+  margin: 18px 0;
+  padding-block: 15px;
+  border-block: 1px solid var(--line);
+  font-size: 15px;
+}
+#evidence h3 {
+  font-size: 24px;
+}
+#evidence a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#evidence ul {
+  padding-left: 17px;
+  color: var(--muted);
+}
+#reset {
+  font-size: 14px;
+  text-decoration: underline;
+  margin-top: 17px;
+  color: var(--muted);
+}
+@media (max-width: 760px) {
+  .roomInfo {
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .roomInfo > div:nth-child(2) {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .roomNav button {
+    min-height: 38px;
+  }
+  .chat {
+    min-width: 56px;
+    top: 99%;
+    height: clamp(27px, 8vw, 40px);
+    font-size: 0;
+    z-index: 3;
+  }
+  .chat:before {
+    content: "Hablar";
+    font: 12px Plex;
+  }
+  .chat:after {
+    bottom: 100%;
+    transform: rotate(180deg);
+    pointer-events: none;
+  }
+  .playing .spot:nth-child(3) span {
+    transform: translateX(3px);
+  }
+  .playing .spot[data-id="integracion"] span {
+    transform: translateX(-6px);
+  }
+  .playing .spot span {
+    max-width: 23vw;
+    font-size: clamp(10px, 2.8vw, 13px);
+    padding: 5px;
+  }
+  .playing .spot:nth-child(3) span {
+    right: 0;
+  }
+  .matrix {
+    grid-template-columns: 95px 1fr 90px;
+    height: 265px;
+  }
+  .matrix button,
+  .matrix a {
+    font-size: 12px;
+    padding: 4px;
+    gap: 3px;
+  }
+  .matrix img {
+    width: 17px;
+    height: 17px;
+  }
+  #panel .actions .btn {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .guidebar,
+  .links {
+    gap: 7px;
+    font-size: 13px;
+  }
+  .guidebar .btn {
+    font-size: 13px;
+    padding: 4px 9px;
+  }
+}

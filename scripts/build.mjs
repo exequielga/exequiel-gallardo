@@ -1,0 +1,59 @@
+import { cp, mkdir, readFile, writeFile, rm } from "node:fs/promises";
+import { reading, casePage } from "../src/reading.js";
+import { home } from "../src/home.js";
+import { head } from "../src/layout.js";
+import {
+  profile,
+  projects,
+  career,
+  education,
+  certifications,
+} from "../src/profile.js";
+import { rooms, discoveries } from "../src/mundo.js";
+const dist = new URL("../dist/", import.meta.url);
+await rm(dist, { force: true, recursive: true });
+await mkdir(new URL("casos/", dist), { recursive: true });
+for (const path of ["../public/", "../src/web/"])
+  await cp(new URL(path, import.meta.url), dist, {
+    recursive: true,
+    filter: (src) => !/colegas[0-3]\.webp$/i.test(src),
+  });
+const emit = (file, body) => writeFile(new URL(file, dist), body);
+// Solo la portada incorpora su CSS crítico para evitar solicitudes bloqueantes.
+const links = [
+  ...home.matchAll(/<link rel="stylesheet" href="\/([\w-]+\.css)">/g),
+];
+let landing = home;
+for (const [tag, file] of links) {
+  const css = await readFile(new URL(file, dist), "utf8");
+  landing = landing.replace(tag, () => "<style>" + css + "</style>");
+}
+await emit(
+  "index.html",
+  landing.replace(
+    "<head>",
+    `<head><link rel="preload" href="/assets/movil.webp" as="image" fetchpriority="high" media="(max-width:760px)">`,
+  ),
+);
+await emit("perfil.html", reading);
+for (const [i, p] of projects.entries())
+  await emit("casos/" + p.id + ".html", casePage(p, i));
+await emit(
+  "404.html",
+  head("Página no encontrada") +
+    '<main id="contenido" class="wrap"><h1>Página no encontrada</h1><a href="/">Volver al inicio</a></main></body></html>',
+);
+await emit(
+  "data.js",
+  Object.entries({
+    profile,
+    projects,
+    career,
+    education,
+    certifications,
+    rooms,
+    discoveries,
+  })
+    .map(([key, val]) => "export const " + key + "=" + JSON.stringify(val))
+    .join("\n"),
+);
