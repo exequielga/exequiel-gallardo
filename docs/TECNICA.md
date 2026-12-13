@@ -1,22 +1,24 @@
 # Arquitectura, recursos y mantenimiento
 
+La [última auditoría](calidad/INFORME-FINAL.md) recoge las mediciones de la versión actual. Las nuevas hojas y láminas se documentan en [Inventario](calidad/INVENTARIO-RECURSOS.md).
+
 ## Construcción y lectura
 
-Node.js 22 compila la portada, el perfil, quince rutas de caso y la página 404. El generador incluye en la portada los estilos locales para evitar peticiones bloqueantes y precarga el recorte móvil solo en su rango. El perfil y las fichas tienen HTML completo. El filtro de proyectos se activa por JavaScript y conserva los quince enlaces cuando está inactivo. Ninguna ficha necesita el motor de escenas. La configuración de Pages está en el [README](../README.md).
+Node.js 22 compila la portada, el perfil, diecisiete rutas de caso y la página 404. El generador incluye en la portada los estilos locales para evitar peticiones bloqueantes y precarga el recorte móvil solo en su rango. El perfil y las fichas tienen HTML completo. El filtro de proyectos se activa por JavaScript y conserva los diecisiete enlaces cuando está inactivo. Ninguna ficha necesita el motor de escenas. La configuración de Pages está en el [README](../README.md).
 
 Se mantiene JavaScript modular nativo, HTML, CSS y Canvas 2D. Las escenas tienen una única franja de navegación y los botones, vínculos y diálogos requieren foco y lectura nativos. Esta estructura permite servir los contenidos desde archivos estáticos. La compilación usa únicamente módulos de Node. Las herramientas de preparación de arte y pruebas están fijadas en el lockfile.
 
 | Fuente | Responsabilidad |
 |---|---|
 | `src/original-data.js` | Cargos, períodos, formación, certificaciones y antecedentes de casos. |
-| `src/profile.js` | Selección curricular, descripción, quince fichas y cuatro destacados. |
+| `src/profile.js` | Selección curricular, descripción, diecisiete fichas y cuatro destacados. |
 | `src/mundo.js` | Quince estaciones que conservan las claves del progreso de la base. Relaciona cada estación con el caso y el período del cargo. |
 | `src/layout.js`, `home.js`, `rail.js`, `reading.js` | HTML semántico, acceso ejecutivo, mapa temporal, diagramas y galería. |
 | `scripts/build.mjs` | Copia recursos y módulos, excluye recortes de colegas obsoletos y genera `dist/data.js` para las vistas dinámicas. |
 | `src/web/app.js`, `map.js`, `progress.js`, `profile-map.js` | Estado de guía, foco, descubrimientos y conexiones entre etapas, cargos, siete competencias y proyectos. |
 | `src/web/engine.js`, `camera.js`, `effects.js` | Bucle, cámara suavizada, recortes por plano, luces y señales de pantalla. |
 | `src/web/scenes.js`, `routes.js`, `navigation.js` | Coordenadas, restricciones del suelo, órdenes, marcha y cancelación. |
-| `src/web/demos.js`, `terminal.js` y `audio.js` | Ejercicios, comandos locales y notas sintetizadas. |
+| `src/web/demos.js`, `terminal.js` y `audio.js` | Ejercicios, comandos locales y música con efectos sintetizados en `partitura.js`. |
 
 ## Escenas y entradas
 
@@ -37,11 +39,11 @@ Los PNG ilustrados se crearon para este proyecto mediante la herramienta integra
 | Original de trabajo | Distribución y uso |
 |---|---|
 | inicio, ufro, ingresa, taller, chile y mop, 1774 × 887 | WebP de 1728 × 864, 900 × 450 y 520 × 260. Los nombres públicos estudio y servel corresponden a taller y chile. La portada tiene además un recorte móvil de 500 × 450. |
-| ega1 a ega5, 1254 × 1254 | Cinco atlas WebP de 1200 × 1200, cinco vistas iniciales de 300 × 300 y retratos de diálogo de 104 × 104. |
+| actual1 a actual5, 1254 × 1254 | Cinco atlas WebP de 1200 × 1200, cinco vistas iniciales de 300 × 300 y retratos de diálogo de 104 × 104. |
 | equipo, 1254 × 1254 | Atlas de cuatro personajes secundarios y cuatro gestos por personaje. La consultora con tableta aparece en dos ambientes. |
 | iconos, 2172 × 724 y plantas, 1536 × 1024 | Cinco iconos de 96 × 96 y vegetación de 330 × 330. |
 | estudio, servel y colegas | Originales anteriores conservados para comparación. Las imágenes de referencia de diseño y los descartes no forman parte de la aplicación. |
-| Monograma y diagramas | SVG de creación propia, sello del navegador, dos variantes de la marca, quince esquemas conceptuales y mapa de competencias. |
+| Monograma y circuito | SVG de creación propia, sello del navegador, dos variantes de la marca, mapa de competencias. |
 | CV público | PDF de dos páginas suministrado sin modificaciones. Se fuerza el tratamiento binario en Git. |
 | Fontsource | Space Grotesk variable, IBM Plex Sans 400 y 600, IBM Plex Mono 500 y Silkscreen 400. Subconjuntos latinos WOFF2 bajo SIL Open Font License 1.1, con textos de licencia en `public/fonts/`. |
 

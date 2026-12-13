@@ -1,3 +1,5 @@
+> Antecedente de la revisión 52a49ba. Las mediciones y trazas en docs/pruebas se regeneran con cada ejecución. Consulta el [informe vigente](calidad/INFORME-FINAL.md) y su [matriz de 42 criterios](calidad/MATRIZ-ACEPTACION.md).
+
 # EGA · Informe de aceptación del 13 de diciembre de 2026
 
 El sitio se compiló en Windows con Node.js 22.17.0. Se sirvió `dist/` por HTTP en 127.0.0.1. Se usaron Playwright, Chromium 159.0.8154.6 sin ventana, axe-core y Lighthouse 12.8.2. Las comprobaciones incluyen navegación con animaciones activas, emulación táctil y preferencia de movimiento reducido.

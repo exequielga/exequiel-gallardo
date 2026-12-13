@@ -2,7 +2,7 @@
   {
     "width": 1366,
     "sel": ".intro h1",
-    "min": 12.61,
+    "min": 12.58,
     "limit": 3
   },
   {
@@ -26,7 +26,7 @@
   {
     "width": 1366,
     "sel": ".intro a.btn",
-    "min": 16.19,
+    "min": 16.17,
     "limit": 4.5
   },
   {
@@ -116,7 +116,7 @@
   {
     "width": 390,
     "sel": ".intro a.btn",
-    "min": 13.67,
+    "min": 13.82,
     "limit": 4.5
   },
   {

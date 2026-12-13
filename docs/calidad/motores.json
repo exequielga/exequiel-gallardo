@@ -1,0 +1,98 @@
+{
+  "firefox": {
+    "pages": [
+      {
+        "width": 1366,
+        "height": 768,
+        "overflow": 0,
+        "cta": 149.53334045410156,
+        "rail": 622
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "cta": 163.76666259765625,
+        "rail": 720
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "overflow": 0,
+        "cta": 172.3000030517578,
+        "rail": 900
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "cta": 272.1999969482422,
+        "rail": 728
+      },
+      {
+        "width": 320,
+        "height": 640,
+        "overflow": 0,
+        "cta": 270,
+        "rail": 524
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "cta": 248.35000610351562,
+        "rail": 874
+      }
+    ],
+    "errors": [],
+    "version": "142.0.1"
+  },
+  "webkit": {
+    "pages": [
+      {
+        "width": 1366,
+        "height": 768,
+        "overflow": 0,
+        "cta": 149,
+        "rail": 622
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "cta": 163,
+        "rail": 720
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "overflow": 0,
+        "cta": 171,
+        "rail": 900
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "cta": 268,
+        "rail": 728
+      },
+      {
+        "width": 320,
+        "height": 640,
+        "overflow": 0,
+        "cta": 266,
+        "rail": 524
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "cta": 246,
+        "rail": 874
+      }
+    ],
+    "errors": [],
+    "version": "26.4"
+  }
+}

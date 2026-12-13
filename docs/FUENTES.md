@@ -17,4 +17,4 @@ La ficha laboral de Servel indica enero de 2022 a septiembre de 2023. El perfil 
 
 ## Enlaces externos
 
-Se consultaron páginas públicas del IIE, Comisión Ingresa, las dos plataformas de solicitud y certificados. El acceso de la herramienta web al simulador, al mapa y a LinkedIn fue limitado. Se cotejaron sus direcciones con las entregadas. No se realizaron solicitudes, trámites ni pruebas con cuentas. Las simulaciones funcionan íntegramente en el navegador.
+El 13 de diciembre de 2026 se volvió a comprobar el acceso inicial con Chromium. Los [siete destinos](calidad/INVENTARIO-RECURSOS.md) devolvieron HTTP 200, incluido el mapa tras un primer intento que superó 12 segundos. Las descripciones y la participación en los juegos proceden del titular. No se inició sesión ni se enviaron datos. La visita no determina la fecha de creación ni la autoría. La dirección de LinkedIn se conserva según el encargo.

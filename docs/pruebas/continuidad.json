@@ -12,12 +12,12 @@
       "status": 200
     },
     {
-      "path": "/casos/certificates.html",
+      "path": "/casos/hormigon.html",
       "width": 320,
       "status": 200
     },
     {
-      "path": "/casos/register.html",
+      "path": "/casos/michis.html",
       "width": 320,
       "status": 200
     },
@@ -27,7 +27,17 @@
       "status": 200
     },
     {
+      "path": "/casos/certificates.html",
+      "width": 320,
+      "status": 200
+    },
+    {
       "path": "/casos/simulator.html",
+      "width": 320,
+      "status": 200
+    },
+    {
+      "path": "/casos/register.html",
       "width": 320,
       "status": 200
     },
@@ -52,22 +62,7 @@
       "status": 200
     },
     {
-      "path": "/casos/sep.html",
-      "width": 320,
-      "status": 200
-    },
-    {
-      "path": "/casos/compras.html",
-      "width": 320,
-      "status": 200
-    },
-    {
-      "path": "/casos/cesantia.html",
-      "width": 320,
-      "status": 200
-    },
-    {
-      "path": "/casos/contingencia.html",
+      "path": "/casos/electoral.html",
       "width": 320,
       "status": 200
     },
@@ -82,7 +77,22 @@
       "status": 200
     },
     {
-      "path": "/casos/electoral.html",
+      "path": "/casos/cesantia.html",
+      "width": 320,
+      "status": 200
+    },
+    {
+      "path": "/casos/contingencia.html",
+      "width": 320,
+      "status": 200
+    },
+    {
+      "path": "/casos/sep.html",
+      "width": 320,
+      "status": 200
+    },
+    {
+      "path": "/casos/compras.html",
       "width": 320,
       "status": 200
     }

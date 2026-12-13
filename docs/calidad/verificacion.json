@@ -1,0 +1,217 @@
+{
+  "urls": [
+    "https://mopzaniarcc.pages.dev/",
+    "https://juego-joso-antu.pages.dev/",
+    "https://maparcc.mop.gob.cl/",
+    "https://certificadosproveedores.mop.gob.cl/",
+    "https://simuladordeobrasrcc.mop.gob.cl/",
+    "https://cesantia.ingresa.cl/",
+    "https://contingencia.ingresa.cl/"
+  ],
+  "errors": [],
+  "filters": [
+    [
+      "todos",
+      [
+        "hormigon",
+        "michis",
+        "tenders",
+        "certificates",
+        "simulator",
+        "register",
+        "rag",
+        "graph",
+        "control",
+        "creative",
+        "electoral",
+        "boleta",
+        "rural",
+        "cesantia",
+        "contingencia",
+        "sep",
+        "compras"
+      ]
+    ],
+    [
+      "personal",
+      [
+        "michis",
+        "creative"
+      ]
+    ],
+    [
+      "institucional",
+      [
+        "hormigon",
+        "tenders",
+        "certificates",
+        "simulator",
+        "register",
+        "rag",
+        "graph",
+        "control",
+        "electoral",
+        "boleta",
+        "rural",
+        "cesantia",
+        "contingencia",
+        "sep",
+        "compras"
+      ]
+    ],
+    [
+      "todos",
+      [
+        "hormigon",
+        "michis",
+        "tenders",
+        "certificates",
+        "simulator",
+        "register",
+        "rag",
+        "graph",
+        "control",
+        "creative",
+        "electoral",
+        "boleta",
+        "rural",
+        "cesantia",
+        "contingencia",
+        "sep",
+        "compras"
+      ]
+    ],
+    [
+      "1",
+      [
+        "sep",
+        "compras"
+      ]
+    ],
+    [
+      "2",
+      [
+        "cesantia",
+        "contingencia"
+      ]
+    ],
+    [
+      "3",
+      [
+        "boleta",
+        "rural"
+      ]
+    ],
+    [
+      "4",
+      [
+        "electoral"
+      ]
+    ],
+    [
+      "5",
+      [
+        "hormigon",
+        "tenders",
+        "certificates",
+        "simulator",
+        "register",
+        "rag",
+        "graph",
+        "control"
+      ]
+    ],
+    [
+      "0",
+      [
+        "michis",
+        "creative"
+      ]
+    ]
+  ],
+  "checks": [
+    "Audio, recarga, volumen, rechazo, visibilidad simulada y una fuente",
+    "Siete enlaces, fichas y diez filtros sin saltos",
+    "Notas, correo, portapapeles y selección alternativa",
+    "Barra, pie y reflujo de 200 % equivalente en píxeles CSS"
+  ],
+  "music": {
+    "peak": 0.35182011127471924,
+    "rms": 0.07908453863169704,
+    "duration": 13.333333333333334,
+    "loop": true,
+    "state": "running"
+  },
+  "events": [
+    {
+      "type": "escena",
+      "scene": 0,
+      "enabled": true,
+      "state": "running",
+      "volume": 0
+    },
+    {
+      "type": "inicio",
+      "scene": 0,
+      "enabled": true,
+      "state": "running",
+      "volume": 0.20000000298023224
+    },
+    {
+      "type": "volumen",
+      "scene": 0,
+      "enabled": true,
+      "state": "running",
+      "volume": 0.20999999344348907
+    },
+    {
+      "type": "escena",
+      "scene": 3,
+      "enabled": true,
+      "state": "running",
+      "volume": 0.20999999344348907
+    },
+    {
+      "type": "oculto",
+      "scene": 3,
+      "enabled": true,
+      "state": "suspended",
+      "volume": 0
+    },
+    {
+      "type": "visible",
+      "scene": 3,
+      "enabled": true,
+      "state": "running",
+      "volume": 0.20999999344348907
+    },
+    {
+      "type": "silencio",
+      "scene": 3,
+      "enabled": false,
+      "state": "suspended",
+      "volume": 0
+    },
+    {
+      "type": "escena",
+      "scene": 3,
+      "enabled": true,
+      "state": "running",
+      "volume": 0
+    },
+    {
+      "type": "inicio",
+      "scene": 3,
+      "enabled": true,
+      "state": "running",
+      "volume": 0.20999999344348907
+    }
+  ],
+  "failure": {
+    "type": "rechazo",
+    "scene": 3,
+    "enabled": false,
+    "state": "suspended",
+    "volume": 0
+  }
+}
