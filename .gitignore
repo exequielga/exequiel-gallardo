@@ -29,3 +29,8 @@ Thumbs.db
 # Configuración local
 .vscode/
 .idea/
+
+# Salidas transitorias de las pruebas locales
+test-results/
+playwright-report/
+entrega/

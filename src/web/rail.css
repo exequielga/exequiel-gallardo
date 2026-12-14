@@ -46,20 +46,14 @@ body:has(.reader) {
   position: absolute;
   width: 7%;
   aspect-ratio: 3.7;
-  border: 2px dashed #a2ffd3;
+  border: 2px solid #ffce8a;
+  box-shadow: 0 0 0 1px #121928b3;
   border-radius: 50%;
-  background: #16cd8a33;
+  background: #ffd08621;
   pointer-events: none;
   translate: -50% -50%;
 }
-.spot.target span {
-  color: #172023;
-  background: #ffce8c;
-  border-color: #ffce8c;
-}
-#person:after {
-  display: none;
-}
+
 #person em {
   position: absolute;
   left: 50%;
@@ -89,9 +83,7 @@ body:has(.reader) {
 #stage #person img {
   image-rendering: pixelated;
 }
-#stage #person img + img {
-  pointer-events: none;
-}
+
 #stage #person[data-state="desplazamiento"]:before {
   width: 88%;
   left: 6%;
@@ -144,9 +136,6 @@ dialog .bar #close {
   .playing #walk,
   .playing .tools {
     bottom: 10px;
-  }
-  .playing #scene:has(#person[data-state="desplazamiento"]) ~ .tools {
-    opacity: 0.65;
   }
 }
 @media (min-width: 971px) and (max-height: 835px) {
@@ -322,10 +311,7 @@ dialog .bar #close {
   transform: scale(var(--dir, 1), -1);
   mask-image: linear-gradient(0deg, #0006, transparent 26%);
 }
-#world[data-art="ufro"] canvas:first-of-type,
-#world[data-art="mop"] canvas:first-of-type {
-  filter: brightness(1.09);
-}
+
 #person em {
   font-style: normal;
 }

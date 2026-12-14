@@ -160,12 +160,12 @@ test("EGA-18 · fotos excluidas de distribución e índice", async () => {
     "0F458EFE18DFA83579C7278C86546B9E8350F6708EEBE946A2F351A18A730034",
     "2131C8248699389F7CB9D719B7315FA4E2593EE7A6D3060B7389F8535368BC47",
   ]);
-  const check = async (name) => {
+  const check = async (name, indexed) => {
     assert.doesNotMatch(
       name,
       /referencias-privadas|rostro-oficina|postura-chaqueta|marcha-cuerpo|postura-frontal|frente-barba|postura-sentado/i,
     );
-    const data = await readFile(name);
+    const data = indexed ?? (await readFile(name));
     assert.ok(
       !hashes.has(
         createHash("sha256").update(data).digest("hex").toUpperCase(),
@@ -178,12 +178,37 @@ test("EGA-18 · fotos excluidas de distribución e índice", async () => {
       if ((await stat(dir + "/" + f)).isFile()) await check(dir + "/" + f);
   }
   if (await stat(".git").catch(() => null)) {
-    const tracked = execFileSync("git", ["ls-files", "-z"], {
+    const tracked = execFileSync("git", ["ls-files", "--stage", "-z"], {
       encoding: "utf8",
     })
       .split("\0")
       .filter(Boolean);
-    for (const f of tracked) await check(f);
+    // El índice puede contener otra versión o una ruta eliminada del árbol de trabajo.
+    const entries = tracked.map((row) => {
+      const tab = row.indexOf("\t");
+      return { name: row.slice(tab + 1), oid: row.slice(0, tab).split(" ")[1] };
+    });
+    const blobs = execFileSync("git", ["cat-file", "--batch"], {
+      input: entries.map((e) => e.oid + "\n").join(""),
+      maxBuffer: 256 * 1024 * 1024,
+    });
+    let offset = 0;
+    for (const { name, oid } of entries) {
+      const end = blobs.indexOf(10, offset);
+      const [hash, type, size] = blobs
+        .toString("ascii", offset, end)
+        .split(" ");
+      assert.equal(hash, oid);
+      assert.equal(type, "blob");
+      await check(name, blobs.subarray(end + 1, end + 1 + Number(size)));
+      offset = end + 2 + Number(size);
+      if (
+        await stat(name).catch((e) => {
+          if (e.code !== "ENOENT") throw e;
+        })
+      )
+        await check(name);
+    }
   }
   assert.match(await readFile("dist/index.html", "utf8"), /EGA/);
 });

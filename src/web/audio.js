@@ -60,8 +60,29 @@ export function tone(freq = 420) {
   osc.start();
   osc.stop(now + 0.19);
 }
+// Impacto corto de talón, sincronizado con los dos contactos de cada ciclo.
+let lastStep = -1;
+export function footstep(left) {
+  if (!enabled || !music || document.hidden || audio.state !== "running")
+    return;
+  const t = audio.currentTime;
+  if (t - lastStep < 0.16) return;
+  lastStep = t;
+  const osc = audio.createOscillator(),
+    gain = audio.createGain();
+  osc.frequency.setValueAtTime(left ? 156 : 144, t);
+  osc.frequency.exponentialRampToValueAtTime(68, t + 0.07);
+  gain.gain.setValueAtTime(0, t);
+  gain.gain.linearRampToValueAtTime(0.035, t + 0.006);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.085);
+  osc.connect(gain).connect(master);
+  osc.start(t);
+  osc.stop(t + 0.09);
+  event("paso");
+}
 function stop(type) {
   enabled = false;
+  lastStep = -1;
   request++;
   if (master) volume();
   if (audio) audio.suspend().catch(() => {});

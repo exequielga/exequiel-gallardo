@@ -1,4 +1,5 @@
 import { floorPlan, clamp, distance } from "./routes.js";
+import { footstep } from "./audio.js";
 const byId = (id) => document.getElementById(id);
 const world = byId("world"),
   person = byId("person"),
@@ -8,13 +9,12 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const held = new Set();
 let serial = 0,
   order = null,
-  config,
   plan,
+  config,
   position,
   dir = 1,
   phase = 0,
-  speed = 0,
-  turn = 0,
+  timer,
   elapsed = 0,
   frame = -1;
 let chapter,
@@ -78,30 +78,35 @@ function setPosition(p) {
 function face(sign) {
   if (!sign || dir === sign) return;
   dir = sign;
-  turn = 90;
+
   person.style.setProperty("--dir", dir);
 }
 function clearUi() {
   marker.hidden = true;
   delete world.dataset.exit;
   status.textContent = "";
-  document.querySelector(".target")?.classList.remove("target");
+  const target = document.querySelector(".target");
+  if (target) {
+    target.classList.remove("target");
+    target.removeAttribute("aria-busy");
+    delete target.dataset.travel;
+  }
 }
 export function cancel(reason = "cancelar") {
   const previous = order;
   order = null;
   held.clear();
-  speed = turn = phase = 0;
+  phase = 0;
   clearUi();
   if (previous) dispatch("cancelación", previous, reason);
   state("reposo");
   pose(8);
 }
 export const moving = () => Boolean(order);
-export const cameraTarget = () => ({
-  x: position?.x ?? 50,
-  target: order?.look,
-});
+export const inMotion = () => moving() || held.size > 0;
+function wake() {
+  world.dispatchEvent(new Event("paso"));
+}
 export const motionOn = () => active;
 function motion(value) {
   cancel("movimiento");
@@ -110,10 +115,7 @@ function motion(value) {
   const button = byId("motion");
   button.setAttribute("aria-pressed", active);
   button.title = active ? "Pausar animación" : "Animar";
-  if (!active) {
-    byId("back").style.transform = "";
-    world.style.setProperty("--pan", "0px");
-  }
+
   world.dispatchEvent(new Event("motion"));
 }
 byId("motion").onclick = () => motion(!active);
@@ -144,8 +146,9 @@ function loadAtlas(stage) {
 }
 export function enter(c, index) {
   cancel("capítulo");
-  config = c;
+  clearTimeout(timer);
   chapter = index;
+  config = c;
   plan = floorPlan(c);
   const stage = index || 5;
   const previous = person.dataset.stage;
@@ -158,7 +161,7 @@ export function enter(c, index) {
     person.querySelector("img").src = "/assets/ega/inicio" + stage + ".webp";
     if (index) loadAtlas(stage);
     else
-      setTimeout(() => {
+      timer = setTimeout(() => {
         if (!chapter && !atlas) loadAtlas(stage);
       }, 2600);
   }
@@ -183,8 +186,7 @@ function execute() {
 }
 function arrive(immediate = false) {
   const job = order;
-  speed = 0;
-  turn = 0;
+
   face(Math.sign(job.look - position.x));
   dispatch("llegada", job);
   if (!job.action || immediate) {
@@ -192,6 +194,8 @@ function arrive(immediate = false) {
     pose(8);
     return;
   }
+  if (job.trigger) job.trigger.dataset.travel = "activa";
+  if (job.label !== "suelo") status.textContent = "Llegada · " + job.label;
   state("llegada");
   pose(8);
 }
@@ -199,10 +203,36 @@ function request(label, target, action, look, trigger) {
   cancel("nuevo destino");
   if (!atlas) loadAtlas(chapter || 5);
   const path = plan.route(position, target);
-  order = { id: ++serial, chapter, label, path, action, look };
+  const length = path.reduce(
+    (sum, p, i) => sum + distance(i ? path[i - 1] : position, p),
+    0,
+  );
+  const ramp = Math.min(180, Math.sqrt(length / 0.00023));
+  const cruise = Math.min(0.0414, ramp * 0.00023);
+  const duration = length / (cruise || 1) + ramp;
+  order = {
+    id: ++serial,
+    chapter,
+    label,
+    path,
+    action,
+    look,
+    trigger,
+    length,
+    ramp,
+    cruise,
+    duration,
+    covered: 0,
+    turn: Math.sign(target.x - position.x) === -dir ? 75 : 0,
+  };
   dispatch("solicitud", order);
   if (!active) {
-    setPosition(target);
+    // La lectura inmediata conserva el punto de apoyo para las interacciones.
+    if (!action)
+      manual(
+        clamp(target.x - position.x, -4, 4),
+        clamp(target.y - position.y, -2, 2),
+      );
     arrive(true);
     return;
   }
@@ -215,10 +245,15 @@ function request(label, target, action, look, trigger) {
   marker.style.top = target.y + "%";
   if (label.startsWith("Salida"))
     world.dataset.exit = target.x < 50 ? "izquierda" : "derecha";
-  trigger?.classList.add("target");
+  if (trigger) {
+    trigger.classList.add("target");
+    trigger.dataset.travel = "seleccionada";
+    trigger.setAttribute("aria-busy", "true");
+  }
   if (label !== "suelo") status.textContent = "→ " + label;
   state("desplazamiento");
   dispatch("marcha", order);
+  wake();
 }
 export function approach(label, x, action, trigger, door = false) {
   const target = door ? plan.valid(x, config.floor) : plan.anchor(x);
@@ -254,24 +289,21 @@ function manual(dx, dy) {
   moveTo(next);
 }
 function moveTo(next) {
+  const traveled = distance(position, next);
+  if (traveled < 1e-7) {
+    pose(8);
+    return;
+  }
   const vertical =
     Math.abs(next.x - position.x) < 0.0001 && next.y !== position.y;
   const back = next.y < position.y;
   face(Math.sign(next.x - position.x));
-  phase = (phase + (distance(position, next) * 8) / 25) % 8;
+  const prior = phase;
+  phase = (phase + (traveled * 8) / 25) % 8;
   setPosition(next);
-
-  pose(
-    vertical
-      ? back
-        ? 13
-        : 12
-      : turn > 0
-        ? 12
-        : speed > 0 && speed < 0.012
-          ? 2
-          : Math.floor(phase),
-  );
+  if (active && Math.floor(prior / 4) !== Math.floor(phase / 4))
+    footstep(phase < 4);
+  pose(vertical ? (back ? 13 : 12) : Math.floor(phase));
 }
 document.addEventListener("keydown", (e) => {
   if (
@@ -302,7 +334,9 @@ document.addEventListener("keydown", (e) => {
     }
     if (!atlas) loadAtlas(chapter || 5);
     if (active) {
+      if (held.has(key)) return;
       held.add(key);
+      wake();
       state("desplazamiento");
     } else {
       manual({ a: -4, d: 4 }[key] || 0, { w: -2, s: 2 }[key] || 0);
@@ -321,24 +355,25 @@ document.addEventListener("keyup", (e) => {
   held.delete(controls[e.key.toLowerCase()]);
   if (!held.size && !order && person.dataset.state === "desplazamiento") {
     state("reposo");
-    speed = 0;
+
     pose(8);
   }
 });
-world.onblur = () => {
-  if (held.size) cancel("foco");
-};
+for (const node of [world, byId("place")])
+  node.addEventListener("blur", () => {
+    if (held.size) cancel("foco");
+  });
 for (const b of document.querySelectorAll("[data-step]"))
   b.onclick = () => walk(position.x + Number(b.dataset.step) * 10, position.y);
 byId("use").onclick = () => nearest()?.click();
 export function tick(dt) {
   if (!active) return;
+  if (!ready && (order || held.size)) return;
   elapsed += dt;
-  turn = Math.max(0, turn - dt);
+
   const dx = Number(held.has("d")) - Number(held.has("a")),
     dy = Number(held.has("s")) - Number(held.has("w"));
   if (dx || dy) {
-    if (!ready) return;
     manual(dx * dt * 0.034, dy * dt * 0.014);
     return;
   }
@@ -347,7 +382,6 @@ export function tick(dt) {
     pose(t < 1800 ? 8 : t < 2700 ? 9 : t < 2810 ? 10 : 11);
     return;
   }
-  if (!ready) return;
   if (person.dataset.state === "llegada") {
     if (elapsed >= 110) {
       state("interacción");
@@ -377,21 +411,40 @@ export function tick(dt) {
     );
     return;
   }
-  const target = order.path[0],
-    d = distance(position, target);
-  const remaining = order.path.reduce(
-    (sum, p, i, arr) => sum + distance(i ? arr[i - 1] : position, p),
-    0,
-  );
-  speed = Math.min(0.042, speed + dt * 0.00023, Math.sqrt(0.00049 * remaining));
-  const ratio = d ? Math.min(1, (speed * dt) / d) : 1;
-  moveTo({
-    x: position.x + (target.x - position.x) * ratio,
-    y: position.y + (target.y - position.y) * ratio,
-  });
-  if (ratio === 1) {
-    order.path.shift();
-    if (!order.path.length) arrive();
+  // Distancia analítica del perfil trapezoidal. Consumir todos los tramos que
+  // quepan en este fotograma evita una pausa artificial en cada esquina.
+  const { turn, length, ramp, cruise, duration, path, trigger } = order;
+  if (elapsed < turn) {
+    pose(12);
+    return;
   }
+  const t = Math.min(duration, elapsed - turn);
+  const traveled =
+    t < ramp
+      ? (cruise * t * t) / (2 * ramp)
+      : t > duration - ramp
+        ? length - (cruise * (duration - t) ** 2) / (2 * ramp)
+        : cruise * (t - ramp / 2);
+  if (trigger && trigger.dataset.travel === "seleccionada" && traveled > 0)
+    trigger.dataset.travel = "marcha";
+  let delta = traveled - order.covered;
+  order.covered = traveled;
+  while (path.length && (delta > 0 || t >= duration)) {
+    const target = path[0],
+      d = distance(position, target);
+    if (delta >= d - 1e-7 || t >= duration) {
+      moveTo(target);
+      path.shift();
+      delta -= d;
+    } else {
+      const ratio = delta / d;
+      moveTo({
+        x: position.x + (target.x - position.x) * ratio,
+        y: position.y + (target.y - position.y) * ratio,
+      });
+      break;
+    }
+  }
+  if (!path.length) arrive();
 }
 motion(active);

@@ -1,0 +1,132 @@
+Cambios locales respecto de 66c7014
+M  Modificado · D  Eliminado · ??  Nuevo sin agregar al índice
+
+ M .gitignore
+ M README.md
+ M docs/TECNICA.md
+ M docs/calidad/etapas.json
+ M docs/pruebas/borde-corregido.png
+ M docs/pruebas/caso.png
+ M docs/pruebas/comparacion.png
+ M docs/pruebas/contraste.json
+ M docs/pruebas/cuadros.json
+ M docs/pruebas/demo-arquitectura.png
+ M docs/pruebas/demo-auditoria.png
+ M docs/pruebas/demo-consultoria.png
+ M docs/pruebas/demo-continuidad.png
+ M docs/pruebas/demo-datos.png
+ M docs/pruebas/demo-diseno.png
+ M docs/pruebas/demo-formacion.png
+ M docs/pruebas/demo-gestion.png
+ M docs/pruebas/demo-ia.png
+ M docs/pruebas/demo-integracion.png
+ M docs/pruebas/demo-proyectos.png
+ M docs/pruebas/demo-registro.png
+ M docs/pruebas/demo-riesgos.png
+ M docs/pruebas/demo-seguridad.png
+ M docs/pruebas/demo-software.png
+ M docs/pruebas/flujo1024.png
+ M docs/pruebas/flujo1440.png
+ M docs/pruebas/flujo1920.png
+ M docs/pruebas/flujo320.png
+ M docs/pruebas/flujo390.png
+ M docs/pruebas/flujo768.png
+ M docs/pruebas/inicio1024.png
+ M docs/pruebas/inicio1366.png
+ M docs/pruebas/inicio1440.png
+ M docs/pruebas/inicio1920.png
+ M docs/pruebas/inicio320.png
+ M docs/pruebas/inicio390.png
+ M docs/pruebas/inicio768.png
+ M docs/pruebas/lighthouse-inicio.json
+ M docs/pruebas/lighthouse-perfil.json
+ M docs/pruebas/mapa-movil.png
+ M docs/pruebas/mapa.png
+ M docs/pruebas/marcha.png
+ M docs/pruebas/movil-2.png
+ M docs/pruebas/movil-3.png
+ M docs/pruebas/movil-4.png
+ M docs/pruebas/movil-5.png
+ M docs/pruebas/navegacion.webm
+ M docs/pruebas/pies.json
+ M docs/pruebas/proyectos.png
+ M docs/pruebas/sala-1.png
+ M docs/pruebas/sala-2.png
+ M docs/pruebas/sala-3.png
+ M docs/pruebas/sala-4.png
+ M docs/pruebas/sala-5.png
+ M docs/pruebas/sintesis.png
+ M docs/pruebas/terminal.png
+ M docs/pruebas/traza-ega.json
+ M docs/pruebas/ufro1024.png
+ M docs/pruebas/ufro1440.png
+ M docs/pruebas/ufro1920.png
+ M docs/pruebas/ufro320.png
+ M docs/pruebas/ufro390.png
+ M docs/pruebas/ufro768.png
+ M docs/pruebas/video-cuadros.png
+ M package.json
+ M scripts/ega.mjs
+ M scripts/enlaces.mjs
+ M scripts/etapas.mjs
+ M scripts/pies.mjs
+ M scripts/test.mjs
+ M src/home.js
+ M src/web/app.js
+ M src/web/audio.js
+ D src/web/camera.js
+ M src/web/edicion.css
+ M src/web/effects.js
+ M src/web/engine.js
+ M src/web/nav.js
+ M src/web/navigation.js
+ M src/web/panels.css
+ M src/web/profile-map.js
+ M src/web/rail.css
+ M src/web/reading.css
+ M src/web/scenes.js
+ M src/web/styles.css
+ M src/web/terminal.js
+ M src/web/viaje.css
+?? docs/estabilidad/INFORME.md
+?? docs/estabilidad/antes-0.png
+?? docs/estabilidad/antes-1.png
+?? docs/estabilidad/antes-1280.png
+?? docs/estabilidad/antes-2.png
+?? docs/estabilidad/antes-3.png
+?? docs/estabilidad/antes-320.png
+?? docs/estabilidad/antes-390.png
+?? docs/estabilidad/antes-4.png
+?? docs/estabilidad/antes-5.png
+?? docs/estabilidad/antes-cuadros.json
+?? docs/estabilidad/antes-dialogo.png
+?? docs/estabilidad/antes-lighthouse.json
+?? docs/estabilidad/antes-perfil.json
+?? docs/estabilidad/antes.json
+?? docs/estabilidad/archivos.txt
+?? docs/estabilidad/ciclos.json
+?? docs/estabilidad/despues-0.png
+?? docs/estabilidad/despues-1.png
+?? docs/estabilidad/despues-1280.png
+?? docs/estabilidad/despues-1366.png
+?? docs/estabilidad/despues-1440.png
+?? docs/estabilidad/despues-1920.png
+?? docs/estabilidad/despues-2.png
+?? docs/estabilidad/despues-3.png
+?? docs/estabilidad/despues-320.png
+?? docs/estabilidad/despues-390.png
+?? docs/estabilidad/despues-4.png
+?? docs/estabilidad/despues-5.png
+?? docs/estabilidad/despues-768.png
+?? docs/estabilidad/despues-dialogo.png
+?? docs/estabilidad/ejecucion.txt
+?? docs/estabilidad/enlaces.txt
+?? docs/estabilidad/etiquetas.json
+?? docs/estabilidad/horizontal.json
+?? docs/estabilidad/index.html
+?? docs/estabilidad/mediciones.json
+?? docs/estabilidad/panel-320.png
+?? docs/estabilidad/panel-390.png
+?? docs/estabilidad/privacidad.json
+?? scripts/confort.mjs
+?? scripts/estabilidad.mjs

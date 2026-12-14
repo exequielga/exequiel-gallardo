@@ -13,6 +13,7 @@ fs.mkdirSync(out, { recursive: true });
 const log = [],
   errors = [];
 for (const [width, height] of [
+  [1280, 720],
   [1366, 768],
   [1440, 900],
   [1920, 1080],

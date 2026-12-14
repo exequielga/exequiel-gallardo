@@ -12,8 +12,8 @@ export const home =
  <div id="scene">
   <div id="world" tabindex="0" role="group" aria-label="Escenario. Usa flechas o WASD para moverte y E para interactuar.">
    <picture><source id="mobileAvif" type="image/avif" media="(max-width:760px)" srcset="/assets/movil.avif"><source id="portrait" media="(max-width:760px)" srcset="/assets/movil.webp"><img id="back" alt="" width="1728" height="864" fetchpriority="high" srcset="/assets/compacta-inicio.webp 900w, /assets/inicio.webp 1728w" sizes="(max-width: 600px) 450px, 100vw" src="/assets/inicio.webp"></picture>
-   <div id="entorno"></div><div id="suelo"></div><div id="light"></div><canvas id="ambient" width="960" height="480" aria-hidden="true"></canvas>
-   <div id="destination" hidden></div><div id="person"><img src="/assets/ega/inicio5.webp" alt="EGA, personaje ilustrado"><canvas width="300" height="300" aria-hidden="true"></canvas><canvas width="300" height="300" aria-hidden="true"></canvas><em>EGA</em></div>
+   <div id="light"></div><canvas id="ambient" width="960" height="480" aria-hidden="true"></canvas>
+   <div id="destination" aria-hidden="true" hidden></div><div id="person"><img src="/assets/ega/inicio5.webp" alt="EGA, personaje ilustrado"><canvas width="300" height="300" aria-hidden="true"></canvas><canvas width="300" height="300" aria-hidden="true"></canvas><em>EGA</em></div>
    <div class="plant"></div>
   </div>
   <div id="spots"></div>

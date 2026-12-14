@@ -22,11 +22,11 @@ if (bar) {
       const b = j.getBoundingClientRect();
       return b.top <= innerHeight * 0.48 && b.bottom > innerHeight * 0.48;
     });
+    const stage = Number(document.querySelector("main").dataset.stage);
     for (const a of bar.querySelectorAll("[data-room]")) {
       if (
         (job && job.id === "etapa-" + (+a.dataset.room + 1)) ||
-        Number(document.querySelector("main").dataset.stage) ===
-          +a.dataset.room + 1
+        stage === +a.dataset.room + 1
       )
         a.setAttribute("aria-current", "step");
       else a.removeAttribute("aria-current");
@@ -45,15 +45,34 @@ if (fold) {
     fold.setAttribute("aria-label", fold.title);
   };
   if (!bar && matchMedia("(max-height:530px)").matches) fold.click();
-  const measure = () =>
-    document.documentElement.style.setProperty(
-      "--occupied",
-      timeline.offsetHeight + "px",
-    );
-  new ResizeObserver(measure).observe(timeline);
+  const zone = document.querySelector("#verZona"),
+    scene = document.querySelector("#scene");
+  const measure = () => {
+    const height = timeline.offsetHeight;
+    const needs =
+      zone &&
+      document.body.classList.contains("playing") &&
+      scene.offsetTop +
+        scene.offsetHeight * 0.94 +
+        document.querySelector("#stage").offsetTop >
+        innerHeight - height;
+    document.documentElement.style.setProperty("--occupied", height + "px");
+    zone?.classList.toggle("needed", !!needs);
+  };
+  const observer = new ResizeObserver(measure);
+  observer.observe(timeline);
+  if (zone) {
+    observer.observe(scene);
+    observer.observe(document.querySelector("#stage"));
+    window.addEventListener("resize", measure);
+  }
   measure();
   document.addEventListener("focusin", ({ target }) => {
-    if (target.closest("dialog,.timeline,header") || target.id === "place")
+    if (
+      target.closest("dialog,.timeline,header,#world,#spots") ||
+      target.id === "place" ||
+      !target.matches(":focus-visible")
+    )
       return;
     const bottom = target.getBoundingClientRect().bottom;
     const overlap = bottom - timeline.getBoundingClientRect().top;

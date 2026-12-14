@@ -411,13 +411,7 @@ select {
   position: relative;
   filter: none;
 }
-#person img + img {
-  position: absolute;
-  top: 100%;
-  transform: scale(var(--dir, 1), -1);
-  mask-image: linear-gradient(0deg, #0006, transparent 27%);
-  filter: none;
-}
+
 #person:before,
 .npc:before {
   content: "";
@@ -433,34 +427,7 @@ select {
   left: 12%;
   bottom: -4%;
 }
-#person:after {
-  content: "";
-  position: absolute;
-  left: calc(50% - 10px);
-  top: -9%;
-  background: var(--mint);
-  width: 21px;
-  height: 12px;
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% 25%,
-    85% 25%,
-    85% 50%,
-    70% 50%,
-    70% 75%,
-    56% 75%,
-    56% 100%,
-    42% 100%,
-    42% 75%,
-    28% 75%,
-    28% 50%,
-    14% 50%,
-    14% 25%,
-    0 25%
-  );
-  animation: float 2s ease-in-out infinite alternate;
-}
+
 .plant {
   position: absolute;
   right: -8%;
@@ -471,7 +438,6 @@ select {
   transform-origin: 50% 85%;
   animation: leaves 6s ease-in-out infinite alternate;
   filter: brightness(0.58) saturate(0.8);
-  translate: var(--pan, 0px);
 }
 #light {
   background: radial-gradient(
@@ -483,33 +449,13 @@ select {
 }
 @keyframes leaves {
   to {
-    transform: rotate(-3deg);
-  }
-}
-@keyframes float {
-  to {
-    translate: 0 -5px;
-  }
-}
-@keyframes signal {
-  to {
-    opacity: 0.76;
-    scale: 0.88;
+    transform: rotate(-1.15deg);
   }
 }
 @keyframes light {
   to {
-    opacity: 0.3;
+    opacity: 0.64;
   }
-}
-@keyframes enter {
-  from {
-    opacity: 0.2;
-    scale: 1.04;
-  }
-}
-.enter {
-  animation: enter 0.55s ease-out;
 }
 .spot {
   position: absolute;
@@ -527,9 +473,7 @@ select {
   border: 4px solid #102e28;
   box-shadow:
     0 0 0 1px var(--mint),
-    0 0 0 6px #0d192998,
-    0 0 22px #72ffcc;
-  animation: signal 1.8s infinite alternate;
+    0 0 0 4px #0d1929d9;
 }
 .spot span {
   position: absolute;
@@ -545,15 +489,10 @@ select {
   border-color: #84f9c59c;
   color: var(--mint);
   background: #07161cf5;
-  box-shadow: 0 3px 18px #0006;
+  box-shadow: 0 2px 4px #0004;
 }
-.spot:hover span,
-.spot:focus-visible span,
-.spot.near span {
-  color: #07161c;
-  background: var(--mint);
-}
-.spot[aria-label] span {
+
+.spot[aria-label]:not([data-id]) span {
   opacity: 0;
   right: 0;
 }
@@ -612,7 +551,7 @@ body:not(.playing) #stage:after {
     top: 72% !important;
   }
 }
-.spot[aria-label]:is(:hover, :focus-visible, .near) span {
+.spot[aria-label]:not([data-id]):is(:hover, :focus-visible, .target) span {
   opacity: 1;
 }
 .tools,
@@ -694,7 +633,7 @@ body:not(.playing) #stage:after {
 .track [aria-current] i,
 .track a.visited i {
   background: var(--mint);
-  box-shadow: 0 0 14px #80ffc5;
+  box-shadow: 0 0 0 3px #80ffc524;
 }
 .track [aria-current] {
   color: var(--mint);
@@ -702,11 +641,8 @@ body:not(.playing) #stage:after {
 }
 .track img {
   flex: none;
-  transition: translate 0.18s;
 }
-.track a:hover img {
-  translate: 0 -4px;
-}
+
 .track span {
   display: block;
   font: 13px Mono;
@@ -771,12 +707,15 @@ body:not(.playing) #stage:after {
   font-size: 16px;
 }
 dialog {
-  width: min(92vw, 630px);
-  max-height: 90svh;
+  width: min(94vw, 760px);
+  max-height: min(92dvh, 920px);
+  overscroll-behavior: contain;
+  scrollbar-color: #566579 #111a27;
+  scroll-padding-block: 90px 18px;
   background: #111a27;
   color: var(--ink);
   border: 1px solid #536579;
-  padding: 24px 30px 32px;
+  padding: 0;
   border-radius: 12px;
 }
 dialog::backdrop {
@@ -813,12 +752,11 @@ dialog p {
 .npc {
   height: 35%;
 }
-.paused *,
-.paused *:before,
-.paused *:after,
-.away *,
-.away *:after {
-  animation: none !important;
+body:is(.paused, .away, :has(dialog[open])) #world *,
+body:is(.paused, .away, :has(dialog[open])) #world:before {
+  animation-play-state: paused !important;
+}
+.paused * {
   transition: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1093,9 +1031,7 @@ dialog p {
     max-width: 25vw;
     line-height: 1.1;
   }
-  dialog {
-    padding: 16px;
-  }
+
   dialog h2 {
     font-size: 26px;
   }

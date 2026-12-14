@@ -572,11 +572,12 @@ footer {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .project figure img {
-    transition: scale 0.35s ease-out;
+  .project figure {
+    transition: border-color 0.14s;
   }
-  .project:hover figure img {
-    scale: 1.04;
+  .project:is(:focus-visible, :hover) figure {
+    outline: 2px solid var(--mint);
+    outline-offset: 3px;
   }
   .paisaje.live:after {
     content: "";
@@ -616,4 +617,15 @@ footer {
       translate: -40px -88px;
     }
   }
+}
+.tipos button:not([aria-pressed="true"]):hover,
+.correo button:hover,
+.mar summary:hover strong {
+  color: var(--oro);
+  border-color: currentColor;
+}
+.feature:is(:hover, :focus-visible) h3 {
+  color: #ffcf96;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }

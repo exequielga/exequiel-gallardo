@@ -1,100 +1,104 @@
-import { follow, resetCamera, layers } from "./camera.js";
-import { cameraTarget } from "./navigation.js";
-let cursor = 0;
 import { illuminate } from "./effects.js";
-import { tick, motionOn, cancel } from "./navigation.js";
+import { tick, motionOn, cancel, inMotion } from "./navigation.js";
 const el = (id) => document.getElementById(id);
-const world = el("world"),
+const dialog = document.querySelector("dialog"),
+  world = el("world"),
+  back = el("back"),
   ctx = el("ambient").getContext("2d");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
 let config,
   visible = true,
-  animation,
-  last = 0,
-  prior = 0;
+  frame = null,
+  idle = null,
+  last = null,
+  clock = 0,
+  painted = 0,
+  transition;
 function ambient(t) {
   ctx.clearRect(0, 0, 960, 480);
   illuminate(ctx, config.art, t);
   for (const [u, v, w, h] of config.screens) {
-    const sx = u * 9.6,
-      sy = v * 4.8,
-      sw = w * 9.6,
-      sh = h * 4.8;
-    ctx.fillStyle = "rgba(106,255,209,.2)";
-    ctx.fillRect(sx, sy + sh * ((t / 2200) % 1), sw, 1.6);
-    ctx.fillStyle = "#aaffce";
-    ctx.fillRect(sx + 3 + (Math.floor(t / 240) % 6) * 2, sy + sh - 4, 3, 2);
-  }
-  for (let i = 1; i <= 29; i++) {
-    ctx.fillStyle =
-      "rgba(255,221,158," + (0.27 + 0.22 * Math.sin(i + t / 990)) + ")";
-    ctx.fillRect(
-      Math.floor((i * 223 + t * 0.006) % 960),
-      Math.floor(115 + ((i * 151) % 256) + Math.sin(i + t * 0.0008) * 6),
-      1.4,
-      1.4,
-    );
+    const x = Math.round(u * 9.6),
+      y = Math.round(v * 4.8),
+      width = Math.round(w * 9.6),
+      height = Math.round(h * 4.8);
+    ctx.fillStyle = "rgba(106,255,209,.17)";
+    ctx.fillRect(x, y + Math.floor(height * ((t / 3600) % 1)), width, 1);
+    ctx.fillStyle = "#aaffce94";
+    ctx.fillRect(x + Math.floor((t / 400) % 6) * 2, y + height - 3, 2, 1);
   }
 }
-
+function running() {
+  return config && visible && motionOn() && !document.hidden && !dialog.open;
+}
+function schedule() {
+  if (running() && frame === null) frame = requestAnimationFrame(draw);
+}
+function wake() {
+  clearTimeout(idle);
+  last = null;
+  schedule();
+}
+function sync() {
+  const stopped = !running();
+  document.body.classList.toggle("away", !visible || document.hidden);
+  if (stopped) {
+    transition?.cancel();
+    clearTimeout(idle);
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
+    last = null;
+  } else wake();
+}
 function draw(t) {
-  animation = null;
-  if (!motionOn() || !visible || document.hidden) return;
-  const dt = Math.min(64, t - last);
+  frame = null;
+  if (!running()) return;
+  const dt = last === null ? 0 : Math.min(t - last, 100);
   last = t;
+  clock += dt;
   tick(dt);
-  follow(dt, cameraTarget(), cursor);
-  if (t - prior > 65) {
-    ambient(t);
-    prior = t;
+  if (clock - painted >= 80) {
+    ambient(clock);
+    painted = clock;
   }
-  run();
+  // La marcha sigue el refresco real. En reposo basta el ritmo de las pantallas.
+  if (inMotion()) schedule();
+  else if (running() && frame === null) idle = setTimeout(schedule, 72);
 }
-function run() {
-  if (config && visible && motionOn() && !document.hidden && !animation)
-    animation = requestAnimationFrame(draw);
-}
-world.addEventListener("motion", () => {
-  resetCamera();
-  run();
+world.addEventListener("motion", sync);
+world.addEventListener("paso", wake);
+document.addEventListener("visibilitychange", sync);
+new MutationObserver(sync).observe(dialog, {
+  attributes: true,
+  attributeFilter: ["open"],
 });
-document.addEventListener("visibilitychange", run);
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   if (!visible) cancel("escena oculta");
-  document.body.classList.toggle("away", !visible);
-  run();
+  sync();
 }).observe(world);
-world.onpointermove = (e) => {
-  if (!motionOn() || e.pointerType !== "mouse" || innerWidth <= 760) return;
-  const pan = (e.clientX / innerWidth - 0.5) * 18;
-  world.style.setProperty("--pan", pan + "px");
-  cursor = pan;
-};
-
-export function scene(c, index) {
+export function scene(c) {
+  const changed = !!config && config !== c;
   config = c;
-  cursor = 0;
-  resetCamera();
-  layers();
-
-  const back = el("back");
-  if (back.getAttribute("src") !== "/assets/" + c.art + ".webp") {
-    el("portrait").media = c.art === "inicio" ? "(max-width:760px)" : "not all";
-    el("mobileAvif").media = el("portrait").media;
-    back.sizes = "(max-width: 600px) 450px, 100vw";
-    back.srcset = `/assets/compacta-${c.art}.webp 900w, /assets/${c.art}.webp 1728w`;
-    back.src = "/assets/" + c.art + ".webp";
+  transition?.cancel();
+  const src = "/assets/" + c.art + ".webp";
+  if (back.getAttribute("src") !== src) {
+    const media = c.art === "inicio" ? "(max-width:760px)" : "not all";
+    el("mobileAvif").media = el("portrait").media = media;
+    back.srcset = `/assets/compacta-${c.art}.webp 900w, ${src} 1728w`;
+    back.src = src;
   }
-  const [sx, sy] = c.screens.at(-1);
+  const [x, y, w, h] = c.screens.at(-1);
   el("light").style.background =
-    `radial-gradient(ellipse 12% 20% at ${sx + 2}% ${sy + 3}%,#26ebac38,transparent)`;
+    `radial-gradient(ellipse 9% 14% at ${x + w / 2}% ${y + h / 2}%,#48f3c11f,transparent)`;
   world.dataset.art = c.art;
-  world.classList.remove("enter");
-  if (c.art !== "inicio" || world.dataset.ready) {
-    void world.offsetWidth;
-    world.classList.add("enter");
-  }
   world.dataset.ready = "true";
+  if (changed && running() && !still.matches)
+    transition = back.animate([{ opacity: 0.78 }, { opacity: 1 }], {
+      duration: 300,
+      easing: "ease-out",
+    });
+  clock = painted = 0;
   ambient(0);
-  run();
+  wake();
 }

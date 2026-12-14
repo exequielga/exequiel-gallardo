@@ -217,17 +217,6 @@ body:has(.reader) {
     font-size: 10.5px;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .brand img {
-    animation: encendido 0.45s ease-out;
-  }
-  @keyframes encendido {
-    from {
-      opacity: 0.3;
-      transform: translateY(3px);
-    }
-  }
-}
 @media (max-width: 970px) {
   .roomInfo > div:nth-child(2) {
     order: 0;
@@ -353,5 +342,62 @@ body:has(.reader) {
 @media (max-width: 760px) {
   body:not(.playing) #stage .spot[aria-label]:not([download]) span {
     bottom: 12px;
+  }
+}
+:is(button, a, summary) {
+  transition:
+    background-color 0.14s,
+    border-color 0.14s,
+    color 0.14s;
+}
+:is(button, .btn):not(:disabled):active {
+  border-color: var(--oro);
+}
+.timeline .fold:is(:hover, :focus-visible),
+.timeline .bar button:is(:hover, :focus-visible) {
+  background: #1c2b3b;
+  color: var(--mint);
+}
+.track a:is(:hover, :focus-visible) {
+  background: #97e9bf0a;
+  color: var(--mint);
+}
+#stage #tutorial,
+#status {
+  text-align: center;
+}
+@media (max-width: 970px) {
+  #stage #brief #verZona.needed {
+    display: inline-flex;
+    font-size: 13px;
+    padding: 6px 9px;
+    min-height: 36px;
+    align-items: center;
+    margin-left: 8px;
+  }
+}
+@media (max-width: 760px) {
+  body:not(.playing) #stage .pista {
+    display: block;
+    position: absolute;
+    right: 4%;
+    bottom: 7px;
+    z-index: 2;
+    background: #0c1525e8;
+    padding: 4px 8px;
+    font: 12px Plex;
+    pointer-events: none;
+    border-radius: 4px;
+  }
+  body:not(.playing) #stage:has(#status:not(:empty)) .pista {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    transition: none !important;
+    animation: none !important;
   }
 }

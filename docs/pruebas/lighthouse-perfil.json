@@ -18,33 +18,33 @@
     "cumulativeLayoutShiftMainFrame": 0,
     "timeToFirstByte": 453,
     "observedTimeOrigin": 0,
-    "observedTimeOriginTs": 100829541276,
+    "observedTimeOriginTs": 104825794489,
     "observedNavigationStart": 0,
-    "observedNavigationStartTs": 100829541276,
-    "observedFirstPaint": 153,
-    "observedFirstPaintTs": 100829694014,
-    "observedFirstContentfulPaint": 153,
-    "observedFirstContentfulPaintTs": 100829694014,
-    "observedFirstContentfulPaintAllFrames": 153,
-    "observedFirstContentfulPaintAllFramesTs": 100829694014,
-    "observedLargestContentfulPaint": 153,
-    "observedLargestContentfulPaintTs": 100829694014,
-    "observedLargestContentfulPaintAllFrames": 153,
-    "observedLargestContentfulPaintAllFramesTs": 100829694014,
-    "observedTraceEnd": 2526,
-    "observedTraceEndTs": 100832067182,
-    "observedLoad": 123,
-    "observedLoadTs": 100829664082,
-    "observedDomContentLoaded": 107,
-    "observedDomContentLoadedTs": 100829648141,
+    "observedNavigationStartTs": 104825794489,
+    "observedFirstPaint": 167,
+    "observedFirstPaintTs": 104825961039,
+    "observedFirstContentfulPaint": 167,
+    "observedFirstContentfulPaintTs": 104825961039,
+    "observedFirstContentfulPaintAllFrames": 167,
+    "observedFirstContentfulPaintAllFramesTs": 104825961039,
+    "observedLargestContentfulPaint": 167,
+    "observedLargestContentfulPaintTs": 104825961039,
+    "observedLargestContentfulPaintAllFrames": 167,
+    "observedLargestContentfulPaintAllFramesTs": 104825961039,
+    "observedTraceEnd": 2521,
+    "observedTraceEndTs": 104828315107,
+    "observedLoad": 121,
+    "observedLoadTs": 104825915678,
+    "observedDomContentLoaded": 116,
+    "observedDomContentLoadedTs": 104825910813,
     "observedCumulativeLayoutShift": 0,
     "observedCumulativeLayoutShiftMainFrame": 0,
-    "observedFirstVisualChange": 153,
-    "observedFirstVisualChangeTs": 100829694276,
-    "observedLastVisualChange": 597,
-    "observedLastVisualChangeTs": 100830138276,
-    "observedSpeedIndex": 157,
-    "observedSpeedIndexTs": 100829698752
+    "observedFirstVisualChange": 166,
+    "observedFirstVisualChangeTs": 104825960489,
+    "observedLastVisualChange": 682,
+    "observedLastVisualChangeTs": 104826476489,
+    "observedSpeedIndex": 172,
+    "observedSpeedIndexTs": 104825966804
   },
   "issues": [
     [
@@ -52,12 +52,16 @@
       "Se han encontrado 25 recursos"
     ],
     [
+      "offscreen-images",
+      "Ahorro estimado de 6 KiB"
+    ],
+    [
       "render-blocking-resources",
-      "Ahorro estimado de 600 ms"
+      "Ahorro estimado de 590 ms"
     ],
     [
       "cache-insight",
-      "Ahorro estimado de 434 KiB"
+      "Ahorro estimado de 435 KiB"
     ],
     [
       "forced-reflow-insight",
@@ -73,7 +77,7 @@
     ],
     [
       "render-blocking-insight",
-      "Ahorro estimado de 600 ms"
+      "Ahorro estimado de 590 ms"
     ]
   ]
 }

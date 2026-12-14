@@ -43,7 +43,7 @@ export const scenes = [
     size: 40,
     npc: [1, 71],
     screens: [
-      [27, 48, 3, 4],
+      [27, 49, 3, 4],
       [78, 23, 9, 9],
       [88, 34, 8, 9],
     ],
@@ -62,7 +62,7 @@ export const scenes = [
     npc: [2, 69],
     screens: [
       [81, 40, 4, 5],
-      [21, 52, 5, 6],
+      [22, 53, 4, 5],
     ],
     spots: [
       ["Boleta", 17, 52],
@@ -97,7 +97,7 @@ export const scenes = [
     size: 41,
     npc: [2, 69],
     screens: [
-      [81, 54, 6, 5],
+      [82, 54, 5, 5],
       [88, 54, 5, 5],
     ],
     spots: [

@@ -55,11 +55,22 @@ export function illuminate(ctx, art, time) {
     ctx.restore();
   }
   if (routes[art]) trace(ctx, routes[art], seconds * 0.68, "#ceffff");
+  if (art === "estudio") {
+    // Tres lectores del banco de pruebas
+    ctx.fillStyle = "#ffcf77";
+    ctx.fillRect([72, 94, 116][Math.floor(seconds) % 3], 276, 3, 2);
+  }
+  if (art === "ingresa") {
+    // Indicador junto a cada barra del tablero de coordinación.
+    const i = Math.floor(seconds / 2) % 4;
+    ctx.fillStyle = "#ffdd8a";
+    ctx.fillRect([552, 607, 646, 664][i], [125, 141, 155, 171][i], 4, 3);
+  }
   if (art === "servel") {
     for (let i = 0; i < 12; i++) {
       ctx.fillStyle = i % 3 === 0 ? "#ffc169" : "#73faff";
       ctx.globalAlpha = 0.45 + 0.42 * Math.sin(seconds * 2.2 + i * 7);
-      ctx.fillRect(7 + (i % 3) * 55, 118 + i * 18, 4, 2);
+      ctx.fillRect(9 + (i % 4) * 42, 118 + i * 18, 4, 2);
     }
     ctx.globalAlpha = 1;
   }
@@ -69,8 +80,8 @@ export function illuminate(ctx, art, time) {
       ctx.fillStyle =
         "rgba(255,213,145," + (0.45 + 0.42 * Math.sin(i + seconds)) + ")";
       ctx.fillRect(
-        (home ? 439 : 83) + ((i * 29) % (home ? 232 : 257)),
-        (home ? 249 : 148) + ((i * 19) % (home ? 84 : 63)),
+        (home ? 439 : 83) + ((i * 29) % (home ? 232 : 220)),
+        (home ? 249 : 143) + ((i * 19) % (home ? 84 : 63)),
         2,
         2,
       );
@@ -85,7 +96,7 @@ export function illuminate(ctx, art, time) {
     }
   }
   if (art === "ufro" || art === "inicio") {
-    const [x, y, w] = art === "ufro" ? [245, 253, 24] : [860, 243, 29];
+    const [x, y, w] = art === "ufro" ? [245, 254, 21] : [858, 243, 32];
     ctx.fillStyle = "rgba(99,255,167,.72)";
     for (let line = 0; line < 4; line++) {
       const len = 1 + ((line * 7 + Math.floor(seconds * 5)) % w);

@@ -52,8 +52,8 @@
 }
 #stage #person:before,
 .npc:before {
-  bottom: -0.3%;
-  height: 7%;
+  bottom: -0.15%;
+  height: 6.9%;
   opacity: 1;
 }
 #person em {
@@ -65,39 +65,16 @@
   pointer-events: none;
   mask-image: linear-gradient(90deg, transparent 10%, black 43%);
 }
-#world {
-  --pan: 0px;
-}
-#entorno,
-#suelo {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-size: 100% 100%;
-  image-rendering: pixelated;
-}
-#entorno {
-  clip-path: inset(41% 0 19%);
-  mask-image: linear-gradient(transparent 41%, black 51% 75%, transparent 81%);
-}
-#suelo {
-  clip-path: inset(76% 0 0);
-  mask-image: linear-gradient(transparent 76%, black 82%);
-  background-position: center bottom;
-}
-#scene {
-  transform-origin: 50% 84%;
-}
 #stage .npc {
   height: 36%;
-  transform: translate(-50%, -96.66%) translateX(var(--pan));
+  transform: translate(-50%, -96.66%);
 }
 .colega {
   position: absolute;
   inset: 0;
   background: url(/assets/equipo.webp) 0 0/400% 400%;
   image-rendering: pixelated;
-  animation: lectura 7s steps(1) infinite;
+  animation: lectura 10s steps(1) infinite;
 }
 @keyframes lectura {
   0%,
@@ -121,25 +98,75 @@ dialog[open] {
 }
 @keyframes expediente {
   from {
-    opacity: 0.15;
-    translate: 0 9px;
+    opacity: 0.65;
   }
 }
-.spot.target b {
-  box-shadow:
-    0 0 0 5px #102120,
-    0 0 0 8px #ffbf79;
-}
+
 #stage .spot span {
   background: #0b1821;
   color: #b3ffdc;
+  border-color: #7bcfb1;
 }
-#stage .spot:is(:hover, :focus-visible, .target) span {
-  background: var(--oro);
-  color: #17191d;
+.spot b {
+  transition:
+    background-color 0.13s,
+    border-color 0.13s,
+    box-shadow 0.13s;
 }
-#stage .spot.visited:not(:hover, :focus-visible, .target) span {
-  color: #fff4cf;
+#stage .spot.visited span {
+  color: #ffe0ac;
+  border-color: #dfb479;
+}
+.spot.visited b {
+  background: #fac67a;
+}
+.spot.visited b::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: solid #182534;
+  border-width: 0 2px 2px 0;
+  transform: translate(-1px, -1px) scaleX(0.58);
+}
+#stage .spot:is(:hover, :focus-visible) span {
+  background: #b6f5d6;
+  color: #112536;
+  border-color: #fff;
+}
+#stage .spot:is(:hover, :focus-visible) b {
+  box-shadow:
+    0 0 0 2px #e9fff4,
+    0 0 0 5px #11212de6;
+}
+#stage .spot:is(.target, [data-interacting]) span {
+  background: #ffce8a;
+  color: #101a27;
+  border-color: #fff3d7;
+}
+#stage .spot.target b {
+  background: #ffce8a;
+  box-shadow:
+    0 0 0 2px #ffce8a,
+    0 0 0 5px #172131;
+}
+#stage .spot[data-travel="marcha"] span {
+  border-style: dashed;
+}
+#stage .spot[data-travel="marcha"] b {
+  background: #0e2034;
+}
+#stage .spot:is([data-travel="activa"], [data-interacting]) b {
+  background: white;
+  box-shadow:
+    0 0 0 2px #ffe7ad,
+    0 0 0 5px #192637;
+}
+#stage .spot[download].target:before {
+  background: #ffce8a;
+  color: #142033;
+}
+#stage .spot.target:before {
+  border-color: #ffe7ad;
 }
 #stage .spot[download] {
   top: 74% !important;
@@ -452,13 +479,6 @@ dialog[open] {
     animation: none;
   }
 }
-@media (max-width: 760px) {
-  body:not(.playing) :is(#entorno, #suelo) {
-    width: 55.55556%;
-    right: 0;
-    left: auto;
-  }
-}
 #stage .intro .resumen {
   pointer-events: auto;
 }
@@ -471,9 +491,7 @@ dialog[open] {
 #stage .spot[download] {
   pointer-events: auto;
 }
-#stage #scene {
-  will-change: scale, translate;
-}
+
 #stage .npc {
   pointer-events: none;
 }
@@ -509,7 +527,13 @@ dialog[open] {
   padding: 9px 2px;
   text-align: left;
 }
+#shortcuts #lista button.visited:after {
+  content: "✓";
+  color: #ffcf94;
+}
 #shortcuts #lista button:after {
+  flex: 0 0 1.5em;
+  text-align: right;
   content: "→";
   color: var(--mint);
 }
@@ -709,9 +733,7 @@ dialog[open] {
 #world[data-exit] #person {
   z-index: 2;
 }
-#world[data-art="servel"] .npc {
-  filter: drop-shadow(0px 0px 5px #ffc99085);
-}
+
 @keyframes abrir {
   from {
     clip-path: inset(0 100% 0 0);
@@ -793,5 +815,77 @@ dialog[open] {
 @media (min-width: 971px) {
   body:not(.playing) #stage .intro h1 {
     max-width: 100%;
+  }
+}
+#world {
+  --reflejo: 0.53;
+  --tono: brightness(1.035) saturate(0.95);
+}
+#world[data-art="inicio"] {
+  --reflejo: 0.72;
+  --tono: brightness(1.035) saturate(1.05);
+}
+#world[data-art="ufro"] {
+  --reflejo: 0.35;
+  --tono: brightness(1.07) sepia(0.055);
+}
+#world[data-art="ingresa"] {
+  --reflejo: 0.64;
+  --tono: sepia(0.1) brightness(0.99);
+}
+#world[data-art="estudio"] {
+  --reflejo: 0.36;
+  --tono: sepia(0.08) saturate(1.06);
+}
+#world[data-art="servel"] {
+  --reflejo: 0.46;
+  --tono: brightness(0.995) saturate(0.88);
+}
+#world[data-art="mop"] {
+  --reflejo: 0.5;
+  --tono: brightness(1.075);
+}
+#world #person :is(img, canvas:first-of-type),
+#world .colega {
+  filter: var(--tono);
+}
+#person canvas + canvas {
+  opacity: var(--reflejo);
+}
+#stage #person:before,
+.npc:before {
+  background: radial-gradient(
+    ellipse closest-side,
+    #050819ed,
+    #0b1325a8 47%,
+    transparent
+  );
+}
+#stage .npc:before {
+  bottom: 0.1%;
+  left: 17%;
+  width: 66%;
+}
+#stage #person em {
+  transition: opacity 0.12s;
+}
+#stage .tools button:not(:disabled):is(:hover, :focus-visible),
+#walk button:is(:hover, :focus-visible),
+.roomInfo button:is(:hover, :focus-visible) {
+  background: #223646;
+  color: var(--mint);
+  border-color: #9bdbcf;
+}
+#shortcuts button:is(:hover, :focus-visible) {
+  color: var(--mint);
+  background: #172335;
+}
+@media (max-width: 420px) {
+  #stage .spot span {
+    line-height: 1.14;
+  }
+  #stage .spot:not([download]) {
+    min-width: 44px;
+    min-height: 44px;
   }
 }

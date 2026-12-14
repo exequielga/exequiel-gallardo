@@ -2,7 +2,7 @@
   {
     "width": 1366,
     "sel": ".intro h1",
-    "min": 12.58,
+    "min": 12.6,
     "limit": 3
   },
   {
@@ -14,7 +14,7 @@
   {
     "width": 1366,
     "sel": ".intro p",
-    "min": 11.24,
+    "min": 11.13,
     "limit": 4.5
   },
   {
@@ -26,25 +26,25 @@
   {
     "width": 1366,
     "sel": ".intro a.btn",
-    "min": 16.17,
+    "min": 16.19,
     "limit": 4.5
   },
   {
     "width": 1440,
     "sel": ".intro h1",
-    "min": 10.53,
+    "min": 10.69,
     "limit": 3
   },
   {
     "width": 1440,
     "sel": ".intro h2",
-    "min": 11.44,
+    "min": 11.55,
     "limit": 3
   },
   {
     "width": 1440,
     "sel": ".intro p",
-    "min": 11.03,
+    "min": 11.06,
     "limit": 4.5
   },
   {
@@ -56,13 +56,13 @@
   {
     "width": 1440,
     "sel": ".intro a.btn",
-    "min": 16.09,
+    "min": 16.2,
     "limit": 4.5
   },
   {
     "width": 1920,
     "sel": ".intro h1",
-    "min": 12.97,
+    "min": 12.86,
     "limit": 3
   },
   {
@@ -116,7 +116,7 @@
   {
     "width": 390,
     "sel": ".intro a.btn",
-    "min": 13.82,
+    "min": 13.01,
     "limit": 4.5
   },
   {

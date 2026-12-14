@@ -14,7 +14,7 @@ for (const url of urls) {
   try {
     const res = await p.goto(url, {
       waitUntil: "domcontentloaded",
-      timeout: 12000,
+      timeout: 35000,
     });
     await p.waitForTimeout(2500);
     console.log(

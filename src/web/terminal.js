@@ -134,5 +134,5 @@ export function terminal(show, openMap, tone) {
       input.value = history[cursor] ?? "";
     }
   };
-  input.focus();
+  input.focus({ preventScroll: true });
 }

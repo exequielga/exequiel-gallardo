@@ -1,0 +1,11 @@
+{
+  "entradasPrivadas": 17,
+  "copiasPDFPublicoAutorizado": 2,
+  "otrosDuplicados": 0,
+  "prohibidosGit": 0,
+  "prohibidosDist": 0,
+  "archivosProduccion": 121,
+  "bytesProduccion": 8367132.0,
+  "sha256CV": "DE6AA934BEF9C7A36DD680CA454F96F2E682A26029C4795817FE2B9A354BA4D8",
+  "origen": "Comparación local por SHA-256, nombres y extensiones"
+}

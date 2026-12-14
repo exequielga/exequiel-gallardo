@@ -6,6 +6,8 @@ document.querySelector("[data-map]").onclick = async () => {
     document.querySelector("#context").textContent = context;
     document.querySelector("#panel").innerHTML = html;
     if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+    document.querySelector("#close").focus({ preventScroll: true });
   });
 };
 const select = document.querySelector("#periodo"),

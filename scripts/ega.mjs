@@ -115,7 +115,7 @@ try {
   ok("EGA-10 interacción cercana");
   await click(object("software"));
   await wait(220);
-  // Clic físico sobre el rombo mientras la cámara sigue en movimiento.
+  // Clic físico sobre el rombo mientras EGA sigue en movimiento.
   const board = await p.locator(object("diseno")).boundingBox();
   await p.mouse.click(board.x + board.width / 2, board.y + board.height / 2);
   await landed();

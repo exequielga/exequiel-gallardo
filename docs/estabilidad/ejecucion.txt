@@ -1,0 +1,188 @@
+
+> exequiel-gallardo@11.0.0 test:integral
+> npm test && node scripts/ega.mjs && node scripts/video-check.mjs && node scripts/pies.mjs && node scripts/browser.mjs && node scripts/continuidad.mjs && node scripts/contraste.mjs && npm run test:calidad && npm run test:estabilidad && node scripts/frames.mjs
+
+
+> exequiel-gallardo@11.0.0 test
+> node scripts/build.mjs && node --test scripts/test.mjs
+
+TAP version 13
+# Subtest: Normalización de comandos de la terminal
+ok 1 - Normalización de comandos de la terminal
+  ---
+  duration_ms: 8.3076
+  type: 'test'
+  ...
+# Subtest: Acceso ejecutivo, sala y terminal sin marcas antiguas
+ok 2 - Acceso ejecutivo, sala y terminal sin marcas antiguas
+  ---
+  duration_ms: 2.0461
+  type: 'test'
+  ...
+# Subtest: Navegación directa, guiada y salidas
+ok 3 - Navegación directa, guiada y salidas
+  ---
+  duration_ms: 1.7305
+  type: 'test'
+  ...
+# Subtest: Cinco cargos, cuatro estudios, cuatro certificaciones en HTML
+ok 4 - Cinco cargos, cuatro estudios, cuatro certificaciones en HTML
+  ---
+  duration_ms: 1.2956
+  type: 'test'
+  ...
+# Subtest: Quince identificadores originales distintos y tres objetos por etapa
+ok 5 - Quince identificadores originales distintos y tres objetos por etapa
+  ---
+  duration_ms: 0.2086
+  type: 'test'
+  ...
+# Subtest: Arte y poses distintas
+ok 6 - Arte y poses distintas
+  ---
+  duration_ms: 7.5323
+  type: 'test'
+  ...
+# Subtest: Diecisiete casos y enlaces externos declarados
+ok 7 - Diecisiete casos y enlaces externos declarados
+  ---
+  duration_ms: 16.3736
+  type: 'test'
+  ...
+# Subtest: CV íntegro en producción
+ok 8 - CV íntegro en producción
+  ---
+  duration_ms: 1.6723
+  type: 'test'
+  ...
+# Subtest: Enlaces internos, archivos y anclas estáticas
+ok 9 - Enlaces internos, archivos y anclas estáticas
+  ---
+  duration_ms: 300.1269
+  type: 'test'
+  ...
+# Total de módulos JS gzip 36859 bytes
+# Subtest: Distribución autónoma con presupuesto JS
+ok 10 - Distribución autónoma con presupuesto JS
+  ---
+  duration_ms: 15.3123
+  type: 'test'
+  ...
+# Subtest: Servidor HTTP, puerto ocupado, PDF y 404
+ok 11 - Servidor HTTP, puerto ocupado, PDF y 404
+  ---
+  duration_ms: 42.8583
+  type: 'test'
+  ...
+# Subtest: EGA-09 · las rutas no entran a mobiliario ni a pies de otros personajes
+ok 12 - EGA-09 · las rutas no entran a mobiliario ni a pies de otros personajes
+  ---
+  duration_ms: 14.7574
+  type: 'test'
+  ...
+# Subtest: EGA-18 · fotos excluidas de distribución e índice
+ok 13 - EGA-18 · fotos excluidas de distribución e índice
+  ---
+  duration_ms: 1586.2946
+  type: 'test'
+  ...
+# Subtest: A22 · Diecisiete fichas coherentes y nueve incorporaciones
+ok 14 - A22 · Diecisiete fichas coherentes y nueve incorporaciones
+  ---
+  duration_ms: 58.2912
+  type: 'test'
+  ...
+# Subtest: A18 · Solo el PDF autorizado, sin fuentes históricas
+ok 15 - A18 · Solo el PDF autorizado, sin fuentes históricas
+  ---
+  duration_ms: 17.2906
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2198.5108
+EGA-02 suelo continuo
+EGA-03/04/16 llegada única al ancla y foco
+EGA-10 interacción cercana
+EGA-05 segundo objeto
+EGA-06 suelo cancela
+EGA-07 cambio de etapa
+EGA-08 teclado
+EGA-11 puerta y guía
+EGA-01/12 sincronización y llegada reducida
+EGA-13/15 cinco hitos visibles y pulsables en seis tamaños
+EGA-14 salto desde proyectos
+{ poses: 80, checks: 84, failures: 0 }
+┌─────────┐
+│ (index) │
+├─────────┤
+└─────────┘
+Chromium 159.0.8154.6 · Node v22.17.0
+CV, sonido, pantalla completa, ayuda, foco, teclado, cambio de etapa y conversación
+Cinco salas, 15 hallazgos, demostraciones, mapa, persistencia y reinicio confirmado
+Guía completa con pausa, avance y retroceso. Terminal, sugerencias, Tab y entrada desconocida
+Perfil sin JavaScript, enlace de LinkedIn, diecisiete rutas de caso y mapa directo
+Toque, movimiento reducido y ancho 390 × 844
+Toque, movimiento reducido y ancho 768 × 1024
+Toque, movimiento reducido y ancho 1920 × 1080
+Toque, movimiento reducido y ancho 320 × 640
+Toque, movimiento reducido y ancho 1024 × 768
+Sin excepciones, errores de consola, respuestas HTTP fallidas ni solicitudes externas
+[["inicio",[]],["escenario",[]],["simulación",[]],["mapa",[]],["terminal",[]],["perfil",[]],["caso",[]]]
+[ 'solicitud', 'marcha', 'cancelación', 'hidden', 'visible' ]
+10.69
+
+> exequiel-gallardo@11.0.0 test:calidad
+> node scripts/calidad.mjs && node scripts/etapas.mjs && node scripts/motores.mjs
+
+[
+  'Audio, recarga, volumen, rechazo, visibilidad simulada y una fuente',
+  'Siete enlaces, fichas y diez filtros sin saltos',
+  'Notas, correo, portapapeles y selección alternativa',
+  'Barra, pie y reflujo de 200 % equivalente en píxeles CSS'
+] {
+  peak: 0.35182011127471924,
+  rms: 0.07908453863169704,
+  duration: 13.333333333333334,
+  loop: true,
+  state: 'running'
+}
+1280 24
+1366 48
+1440 72
+1920 96
+390 120
+320 144
+768 168
+firefox 142.0.1 6 undefined []
+webkit 26.4 6 undefined []
+
+> exequiel-gallardo@11.0.0 test:estabilidad
+> node scripts/estabilidad.mjs
+
+Escena 0 110 59 53 fotogramas, cambio máximo 0
+Escena 1 106 59 72 fotogramas, cambio máximo 0
+Escena 2 106 59 68 fotogramas, cambio máximo 0
+Escena 3 108 58 81 fotogramas, cambio máximo 0
+Escena 4 106 59 88 fotogramas, cambio máximo 0
+Escena 5 106 59 89 fotogramas, cambio máximo 0
+{ escenas: 6, resoluciones: 7, archivos: 121, errores: 0 }
+{
+  cpu: '11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz',
+  chromium: '159.0.8154.6',
+  samples: [
+    {
+      width: 1440,
+      height: 900,
+      hz: 60.002489729864315,
+      poses: [Array]
+    },
+    { width: 390, height: 844, hz: 60.002489729864315, poses: [Array] }
+  ]
+}

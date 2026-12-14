@@ -38,51 +38,9 @@
   border-top-color: #ffda96;
   border-width: 6px 6px 0;
 }
-.chat:hover,
-.chat.near {
+.chat:is(:hover, :focus-visible, .target) {
   background: #ffdd96;
   color: #111;
-}
-.spot.visited span {
-  color: #ffdf9f;
-  border-color: currentColor;
-}
-.spot.visited:hover span,
-.spot.visited.near span {
-  background: #412714;
-}
-.spot.visited b {
-  background: #ffc778;
-  animation: none;
-}
-#back,
-.plant,
-.npc {
-  transition:
-    translate 0.3s ease-out,
-    transform 0.3s ease-out;
-}
-.npc {
-  translate: calc(var(--pan, 0px) * 0.16);
-}
-#world.enter:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #050b14;
-  pointer-events: none;
-  opacity: 0;
-  animation: iris 0.48s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-@keyframes iris {
-  0% {
-    opacity: 0.9;
-    clip-path: inset(0);
-  }
-  100% {
-    opacity: 0;
-    clip-path: inset(47% 0);
-  }
 }
 #world[data-art="servel"] .plant {
   display: none;
@@ -92,13 +50,6 @@
   right: auto;
   left: -8%;
   scale: -1 1;
-}
-#world[data-art="servel"] #person img {
-  filter: hue-rotate(-7deg) saturate(0.8);
-}
-#world[data-art="ufro"] #person img,
-#world[data-art="mop"] #person img {
-  filter: brightness(1.15);
 }
 .links,
 .guidebar {
@@ -368,5 +319,152 @@ button:disabled {
   .guidebar .btn {
     font-size: 13px;
     padding: 4px 9px;
+  }
+}
+dialog > .bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 12px clamp(14px, 3vw, 30px);
+  border-bottom: 1px solid #334458;
+  background: #101a28;
+  gap: 6px;
+}
+dialog #close {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  border-color: #708198;
+}
+dialog #context {
+  font: 13px/1.4 Mono;
+  letter-spacing: 0.035em;
+  color: var(--mint);
+}
+dialog #panel {
+  padding: clamp(16px, 3vw, 32px);
+  overflow-wrap: anywhere;
+}
+dialog #panel h2 {
+  font-size: clamp(25px, 3vw, 36px);
+  margin: 0 0 14px;
+  text-wrap: balance;
+}
+dialog #panel .ficha h2 {
+  margin-top: 8px;
+}
+dialog .ficha .mono {
+  color: var(--oro);
+  font-size: 13px;
+}
+dialog p {
+  font-size: clamp(16px, 1.18vw, 18px);
+  line-height: 1.54;
+}
+.expediente {
+  margin-block: 14px;
+  border-block: 1px solid var(--line);
+}
+.expediente summary {
+  padding: 12px 0;
+  font-weight: 600;
+  color: var(--mint);
+  cursor: pointer;
+  min-height: 44px;
+}
+.expediente h3 {
+  margin: 12px 0 16px;
+  font-size: 22px;
+}
+.expediente dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 10em minmax(0, 1fr);
+  gap: 14px 18px;
+}
+.expediente dt {
+  color: var(--oro);
+  font-weight: 600;
+}
+.expediente dd {
+  margin: 0;
+  color: var(--muted);
+}
+.expediente a {
+  display: inline-flex;
+  padding: 16px 0;
+  color: var(--mint);
+  text-decoration: underline;
+}
+dialog .demo {
+  padding: 20px;
+  border: 1px solid #35485e;
+  border-radius: 8px;
+  background: #0c1522;
+  margin: 16px 0 12px;
+}
+dialog .demo .mono {
+  color: var(--mint);
+}
+dialog .links {
+  column-gap: 18px;
+  row-gap: 2px;
+}
+dialog .links :is(button, a) {
+  min-height: 42px;
+  text-underline-offset: 4px;
+}
+dialog .links :is(button, a):focus-visible {
+  text-decoration: underline;
+}
+dialog :is(button, .btn, select, input):focus-visible {
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  dialog #context {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  dialog > .bar {
+    padding: 9px 12px;
+  }
+  dialog #panel {
+    padding: 16px 14px;
+  }
+  dialog .demo {
+    padding: 14px 10px;
+  }
+  dialog .demo .actions {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  dialog .demo :is(button, select, input) {
+    max-width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    overflow-wrap: anywhere;
+  }
+  .expediente dl {
+    display: block;
+  }
+  .expediente dd {
+    margin-bottom: 12px;
+  }
+  .expediente dt {
+    margin-bottom: 4px;
+  }
+  .guidebar button {
+    min-height: 42px;
+  }
+}
+@media (max-height: 520px) {
+  dialog #face {
+    display: none;
+  }
+  dialog > .bar {
+    padding-block: 4px;
+  }
+  dialog {
+    scroll-padding-top: 60px;
   }
 }

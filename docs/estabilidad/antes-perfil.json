@@ -1,0 +1,79 @@
+{
+  "version": "12.8.2",
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+  "formFactor": "mobile",
+  "throttling": "simulate",
+  "scores": {
+    "performance": 0.99,
+    "accessibility": 1
+  },
+  "metrics": {
+    "firstContentfulPaint": 1510,
+    "largestContentfulPaint": 1735,
+    "interactive": 1743,
+    "speedIndex": 1510,
+    "totalBlockingTime": 0,
+    "maxPotentialFID": 16,
+    "cumulativeLayoutShift": 0,
+    "cumulativeLayoutShiftMainFrame": 0,
+    "timeToFirstByte": 453,
+    "observedTimeOrigin": 0,
+    "observedTimeOriginTs": 100829541276,
+    "observedNavigationStart": 0,
+    "observedNavigationStartTs": 100829541276,
+    "observedFirstPaint": 153,
+    "observedFirstPaintTs": 100829694014,
+    "observedFirstContentfulPaint": 153,
+    "observedFirstContentfulPaintTs": 100829694014,
+    "observedFirstContentfulPaintAllFrames": 153,
+    "observedFirstContentfulPaintAllFramesTs": 100829694014,
+    "observedLargestContentfulPaint": 153,
+    "observedLargestContentfulPaintTs": 100829694014,
+    "observedLargestContentfulPaintAllFrames": 153,
+    "observedLargestContentfulPaintAllFramesTs": 100829694014,
+    "observedTraceEnd": 2526,
+    "observedTraceEndTs": 100832067182,
+    "observedLoad": 123,
+    "observedLoadTs": 100829664082,
+    "observedDomContentLoaded": 107,
+    "observedDomContentLoadedTs": 100829648141,
+    "observedCumulativeLayoutShift": 0,
+    "observedCumulativeLayoutShiftMainFrame": 0,
+    "observedFirstVisualChange": 153,
+    "observedFirstVisualChangeTs": 100829694276,
+    "observedLastVisualChange": 597,
+    "observedLastVisualChangeTs": 100830138276,
+    "observedSpeedIndex": 157,
+    "observedSpeedIndexTs": 100829698752
+  },
+  "issues": [
+    [
+      "uses-long-cache-ttl",
+      "Se han encontrado 25 recursos"
+    ],
+    [
+      "render-blocking-resources",
+      "Ahorro estimado de 600 ms"
+    ],
+    [
+      "cache-insight",
+      "Ahorro estimado de 434 KiB"
+    ],
+    [
+      "forced-reflow-insight",
+      null
+    ],
+    [
+      "image-delivery-insight",
+      "Ahorro estimado de 181 KiB"
+    ],
+    [
+      "network-dependency-tree-insight",
+      null
+    ],
+    [
+      "render-blocking-insight",
+      "Ahorro estimado de 600 ms"
+    ]
+  ]
+}

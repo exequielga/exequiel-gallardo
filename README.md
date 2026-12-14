@@ -1,6 +1,6 @@
 # EGA · Exequiel Gallardo Avila
 
-Portafolio estático en español de Chile. La portada permite recorrer cinco etapas. El [perfil ejecutivo](src/reading.js) se genera como HTML independiente en `/perfil.html` e incluye enlaces a los diecisiete casos, al CV, a LinkedIn y al correo profesional. [Informe final](docs/calidad/INFORME-FINAL.md) · [Inventario](docs/calidad/INVENTARIO-RECURSOS.md) · [Comparación del personaje](docs/calidad/IDENTIDAD.md)
+Portafolio estático en español de Chile. La portada permite recorrer cinco etapas. El [perfil ejecutivo](src/reading.js) se genera como HTML independiente en `/perfil.html` e incluye enlaces a los diecisiete casos, al CV, a LinkedIn y al correo profesional. [Estabilidad y 30 pruebas](docs/estabilidad/INFORME.md) · [Comparador visual local](docs/estabilidad/index.html) · [Auditoría anterior](docs/calidad/INFORME-FINAL.md) · [Inventario](docs/calidad/INVENTARIO-RECURSOS.md) · [Comparación del personaje](docs/calidad/IDENTIDAD.md)
 
 [Presentación breve](src/reading.js) · [Antes y después de la corrección](docs/pruebas/comparacion.png) · [42 criterios de aceptación](docs/calidad/MATRIZ-ACEPTACION.md) · [Fuentes y alcance curricular](docs/FUENTES.md)
 
@@ -18,12 +18,14 @@ La compilación y la vista previa solo necesitan Node.js 22 y npm. Las fuentes, 
 | `npm run test:browser` | Usa la compilación existente, Playwright y axe-core. Escribe evidencia en docs/pruebas. |
 | `npm run test:ega` | Verifica órdenes, cancelaciones y barra. Registra el recorrido en WebM con el FFmpeg de Playwright. |
 | `node scripts/video-check.mjs` | Después de test:ega, extrae una lámina de fotogramas del WebM en el navegador local. |
-| `npm run test:pies` | Analiza los 80 dibujos y comprueba 72 posiciones en el navegador. |
+| `npm run test:pies` | Analiza los 80 dibujos y comprueba 84 posiciones en el navegador. |
 | `node scripts/continuidad.mjs` | Prueba pausas, señal de visibilidad, teclado, tacto y 19 rutas sin JavaScript. |
 | `node scripts/frames.mjs` | Muestra de cadencia en escritorio y tamaño móvil emulado. |
 | `npm run arte` | Reprocesa PNG y fuentes locales con Sharp y Fontsource. Después vuelve a compilar. |
+| `npm run test:estabilidad` | Después de compilar, mide en Chromium las capas antes, durante y después de mover el cursor. Guarda coordenadas, pruebas de marcha y capturas en `docs/estabilidad/`. |
+| `node scripts/confort.mjs` | Comprueba nombres, solapamientos, dos pantallas horizontales y el uso de memoria durante 60 cambios de etapa en Chromium. |
 | `npm run test:integral` | Compila y ejecuta las pruebas locales en serie. Instala antes los tres navegadores con `npx playwright install chromium firefox webkit`. |
-| `npm run test:calidad` | Comprueba audio, filtros, contacto, 144 recorridos en Chromium y el paso desde contacto a MOP en Firefox y WebKit. |
+| `npm run test:calidad` | Comprueba audio, filtros, contacto, 168 recorridos en Chromium y el paso desde contacto a MOP en Firefox y WebKit. |
 | `node scripts/contraste.mjs` | Muestra contraste de portada a seis tamaños. |
 | `node scripts/enlaces.mjs` | Visita los siete sitios externos en Chromium. Requiere red y no envía formularios. |
 | `node scripts/measure.mjs` | Medición opcional con Lighthouse 12.8.2 instalado por separado. LIGHTHOUSE_PATH admite la ruta absoluta a lighthouse/core/index.js. |

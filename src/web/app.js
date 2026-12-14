@@ -1,37 +1,21 @@
 import { seen, keys, saveProgress } from "./progress.js";
 import { tone, ambiente } from "./audio.js";
 import { rooms, discoveries, career, projects } from "./data.js";
-import { approach, cancel, moving } from "./navigation.js";
-import { enter } from "./navigation.js";
+import { approach, cancel, moving, enter } from "./navigation.js";
 let engine,
   epoch = 0;
 function scene(config, index) {
   const version = ++epoch;
   enter(config, index);
-  let started = false;
   const load = () => {
-    if (version !== epoch || started) return;
-    started = true;
+    if (version !== epoch) return;
     engine ??= import("./engine.js");
     engine.then((m) => {
-      if (version !== epoch) return;
-      m.scene(config, index);
-      if (index)
-        requestAnimationFrame(() => {
-          if (version !== epoch) return;
-          scrollTo({ top: 0, behavior: "instant" });
-          if (!guided && !dialog.open && !moving())
-            $("#place").focus({ preventScroll: true });
-        });
+      if (version === epoch) m.scene(config);
     });
   };
   if (index || engine) load();
-  else {
-    requestAnimationFrame(load);
-    document
-      .querySelector("#world")
-      .addEventListener("pointerdown", load, { once: true });
-  }
+  else requestAnimationFrame(load);
 }
 import { scenes } from "./scenes.js";
 
@@ -42,7 +26,26 @@ const dialog = $("dialog"),
   rail = all("[data-room]");
 let room = -1,
   guided = false,
-  opener;
+  opener,
+  readingPosition,
+  pending = 0;
+// El desplazamiento solo ocurre al seleccionar una etapa o revelar un destino oculto.
+function positionPage(y) {
+  if (Math.abs(scrollY - y) > 0.5) scrollTo({ top: y, behavior: "instant" });
+}
+function revealFloor(force = false) {
+  const floor = $("#world").getBoundingClientRect(),
+    edge = $(".timeline").getBoundingClientRect().top;
+  const feet = floor.top + floor.height * 0.92;
+  if (!force && feet <= edge && floor.top + floor.height * 0.42 >= 0) return;
+  positionPage(Math.max(0, scrollY + floor.bottom - edge + 4));
+}
+function clearStation() {
+  for (const a of all("[data-interacting]")) delete a.dataset.interacting;
+}
+function remember() {
+  history.replaceState({ ...history.state, reading: scrollY }, "");
+}
 const sayings = [
   [
     "¿Cómo se prueba un requisito?",
@@ -75,15 +78,23 @@ function update() {
   });
   if (room >= 0) {
     all("#lista button").forEach((b, i) => {
-      b.textContent =
-        (seen.has(rooms[room].objects[i].id) ? "✓ " : "") +
-        rooms[room].objects[i].title;
+      const item = rooms[room].objects[i];
+      const done = seen.has(item.id);
+      b.classList.toggle("visited", done);
+      b.setAttribute(
+        "aria-label",
+        item.title + (done ? " · Explorada" : " · Disponible"),
+      );
     });
     $("#count").textContent = room + 1 + " / 5";
     all(".spot[data-id]").forEach((b) => {
       const done = seen.has(b.dataset.id);
-      b.querySelector("span").textContent =
-        (done ? "✓ " : "") + b.dataset.label;
+      b.setAttribute(
+        "aria-label",
+        b.dataset.label +
+          (b.title === b.dataset.label ? "" : " · " + b.title) +
+          (done ? " · Explorada" : " · Disponible"),
+      );
       b.classList.toggle("visited", done);
     });
   }
@@ -98,13 +109,19 @@ function update() {
 }
 async function openMap() {
   guided = false;
+  const id = ++pending;
   const { mapPanel } = await import("./map.js");
+  if (id !== pending) return;
+  clearStation();
   mapPanel(show, update, [0, 1, 2, 3, 5][room] ?? 0);
 }
 let switching = false;
 function leaveDialog() {
   if (!dialog.open) return;
   switching = true;
+  clearStation();
+  opener = null;
+  readingPosition = undefined;
   dialog.close();
 }
 function door(direction, then, destination = (room + direction + 5) % 5) {
@@ -121,12 +138,9 @@ function door(direction, then, destination = (room + direction + 5) % 5) {
   );
 }
 function goObject(i, inGuide = false, trigger) {
-  if (trigger || $("#stage").getBoundingClientRect().top < 0) {
-    if (matchMedia("(max-height:530px)").matches)
-      $("#world").scrollIntoView({ block: "end", behavior: "instant" });
-    else scrollTo({ top: 0, behavior: "instant" });
-  }
   cancel("otro objeto");
+  readingPosition = trigger ? scrollY : undefined;
+  if (trigger || inGuide) revealFloor();
   const button = all(".spot[data-id]")[i];
   guided = inGuide;
   if (guided) {
@@ -150,7 +164,7 @@ function guide(n) {
   guided = true;
   const index = Math.floor(n / 3);
   const next = () => goObject(n % 3, true);
-  scrollTo(0, 0);
+  if (room !== index) revealFloor();
   if (room !== index) {
     $("#guide").classList.add("busy");
     $("#guide").lastChild.textContent = " Pausar guía";
@@ -158,7 +172,9 @@ function guide(n) {
   } else next();
 }
 document.addEventListener("ega:nav", (e) => {
+  if (e.detail.type === "solicitud") pending++;
   if (e.detail.type === "cancelación") {
+    readingPosition = undefined;
     opener = null;
     if (guided) {
       guided = false;
@@ -186,7 +202,9 @@ $("[data-map]").onclick = () => {
 $("#previous").onclick = () => door(-1);
 $("#next").onclick = () => door(1);
 async function terminalPanel() {
+  const id = ++pending;
   const { terminal } = await import("./terminal.js");
+  if (id !== pending) return;
   terminal(show, openMap, tone);
 }
 $("#terminal").onclick = () =>
@@ -231,8 +249,12 @@ dialog.addEventListener("close", () => {
   if (dialog.open) return;
   cancel("diálogo");
   guided = false;
-  if (opener?.isConnected)
-    opener.focus({ preventScroll: !opener.closest("#lista") });
+  pending++;
+  clearStation();
+  if (readingPosition !== undefined) positionPage(readingPosition);
+  readingPosition = undefined;
+  if (opener?.isConnected && opener !== document.activeElement)
+    opener.focus({ preventScroll: true });
   opener = null;
 });
 dialog.onclick = (e) => {
@@ -247,6 +269,7 @@ dialog.onclick = (e) => {
     dialog.close();
 };
 function show(context, html) {
+  pending++;
   cancel("panel");
   $("#face").hidden = room < 0;
   if (!dialog.open) opener ??= document.activeElement;
@@ -254,7 +277,8 @@ function show(context, html) {
   panel.innerHTML = html;
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
-  $("#close").focus({ preventScroll: true });
+  if (document.activeElement !== $("#close"))
+    $("#close").focus({ preventScroll: true });
 }
 $("#close").onclick = () => dialog.close();
 function openItem(i) {
@@ -262,6 +286,7 @@ function openItem(i) {
     [title, body, projectId] = discoveries[id],
     project = projects.find((p) => p.id === projectId);
   const n = room * 3 + i;
+  all(".spot[data-id]")[i].dataset.interacting = "true";
   seen.add(id);
   saveProgress();
   update();
@@ -272,13 +297,27 @@ function openItem(i) {
     : "";
   show(
     (guided ? "Guía " + (n + 1) + "/15 · " : "") + rooms[room].place,
-    `<h2 id="title">${title}</h2><p>${body}</p><div class="demo"></div><div class="links"><a href="/casos/${projectId}.html">${project.title} ↗</a><a href="/perfil.html#${dest}">${id === "formacion" ? "Formación" : "Ver experiencia"} ↗</a><button id="seeMap">Ver mapa · ${seen.size}/15 ↗</button></div>${controls}`,
+    `<div class="ficha"><span class="mono">${rooms[room].year}</span><h2 id="title">${title}</h2><p>${body}</p></div><details class="expediente"><summary>Ficha del proyecto relacionado</summary><h3>${project.title}</h3><dl>${[
+      ["Desafío", project.challenge],
+      ["Mi aporte", project.role],
+      ["Solución", project.approach],
+      ["Herramientas y prácticas", project.tech.join(" · ")],
+    ]
+      .map(([key, val]) => `<dt>${key}</dt><dd>${val}</dd>`)
+      .join(
+        "",
+      )}</dl><a href="/casos/${projectId}.html">Ver caso completo ↗</a></details><div class="demo"></div><div class="links"><a href="/casos/${projectId}.html">${project.title} ↗</a><a href="/perfil.html#${dest}">${id === "formacion" ? "Formación" : "Ver experiencia"} ↗</a><button id="seeMap">Ver mapa · ${seen.size}/15 ↗</button></div>${controls}`,
   );
   const station = $(".demo");
   station.textContent = "Preparando la estación…";
-  import("./demos.js").then(({ renderDemo }) => {
-    if (station.isConnected && dialog.open) renderDemo(station, id);
-  });
+  import("./demos.js")
+    .then(({ renderDemo }) => {
+      if (station.isConnected && dialog.open) renderDemo(station, id);
+    })
+    .catch(() => {
+      station.textContent =
+        "No se pudo cargar la demostración. Puedes consultar el caso completo.";
+    });
   $("#seeMap").onclick = openMap;
   if (guided) {
     $("#prevGuide").onclick = () => guide(n - 1);
@@ -293,7 +332,13 @@ function placeChat(chat) {
   else $("#spots").append(chat);
 }
 compact.onchange = () => placeChat($(".chat"));
-function change(i, focus = true, record = true) {
+function change(i, focus = true, record = true, reading = 0) {
+  pending++;
+  if (record && focus) remember();
+  if (focus) guided = false;
+  clearStation();
+  opener = null;
+  readingPosition = undefined;
   cancel("capítulo");
   room = i;
   ambiente(i + 1);
@@ -332,7 +377,7 @@ function change(i, focus = true, record = true) {
     a.style.setProperty("--spot-y", y + "%");
     a.dataset.x = x;
     if (quiet) a.setAttribute("aria-label", label);
-    a.innerHTML = `<b></b><span>${label}</span>`;
+    a.innerHTML = `<b aria-hidden="true"></b><span>${label}</span>`;
     a.onclick = (e) => {
       e.preventDefault();
       if (playing) {
@@ -368,6 +413,7 @@ function change(i, focus = true, record = true) {
     chat.style.left = x + "%";
     chat.setAttribute("aria-label", "Conversar con el equipo");
     chat.textContent = "···";
+    chat.title = "Conversar con el equipo";
     chat.onclick = () =>
       approach(
         "Conversar",
@@ -400,7 +446,7 @@ function change(i, focus = true, record = true) {
   }
   scene(c, i + 1);
   update();
-  if (playing) import("./demos.js");
+  if (playing) import("./demos.js").catch(() => {});
   if (focus) tone(330 + 40 * i);
   const url = i < 0 ? "/" : "/?etapa=" + (i + 1);
   if (
@@ -409,8 +455,9 @@ function change(i, focus = true, record = true) {
     location.pathname + location.search !== url
   )
     history[guided ? "replaceState" : "pushState"](null, "", url);
-  if (focus || playing) scrollTo({ top: 0, behavior: "instant" });
-  if (focus && !playing) $("#explore").focus({ preventScroll: true });
+  if (!guided) positionPage(reading);
+  if (playing && !guided) $("#place").focus({ preventScroll: true });
+  else if (focus && !playing) $("#explore").focus({ preventScroll: true });
 }
 rail.forEach(
   (a, i) =>
@@ -422,11 +469,11 @@ rail.forEach(
 $("#verZona").onclick = () => {
   const terrain = $("#world");
   terrain.focus({ preventScroll: true });
-  terrain.scrollIntoView({ block: "end", behavior: "instant" });
+  revealFloor(true);
 };
 $("#explore").onclick = () => change(0);
 $("#backHome").onclick = () => change(-1);
-function restore() {
+function restore(event) {
   leaveDialog();
   guided = false;
   const start = Number(new URLSearchParams(location.search).get("etapa"));
@@ -434,6 +481,7 @@ function restore() {
     Number.isInteger(start) && start > 0 && start <= 5 ? start - 1 : -1,
     false,
     false,
+    event?.state?.reading ?? 0,
   );
   const initial = new URLSearchParams(location.search).get("guia");
   if (keys.includes(initial)) guide(keys.indexOf(initial));
@@ -445,6 +493,7 @@ document.addEventListener("click", (event) => {
   const link = event.target.closest('dialog a[href^="/?etapa="]');
   if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
   event.preventDefault();
+  remember();
   history.pushState(null, "", link.href);
   restore();
 });

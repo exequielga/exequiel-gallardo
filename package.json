@@ -16,8 +16,9 @@
     "arte": "node scripts/arte.mjs",
     "format": "prettier --write src scripts",
     "test:pies": "node scripts/pies.mjs",
- "test:calidad":"node scripts/calidad.mjs && node scripts/etapas.mjs && node scripts/motores.mjs",
- "test:integral":"npm test && node scripts/ega.mjs && node scripts/video-check.mjs && node scripts/pies.mjs && node scripts/browser.mjs && node scripts/continuidad.mjs && node scripts/contraste.mjs && npm run test:calidad && node scripts/frames.mjs"
+    "test:estabilidad": "node scripts/estabilidad.mjs",
+    "test:calidad": "node scripts/calidad.mjs && node scripts/etapas.mjs && node scripts/motores.mjs",
+    "test:integral": "npm test && node scripts/ega.mjs && node scripts/video-check.mjs && node scripts/pies.mjs && node scripts/browser.mjs && node scripts/continuidad.mjs && node scripts/contraste.mjs && npm run test:calidad && npm run test:estabilidad && node scripts/frames.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/space-grotesk": "^5.3.1",
