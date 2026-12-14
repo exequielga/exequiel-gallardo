@@ -1,11 +1,31 @@
+# Dependencias
 node_modules/
-.env*
-.DS_Store
 
-# Recursos generados
+# Compilación
 dist/
-playwright-report/
-test-results/
-debug.log
-entrega/
-/referencias-privadas/
+.astro/
+.cache/
+.vite/
+
+# Configuración privada
+.env
+.env.*
+!.env.example
+
+# Referencias privadas
+referencias-privadas/
+
+# Archivos comprimidos
+*.zip
+*.rar
+*.7z
+
+# Archivos temporales
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Configuración local
+.vscode/
+.idea/
