@@ -9,6 +9,9 @@ export const home =
   `
 <main id="contenido">
 <section id="stage" aria-label="Trayectoria interactiva">
+ <article class="roomInfo" hidden aria-labelledby="place"><span class="mono" id="dates"></span><h1 tabindex="-1" id="place"></h1><p id="role"></p><div id="brief"><h2>Mi aporte</h2><p></p><a>Ver experiencia y proyectos ↗</a><button id="verZona">Ver estaciones ↓</button></div><div id="related"></div></article>
+ <div class="theatre">
+ <div class="sceneBar"><button id="backHome">← Inicio</button><div class="roomNav"><button id="previous" aria-label="Etapa anterior">←</button><span id="count"></span><button id="next" aria-label="Etapa siguiente">→</button></div></div>
  <div id="scene">
   <div id="world" tabindex="0" role="group" aria-label="Escenario. Usa flechas o WASD para moverte y E para interactuar.">
    <picture><source id="mobileAvif" type="image/avif" media="(max-width:760px)" srcset="/assets/movil.avif"><source id="portrait" media="(max-width:760px)" srcset="/assets/movil.webp"><img id="back" alt="" width="1728" height="864" fetchpriority="high" srcset="/assets/compacta-inicio.webp 900w, /assets/inicio.webp 1728w" sizes="(max-width: 600px) 450px, 100vw" src="/assets/inicio.webp"></picture>
@@ -26,15 +29,14 @@ export const home =
   <div class="actions"><button class="btn solid js" id="explore">${icon("play")}Explorar trayectoria</button><a class="btn" href="/perfil.html">${icon("perfil")}Perfil ejecutivo</a></div>
   <div class="proof"><span>${icon("briefcase")}8 años dirigiendo proyectos TI</span><span>${icon("badge")}Auditor Interno ISO 27001</span></div><a class="resumen" href="/perfil.html#sintesis">Presentación breve ↗</a>
  </div>
- <div class="roomInfo" hidden><button id="backHome">← Inicio</button><div><span class="mono" id="dates"></span><h2 tabindex="-1" id="place"></h2><p id="role"></p></div><div id="brief"><p></p><a>Ver experiencia y proyectos ↗</a><button id="verZona">Ver estaciones ↓</button></div><div class="roomNav"><button id="previous" aria-label="Etapa anterior">←</button><span id="count"></span><button id="next" aria-label="Etapa siguiente">→</button></div></div>
- <span class="pista">Elige una etapa o toca el suelo para caminar.</span><span id="tutorial">Elige una de las tres estaciones para acercarte.</span><span role="status" id="status"></span><div class="tools js">
+ <div class="console"><span class="pista">Elige una etapa o toca el suelo para caminar.</span><span id="tutorial">Elige una de las tres estaciones para acercarte.</span><span role="status" id="status"></span><div class="tools js">
  <button id="terminal">${icon("terminal")} Terminal</button>
  <button id="motion" title="Pausar animación" aria-label="Animación" aria-pressed="true">${icon("pause")}${icon("play")}</button>
  <button id="fullscreen" title="Pantalla completa" aria-label="Pantalla completa">${icon("expand")}</button>
  <button id="help" title="Cómo explorar" aria-label="Cómo explorar">${icon("help")}</button>
  </div>
  <div id="walk" hidden><button aria-label="Izquierda" data-step="-1">←</button><button id="use">Interactuar</button><button aria-label="Derecha" data-step="1">→</button></div>
-</section><section id="shortcuts" aria-label="Objetos de la etapa"></section>
+</div></div></section><section id="shortcuts" aria-label="Objetos de la etapa"></section>
 <section class="timeline" aria-label="Selector de etapas">
  <div class="bar"><h2>${icon("route")} Trayectoria profesional</h2><div class="actions js"><button id="guide">${icon("play")} Recorrido guiado</button><button data-map>${icon("mapa")} Mapa de competencias <span>↗</span></button></div></div>
  ${timeline(true)}

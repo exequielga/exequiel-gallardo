@@ -1,6 +1,6 @@
 {
   "name": "exequiel-gallardo",
-  "version": "11.0.0",
+  "version": "12.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -17,8 +17,9 @@
     "format": "prettier --write src scripts",
     "test:pies": "node scripts/pies.mjs",
     "test:estabilidad": "node scripts/estabilidad.mjs",
+    "test:v12": "node scripts/v12.mjs",
     "test:calidad": "node scripts/calidad.mjs && node scripts/etapas.mjs && node scripts/motores.mjs",
-    "test:integral": "npm test && node scripts/ega.mjs && node scripts/video-check.mjs && node scripts/pies.mjs && node scripts/browser.mjs && node scripts/continuidad.mjs && node scripts/contraste.mjs && npm run test:calidad && npm run test:estabilidad && node scripts/frames.mjs"
+    "test:integral": "npm test && node scripts/ega.mjs && node scripts/video-check.mjs && node scripts/pies.mjs && node scripts/browser.mjs && node scripts/continuidad.mjs && node scripts/contraste.mjs && npm run test:calidad && npm run test:estabilidad && npm run test:v12 && node scripts/frames.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/space-grotesk": "^5.3.1",

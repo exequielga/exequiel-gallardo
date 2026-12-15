@@ -38,6 +38,16 @@ const landed = () => p.waitForSelector("dialog[open]");
 const shot = async (name) => p.screenshot({ path: out + name + ".png" });
 const floor = async (x, y) => {
   const box = await p.locator("#world").boundingBox();
+  await p.evaluate(() =>
+    document.addEventListener(
+      "click",
+      (ev) => {
+        const box = document.querySelector("#world").getBoundingClientRect();
+        window.floorX = ((ev.clientX - box.left) * 100) / box.width;
+      },
+      { capture: true, once: true },
+    ),
+  );
   await p.mouse.click(
     box.x + (box.width * x) / 100,
     box.y + (box.height * y) / 100,
@@ -83,7 +93,12 @@ try {
   const [x, state, open] = await pose();
   assert.ok(x > 14 && x < 43 && !open && state === "desplazamiento");
   await idle();
-  assert.ok(Math.abs((await pose())[0] - 14) < 0.1);
+  const delivered = await p.evaluate(() => window.floorX);
+  assert.ok(
+    Math.abs(delivered - 14) <
+      100 / (await p.locator("#world").boundingBox()).width,
+  );
+  assert.ok(Math.abs((await pose())[0] - delivered) < 0.001);
   ok("EGA-02 suelo continuo");
   await click(object("formacion"));
   await wait(260);

@@ -191,7 +191,7 @@ const casosDeTrayectoria = [
       "Una vía para solicitar la suspensión de pago del CAE por cesantía o desempleo, sujeta a las condiciones del beneficio.",
     challenge:
       "Llevar la solicitud y sus antecedentes a un flujo digital comprensible.",
-    role: "Participé desde el origen en la concepción integral y fui encargado técnico de la plataforma.",
+    role: "Como Jefe de Proyectos de TI participé desde el origen en la definición funcional de la solicitud y dirigí el trabajo técnico de la plataforma.",
     team: "Coordiné el trabajo técnico con profesionales de otras áreas de Comisión Ingresa.",
     approach:
       "Articular requerimientos, implementación, pruebas y despliegue con el circuito de solicitud y revisión.",
@@ -210,7 +210,7 @@ const casosDeTrayectoria = [
       "Permite solicitar una rebaja de la cuota del CAE al 10 % de la renta bruta promedio mensual del período pertinente, bajo las condiciones del beneficio.",
     challenge:
       "Explicar cómo se relacionan cuota y renta sin confundir la solicitud con una aprobación.",
-    role: "Participé desde la concepción integral como encargado técnico de la plataforma.",
+    role: "Como Jefe de Proyectos de TI participé desde el origen en el diseño del proceso de postulación y asumí su dirección técnica.",
     team: "Trabajé con profesionales de distintas áreas para vincular las necesidades funcionales y técnicas.",
     approach:
       "Coordinar el diseño, las pruebas y la puesta en marcha de un canal de solicitud específico para la rebaja.",

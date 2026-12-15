@@ -95,6 +95,7 @@ try {
     [320, 640],
     [390, 844],
     [768, 1024],
+    [1024, 768],
     [1280, 720],
     [1366, 768],
     [1440, 900],
@@ -110,6 +111,7 @@ try {
         await p.keyboard.press("d");
       }
       await p.waitForSelector("#person.ready");
+      if (stage && (await p.isVisible("#verZona"))) await p.click("#verZona");
       for (const side of [-1, 1]) {
         const snap = await p.evaluate(
           async ({ side, bounds }) => {

@@ -4,71 +4,71 @@
     "spots": 3,
     "canvas": 3,
     "npc": 1,
-    "dom": 217,
+    "dom": 220,
     "animations": 3,
     "Documents": 2,
-    "JSEventListeners": 84,
-    "Nodes": 370,
-    "JSHeapUsedSize": 2433304
+    "JSEventListeners": 85,
+    "Nodes": 375,
+    "JSHeapUsedSize": 2466840
   },
   {
     "switches": 20,
     "spots": 3,
     "canvas": 3,
     "npc": 1,
-    "dom": 217,
+    "dom": 220,
     "animations": 3,
     "Documents": 2,
-    "JSEventListeners": 84,
-    "Nodes": 370,
-    "JSHeapUsedSize": 2438676
+    "JSEventListeners": 85,
+    "Nodes": 375,
+    "JSHeapUsedSize": 2475084
   },
   {
     "switches": 30,
     "spots": 3,
     "canvas": 3,
     "npc": 1,
-    "dom": 217,
+    "dom": 220,
     "animations": 3,
     "Documents": 2,
-    "JSEventListeners": 84,
-    "Nodes": 370,
-    "JSHeapUsedSize": 2438964
+    "JSEventListeners": 85,
+    "Nodes": 375,
+    "JSHeapUsedSize": 2475308
   },
   {
     "switches": 40,
     "spots": 3,
     "canvas": 3,
     "npc": 1,
-    "dom": 217,
+    "dom": 220,
     "animations": 3,
     "Documents": 2,
-    "JSEventListeners": 84,
-    "Nodes": 370,
-    "JSHeapUsedSize": 2439084
+    "JSEventListeners": 85,
+    "Nodes": 375,
+    "JSHeapUsedSize": 2477748
   },
   {
     "switches": 50,
     "spots": 3,
     "canvas": 3,
     "npc": 1,
-    "dom": 217,
+    "dom": 220,
     "animations": 3,
     "Documents": 2,
-    "JSEventListeners": 84,
-    "Nodes": 370,
-    "JSHeapUsedSize": 2440376
+    "JSEventListeners": 85,
+    "Nodes": 375,
+    "JSHeapUsedSize": 2476916
   },
   {
     "switches": 60,
     "spots": 3,
     "canvas": 3,
     "npc": 1,
-    "dom": 217,
+    "dom": 220,
     "animations": 3,
     "Documents": 2,
-    "JSEventListeners": 84,
-    "Nodes": 370,
-    "JSHeapUsedSize": 2440612
+    "JSEventListeners": 85,
+    "Nodes": 375,
+    "JSHeapUsedSize": 2478032
   }
 ]

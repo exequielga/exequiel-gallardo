@@ -184,11 +184,11 @@ try {
   }
   ok("Siete enlaces, fichas y diez filtros sin saltos");
   await p.goto(url + "/perfil.html#intereses");
-  for (let item of await p.locator("#intereses details").all()) {
-    await item.locator("summary").click();
+  for (let item of await p.locator("#intereses article").all()) {
+    assert.ok(await item.locator("h3").isVisible());
     assert.ok(await item.locator("p").isVisible());
   }
-  assert.equal(await p.locator(".paisaje").count(), 3);
+  assert.equal(await p.locator(".paisaje").count(), 2);
   assert.equal(
     await p.getAttribute(".correo a", "href"),
     "mailto:" + profile.email,

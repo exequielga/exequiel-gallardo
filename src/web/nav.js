@@ -1,3 +1,4 @@
+import "./motion.js";
 const menu = document.querySelector("#menu"),
   nav = document.querySelector("nav");
 function toggle(open) {
@@ -38,13 +39,37 @@ if (bar) {
 const fold = document.querySelector(".fold");
 if (fold) {
   const timeline = fold.closest(".timeline");
-  fold.onclick = () => {
-    const small = timeline.classList.toggle("compact");
+  const actions = timeline.querySelector(".actions"),
+    slot = timeline.querySelector(".bar");
+  let manual;
+  function setCompact(small) {
+    timeline.classList.toggle("compact", small);
+    if (actions) {
+      const container =
+        small && document.body.classList.contains("playing")
+          ? document.querySelector(".sceneBar")
+          : slot;
+      if (actions.parentNode !== container)
+        container.insertBefore(actions, container.querySelector(".roomNav"));
+    }
     fold.setAttribute("aria-expanded", !small);
     fold.title = (small ? "Ampliar" : "Compactar") + " trayectoria";
     fold.setAttribute("aria-label", fold.title);
+  }
+  function adapt() {
+    setCompact(
+      manual ??
+        (!!bar ||
+          innerHeight <= 530 ||
+          (document.body.classList.contains("playing") && innerHeight <= 750)),
+    );
+    measure();
+  }
+  fold.onclick = () => {
+    manual = !timeline.classList.contains("compact");
+    adapt();
   };
-  if (!bar && matchMedia("(max-height:530px)").matches) fold.click();
+
   const zone = document.querySelector("#verZona"),
     scene = document.querySelector("#scene");
   const measure = () => {
@@ -52,9 +77,7 @@ if (fold) {
     const needs =
       zone &&
       document.body.classList.contains("playing") &&
-      scene.offsetTop +
-        scene.offsetHeight * 0.94 +
-        document.querySelector("#stage").offsetTop >
+      scene.getBoundingClientRect().top + scrollY + scene.offsetHeight + 2 >
         innerHeight - height;
     document.documentElement.style.setProperty("--occupied", height + "px");
     zone?.classList.toggle("needed", !!needs);
@@ -64,9 +87,10 @@ if (fold) {
   if (zone) {
     observer.observe(scene);
     observer.observe(document.querySelector("#stage"));
-    window.addEventListener("resize", measure);
+    document.addEventListener("ega:stage", adapt);
   }
-  measure();
+  window.addEventListener("resize", adapt);
+  adapt();
   document.addEventListener("focusin", ({ target }) => {
     if (
       target.closest("dialog,.timeline,header,#world,#spots") ||
@@ -101,3 +125,4 @@ if (copy)
         "Correo seleccionado. Usa Copiar en tu dispositivo.";
     }
   };
+if (document.querySelector("main[data-stage]")) import("./paisajes.js");

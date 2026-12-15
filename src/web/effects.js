@@ -1,3 +1,4 @@
+import { officeSky } from "./cielo.js";
 // Coordenadas de la capa de luz a 960 × 480. Todos los datos son ilustrativos.
 function trace(ctx, points, phase, color) {
   const start = Math.floor(phase) % points.length;
@@ -48,10 +49,25 @@ export function illuminate(ctx, art, time) {
       ctx.globalAlpha = 0.055 + 0.046 * Math.sin(1.5 * seconds + i * 4);
       ctx.fillRect(315 + ((i * 137) % 372), 392 + i * 4, 8 + (i % 6) * 4, 2);
     }
-    const drift = Math.floor(17 * Math.sin(seconds * 0.14));
-    ctx.globalAlpha = 0.08;
-    for (let i = 0; i < 7; i++)
-      ctx.fillRect(415 + drift + i * 9, 94 + (i % 3) * 2, 26, 2);
+    ctx.restore();
+  }
+  officeSky(ctx, art, seconds);
+  if (art === "mop") {
+    ctx.fillStyle = "#bffde8";
+    for (let i = 0; i < 4; i++)
+      ctx.fillRect(
+        795,
+        228 + i * 4,
+        4 + Math.floor((i * 4 + seconds * 3) % 13),
+        1,
+      );
+  }
+  if (art === "ufro" || art === "estudio") {
+    ctx.save();
+    ctx.globalAlpha = 0.18 + 0.07 * Math.sin(seconds * 1.2);
+    ctx.fillStyle = art === "ufro" ? "#ffecae" : "#90defb";
+    for (let j = 0; j < 4; j++)
+      ctx.fillRect(art === "ufro" ? 250 : 765, 404 + j * 6, 18 + j * 2, 1);
     ctx.restore();
   }
   if (routes[art]) trace(ctx, routes[art], seconds * 0.68, "#ceffff");
@@ -76,6 +92,23 @@ export function illuminate(ctx, art, time) {
   }
   if (art === "inicio" || art === "ingresa") {
     const home = art === "inicio";
+    ctx.save();
+    ctx.beginPath();
+    for (const [x, x2] of home
+      ? [
+          [386, 505],
+          [515, 645],
+          [657, 719],
+        ]
+      : [
+          [48, 84],
+          [93, 165],
+          [174, 303],
+          [316, 391],
+        ]) {
+      ctx.rect(x, home ? 233 : 132, x2 - x, home ? 99 : 59);
+    }
+    ctx.clip();
     for (let i = 0; i < 32; i++) {
       ctx.fillStyle =
         "rgba(255,213,145," + (0.45 + 0.42 * Math.sin(i + seconds)) + ")";
@@ -86,6 +119,10 @@ export function illuminate(ctx, art, time) {
         2,
       );
     }
+    if (!home) {
+      ctx.fillStyle = "#ffedb1";
+      ctx.fillRect(50 + (Math.floor(seconds * 9) % 335), 178, 4, 1);
+    }
     if (home) {
       const x = 390 + Math.floor((seconds * 13) % 270);
       if (Math.abs(x - 511) > 4 && Math.abs(x - 633) > 4) {
@@ -94,6 +131,7 @@ export function illuminate(ctx, art, time) {
         ctx.fillRect(x + 6, 317, 2, 1);
       }
     }
+    ctx.restore();
   }
   if (art === "ufro" || art === "inicio") {
     const [x, y, w] = art === "ufro" ? [245, 254, 21] : [858, 243, 32];

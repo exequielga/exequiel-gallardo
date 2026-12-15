@@ -110,7 +110,11 @@ test("Distribución autónoma con presupuesto JS", async () => {
   console.log("Total de módulos JS gzip", js, "bytes");
   assert.ok(js < 200000);
   assert.ok(!files.includes("docs") && !files.includes("arte"));
-  assert.ok(!/<(?:link|script|img)[^>]+(?:href|src)="https:/i.test(html));
+  assert.ok(
+    !/<(?:link|script|img)[^>]+(?:href|src)="https:/i.test(
+      html.replace(/<link rel="canonical" href="https:\/\/[^"]+">/g, ""),
+    ),
+  );
 });
 test("Servidor HTTP, puerto ocupado, PDF y 404", async (t) => {
   const a = await startPreview({ port: 0 });

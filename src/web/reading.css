@@ -439,26 +439,6 @@ footer img {
 #intereses small {
   color: var(--muted);
 }
-.mar summary {
-  cursor: pointer;
-  list-style: none;
-}
-.mar summary::-webkit-details-marker {
-  display: none;
-}
-.mar summary strong {
-  font: 600 21px Space;
-  display: block;
-  margin-top: 10px;
-}
-.mar summary strong:after {
-  content: "+";
-  float: right;
-  color: var(--mint);
-}
-.mar details[open] strong:after {
-  content: "−";
-}
 .mar p {
   font-size: 16px;
 }
@@ -472,8 +452,7 @@ footer img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1.75;
-  object-fit: cover;
+  aspect-ratio: 1252/412;
   image-rendering: pixelated;
 }
 .credencial {
@@ -541,9 +520,7 @@ footer {
   .coleccion .project {
     gap: 12px;
   }
-  .mar .paisaje img {
-    aspect-ratio: 2.25;
-  }
+
   .biblioteca {
     padding: 32px 12px;
     background-size: cover;
@@ -579,48 +556,9 @@ footer {
     outline: 2px solid var(--mint);
     outline-offset: 3px;
   }
-  .paisaje.live:after {
-    content: "";
-    position: absolute;
-    bottom: 16%;
-    left: 8%;
-    width: 12%;
-    height: 2px;
-    background: #fff9;
-    box-shadow:
-      12px 6px #fff8,
-      210px -10px #ffeda075,
-      190px 2px #fff6,
-      100px 12px #fff6;
-    animation: olas 3s alternate infinite ease-in-out;
-  }
-  .buceo.live:after {
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    left: 55%;
-    bottom: 56%;
-    box-shadow:
-      -6px 4px white,
-      -9px -6px #fff8;
-    animation: burbujas 3s infinite ease-out;
-  }
-  @keyframes olas {
-    to {
-      opacity: 0.12;
-      translate: 16px 2px;
-    }
-  }
-  @keyframes burbujas {
-    to {
-      opacity: 0;
-      translate: -40px -88px;
-    }
-  }
 }
 .tipos button:not([aria-pressed="true"]):hover,
-.correo button:hover,
-.mar summary:hover strong {
+.correo button:hover {
   color: var(--oro);
   border-color: currentColor;
 }
@@ -628,4 +566,150 @@ footer {
   color: #ffcf96;
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+.evidencia {
+  padding-block: 48px;
+}
+.galeria {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  margin-top: 26px;
+}
+.galeria a {
+  display: block;
+  color: var(--mint);
+  font-weight: 600;
+}
+.galeria img {
+  width: 100%;
+  object-fit: contain;
+  display: block;
+  height: clamp(190px, 19vw, 360px);
+  background: #182432;
+  border: 1px solid #48637b;
+  margin-bottom: 12px;
+}
+.galeria a:hover img {
+  border-color: var(--mint);
+}
+#visor {
+  width: min(95vw, 1420px);
+  max-height: 96dvh;
+  padding: 12px 18px;
+}
+#visor .bar,
+.accionesVisor {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 4px 0;
+}
+#visor .zoom {
+  overflow: auto;
+  background: #0a101a;
+  height: clamp(160px, calc(90dvh - 190px), 920px);
+  overscroll-behavior: contain;
+}
+#visor .zoom img {
+  display: block;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#visor .zoom.full img {
+  width: auto;
+  height: auto;
+  max-width: none;
+  min-width: 100%;
+}
+#visor #leyenda {
+  font-size: 16px;
+  margin: 12px 0;
+}
+.accionesVisor button {
+  border: 1px solid #7893ac;
+  padding: 8px;
+  min-height: 44px;
+  border-radius: 5px;
+  color: var(--mint);
+}
+.accionesVisor button:hover {
+  background: #223246;
+}
+@media (max-width: 500px) {
+  #visor {
+    padding: 10px;
+  }
+  .accionesVisor {
+    gap: 3px;
+  }
+  .accionesVisor button {
+    font-size: 13px;
+    padding: 5px;
+  }
+}
+.coleccion .project figure img {
+  aspect-ratio: 498/322;
+  object-fit: contain;
+}
+#intereses .mar {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+#intereses .paisaje img {
+  aspect-ratio: 1252/412;
+  object-fit: contain;
+}
+.paisaje canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+#intereses h2 {
+  margin-bottom: 16px;
+}
+#intereses h3 {
+  margin: 19px 0 5px;
+}
+#intereses p {
+  font-size: 17px;
+  margin-top: 6px;
+}
+@media (max-width: 740px) {
+  #intereses .mar {
+    grid-template-columns: 1fr;
+  }
+}
+[data-luz] {
+  position: relative;
+  isolation: isolate;
+}
+[data-luz]:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse 20% 85% at 75% 35%,
+    #f9b96b22,
+    transparent
+  );
+  opacity: var(--luz, 0.32);
+}
+[data-luz="oficina"]:after {
+  background: radial-gradient(
+    ellipse 26% 68% at 76% 35%,
+    #ffbc8042,
+    transparent
+  );
 }

@@ -18,15 +18,28 @@ for (const path of ["../public/", "../src/web/"])
     recursive: true,
     filter: (src) => !/colegas[0-3]\.webp$/i.test(src),
   });
-const site = process.env.SITE_URL ? new URL(process.env.SITE_URL).origin : "";
+const site = new URL(
+  process.env.SITE_URL || "https://exequiel-gallardo.pages.dev/",
+).origin;
+await writeFile(
+  new URL("robots.txt", dist),
+  `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`,
+);
 const emit = (file, body) =>
   writeFile(
     new URL(file, dist),
     file.endsWith(".html") && site
-      ? body.replace(
-          'content="/assets/social.jpg"',
-          `content="${site}/assets/social.jpg"`,
-        )
+      ? body
+          .replace(
+            "</head>",
+            file === "404.html"
+              ? '<meta name="robots" content="noindex"></head>'
+              : `<link rel="canonical" href="${site}/${file === "index.html" ? "" : file}"><meta property="og:url" content="${site}/${file === "index.html" ? "" : file}"><meta property="og:locale" content="es_CL"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="EGA · Exequiel Gallardo Avila, liderazgo tecnológico y transformación digital"><meta name="twitter:image" content="${site}/assets/social.jpg"></head>`,
+          )
+          .replace(
+            'content="/assets/social.jpg"',
+            `content="${site}/assets/social.jpg"`,
+          )
       : body,
   );
 if (site)

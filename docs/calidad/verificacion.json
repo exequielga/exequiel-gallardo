@@ -14,7 +14,6 @@
       "todos",
       [
         "hormigon",
-        "michis",
         "tenders",
         "certificates",
         "simulator",
@@ -22,14 +21,15 @@
         "rag",
         "graph",
         "control",
-        "creative",
         "electoral",
         "boleta",
         "rural",
         "cesantia",
         "contingencia",
         "sep",
-        "compras"
+        "compras",
+        "michis",
+        "creative"
       ]
     ],
     [
@@ -63,7 +63,6 @@
       "todos",
       [
         "hormigon",
-        "michis",
         "tenders",
         "certificates",
         "simulator",
@@ -71,14 +70,15 @@
         "rag",
         "graph",
         "control",
-        "creative",
         "electoral",
         "boleta",
         "rural",
         "cesantia",
         "contingencia",
         "sep",
-        "compras"
+        "compras",
+        "michis",
+        "creative"
       ]
     ],
     [

@@ -5,17 +5,6 @@
   --bg: #0d1118;
   --muted: #c9d1dc;
 }
-.brand img {
-  animation: firma 0.5s ease-out;
-}
-@keyframes firma {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0);
-  }
-}
 .contacto-corto,
 .breve,
 #tutorial {
@@ -194,26 +183,7 @@ dialog[open] {
     min-height: calc(37.3vw + 58px);
     background: #10161d;
   }
-  .playing #stage #scene {
-    width: 100%;
-    bottom: calc(
-      58px -
-        min(
-          2vw,
-          max(0px, (50vw + 58px - (100svh - var(--nav) - var(--reserve)))/2)
-        )
-    );
-    top: auto;
-    transform: none;
-    clip-path: inset(
-      0 0
-        max(
-          0px,
-          min(2vw, (50vw + 58px - (100svh - var(--nav) - var(--reserve)))/2)
-        )
-        0
-    );
-  }
+
   .playing #stage:before {
     content: "";
     position: absolute;
@@ -250,16 +220,7 @@ dialog[open] {
     font-size: clamp(19px, 1.85vw, 34px);
     margin: 2px 0;
   }
-  .playing #stage .spot:not(.chat) {
-    top: max(
-      var(--spot-y),
-      calc(
-        50vw -
-          min(50vw, max(37.3vw, 100svh - var(--nav) - var(--reserve) - 58px)) +
-          145px
-      )
-    ) !important;
-  }
+
   .playing #stage .roomInfo p {
     font-size: clamp(13px, 1vw, 19px);
   }
@@ -352,13 +313,6 @@ dialog[open] {
   }
   .playing #stage {
     height: calc(50vw + 58px);
-  }
-  .playing #stage #scene {
-    bottom: 58px;
-    clip-path: none;
-  }
-  .playing #stage .spot:not(.chat) {
-    top: max(var(--spot-y), 142px) !important;
   }
 }
 @media (max-width: 760px) {
@@ -473,7 +427,6 @@ dialog[open] {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .brand img,
   .colega,
   dialog[open] {
     animation: none;
@@ -791,9 +744,6 @@ dialog[open] {
   }
 }
 @media (scripting: none) {
-  .brand img {
-    animation: none;
-  }
   .contacto-corto {
     display: none;
   }

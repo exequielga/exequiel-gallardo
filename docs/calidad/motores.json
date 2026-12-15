@@ -2,45 +2,59 @@
   "firefox": {
     "pages": [
       {
+        "width": 1024,
+        "height": 768,
+        "overflow": 0,
+        "cta": 535.3666687011719,
+        "rail": 622
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "overflow": 0,
+        "cta": 530.6333312988281,
+        "rail": 654
+      },
+      {
         "width": 1366,
         "height": 768,
         "overflow": 0,
-        "cta": 149.53334045410156,
+        "cta": 554.5,
         "rail": 622
       },
       {
         "width": 1440,
         "height": 900,
         "overflow": 0,
-        "cta": 163.76666259765625,
+        "cta": 582.183349609375,
         "rail": 720
       },
       {
         "width": 1920,
         "height": 1080,
         "overflow": 0,
-        "cta": 172.3000030517578,
+        "cta": 717.86669921875,
         "rail": 900
       },
       {
         "width": 390,
         "height": 844,
         "overflow": 0,
-        "cta": 272.1999969482422,
+        "cta": 457.58331298828125,
         "rail": 728
       },
       {
         "width": 320,
         "height": 640,
         "overflow": 0,
-        "cta": 270,
-        "rail": 524
+        "cta": 506.6333312988281,
+        "rail": 574
       },
       {
         "width": 768,
         "height": 1024,
         "overflow": 0,
-        "cta": 248.35000610351562,
+        "cta": 408.54998779296875,
         "rail": 874
       }
     ],
@@ -50,45 +64,59 @@
   "webkit": {
     "pages": [
       {
+        "width": 1024,
+        "height": 768,
+        "overflow": 0,
+        "cta": 533.5,
+        "rail": 622
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "overflow": 0,
+        "cta": 529,
+        "rail": 654
+      },
+      {
         "width": 1366,
         "height": 768,
         "overflow": 0,
-        "cta": 149,
+        "cta": 552.078125,
         "rail": 622
       },
       {
         "width": 1440,
         "height": 900,
         "overflow": 0,
-        "cta": 163,
+        "cta": 579.015625,
         "rail": 720
       },
       {
         "width": 1920,
         "height": 1080,
         "overflow": 0,
-        "cta": 171,
+        "cta": 715.015625,
         "rail": 900
       },
       {
         "width": 390,
         "height": 844,
         "overflow": 0,
-        "cta": 268,
+        "cta": 452,
         "rail": 728
       },
       {
         "width": 320,
         "height": 640,
         "overflow": 0,
-        "cta": 266,
-        "rail": 524
+        "cta": 500,
+        "rail": 574
       },
       {
         "width": 768,
         "height": 1024,
         "overflow": 0,
-        "cta": 246,
+        "cta": 405.546875,
         "rail": 874
       }
     ],

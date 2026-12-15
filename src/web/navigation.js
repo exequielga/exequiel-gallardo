@@ -1,3 +1,4 @@
+import { motionEnabled } from "./motion.js";
 import { floorPlan, clamp, distance } from "./routes.js";
 import { footstep } from "./audio.js";
 const byId = (id) => document.getElementById(id);
@@ -5,7 +6,7 @@ const world = byId("world"),
   person = byId("person"),
   marker = byId("destination"),
   status = byId("status");
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
 const held = new Set();
 let serial = 0,
   order = null,
@@ -20,7 +21,7 @@ let serial = 0,
 let chapter,
   atlas,
   ready = false,
-  active = !reduced.matches;
+  active = motionEnabled();
 const controls = {
   arrowleft: "a",
   arrowright: "d",
@@ -118,8 +119,7 @@ function motion(value) {
 
   world.dispatchEvent(new Event("motion"));
 }
-byId("motion").onclick = () => motion(!active);
-reduced.onchange = () => motion(!reduced.matches);
+document.addEventListener("ega:motion", () => motion(motionEnabled()));
 window.addEventListener("pagehide", () => cancel("salida"));
 window.addEventListener("blur", () => cancel("foco"));
 document.addEventListener("visibilitychange", () => {

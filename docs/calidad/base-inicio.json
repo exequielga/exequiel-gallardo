@@ -1,0 +1,73 @@
+{
+  "version": "12.8.2",
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+  "formFactor": "mobile",
+  "throttling": "simulate",
+  "scores": {
+    "performance": 0.98,
+    "accessibility": 1
+  },
+  "metrics": {
+    "firstContentfulPaint": 1657,
+    "largestContentfulPaint": 2193,
+    "interactive": 2200,
+    "speedIndex": 1657,
+    "totalBlockingTime": 11,
+    "maxPotentialFID": 44,
+    "cumulativeLayoutShift": 0.002210250424310871,
+    "cumulativeLayoutShiftMainFrame": 0.002210250424310871,
+    "lcpLoadStart": 454,
+    "lcpLoadEnd": 454,
+    "timeToFirstByte": 454,
+    "observedTimeOrigin": 0,
+    "observedTimeOriginTs": 185360449021,
+    "observedNavigationStart": 0,
+    "observedNavigationStartTs": 185360449021,
+    "observedFirstPaint": 93,
+    "observedFirstPaintTs": 185360541823,
+    "observedFirstContentfulPaint": 93,
+    "observedFirstContentfulPaintTs": 185360541823,
+    "observedFirstContentfulPaintAllFrames": 93,
+    "observedFirstContentfulPaintAllFramesTs": 185360541823,
+    "observedLargestContentfulPaint": 93,
+    "observedLargestContentfulPaintTs": 185360541823,
+    "observedLargestContentfulPaintAllFrames": 93,
+    "observedLargestContentfulPaintAllFramesTs": 185360541823,
+    "observedTraceEnd": 2457,
+    "observedTraceEndTs": 185362906118,
+    "observedLoad": 111,
+    "observedLoadTs": 185360559977,
+    "observedDomContentLoaded": 103,
+    "observedDomContentLoadedTs": 185360552477,
+    "observedCumulativeLayoutShift": 0.002210250424310871,
+    "observedCumulativeLayoutShiftMainFrame": 0.002210250424310871,
+    "observedFirstVisualChange": 93,
+    "observedFirstVisualChangeTs": 185360542021,
+    "observedLastVisualChange": 2439,
+    "observedLastVisualChangeTs": 185362888021,
+    "observedSpeedIndex": 119,
+    "observedSpeedIndexTs": 185360568236
+  },
+  "issues": [
+    [
+      "uses-long-cache-ttl",
+      "Se han encontrado 24 recursos"
+    ],
+    [
+      "cache-insight",
+      "Ahorro estimado de 207 KiB"
+    ],
+    [
+      "forced-reflow-insight",
+      null
+    ],
+    [
+      "image-delivery-insight",
+      "Ahorro estimado de 40 KiB"
+    ],
+    [
+      "network-dependency-tree-insight",
+      null
+    ]
+  ]
+}

@@ -8,43 +8,43 @@
     "accessibility": 1
   },
   "metrics": {
-    "firstContentfulPaint": 1510,
-    "largestContentfulPaint": 1735,
-    "interactive": 1743,
-    "speedIndex": 1510,
+    "firstContentfulPaint": 1512,
+    "largestContentfulPaint": 1737,
+    "interactive": 1745,
+    "speedIndex": 1512,
     "totalBlockingTime": 0,
     "maxPotentialFID": 16,
     "cumulativeLayoutShift": 0,
     "cumulativeLayoutShiftMainFrame": 0,
-    "timeToFirstByte": 453,
+    "timeToFirstByte": 454,
     "observedTimeOrigin": 0,
-    "observedTimeOriginTs": 104825794489,
+    "observedTimeOriginTs": 185352136947,
     "observedNavigationStart": 0,
-    "observedNavigationStartTs": 104825794489,
-    "observedFirstPaint": 167,
-    "observedFirstPaintTs": 104825961039,
-    "observedFirstContentfulPaint": 167,
-    "observedFirstContentfulPaintTs": 104825961039,
-    "observedFirstContentfulPaintAllFrames": 167,
-    "observedFirstContentfulPaintAllFramesTs": 104825961039,
-    "observedLargestContentfulPaint": 167,
-    "observedLargestContentfulPaintTs": 104825961039,
-    "observedLargestContentfulPaintAllFrames": 167,
-    "observedLargestContentfulPaintAllFramesTs": 104825961039,
-    "observedTraceEnd": 2521,
-    "observedTraceEndTs": 104828315107,
-    "observedLoad": 121,
-    "observedLoadTs": 104825915678,
-    "observedDomContentLoaded": 116,
-    "observedDomContentLoadedTs": 104825910813,
+    "observedNavigationStartTs": 185352136947,
+    "observedFirstPaint": 188,
+    "observedFirstPaintTs": 185352324962,
+    "observedFirstContentfulPaint": 188,
+    "observedFirstContentfulPaintTs": 185352324962,
+    "observedFirstContentfulPaintAllFrames": 188,
+    "observedFirstContentfulPaintAllFramesTs": 185352324962,
+    "observedLargestContentfulPaint": 188,
+    "observedLargestContentfulPaintTs": 185352324962,
+    "observedLargestContentfulPaintAllFrames": 188,
+    "observedLargestContentfulPaintAllFramesTs": 185352324962,
+    "observedTraceEnd": 2529,
+    "observedTraceEndTs": 185354665713,
+    "observedLoad": 153,
+    "observedLoadTs": 185352290384,
+    "observedDomContentLoaded": 134,
+    "observedDomContentLoadedTs": 185352270818,
     "observedCumulativeLayoutShift": 0,
     "observedCumulativeLayoutShiftMainFrame": 0,
-    "observedFirstVisualChange": 166,
-    "observedFirstVisualChangeTs": 104825960489,
-    "observedLastVisualChange": 682,
-    "observedLastVisualChangeTs": 104826476489,
-    "observedSpeedIndex": 172,
-    "observedSpeedIndexTs": 104825966804
+    "observedFirstVisualChange": 188,
+    "observedFirstVisualChangeTs": 185352324947,
+    "observedLastVisualChange": 719,
+    "observedLastVisualChangeTs": 185352855947,
+    "observedSpeedIndex": 194,
+    "observedSpeedIndexTs": 185352331247
   },
   "issues": [
     [
@@ -52,12 +52,8 @@
       "Se han encontrado 25 recursos"
     ],
     [
-      "offscreen-images",
-      "Ahorro estimado de 6 KiB"
-    ],
-    [
       "render-blocking-resources",
-      "Ahorro estimado de 590 ms"
+      "Ahorro estimado de 570 ms"
     ],
     [
       "cache-insight",
@@ -77,7 +73,7 @@
     ],
     [
       "render-blocking-insight",
-      "Ahorro estimado de 590 ms"
+      "Ahorro estimado de 570 ms"
     ]
   ]
 }

@@ -1,6 +1,6 @@
 # Arquitectura, recursos y mantenimiento
 
-La [última auditoría](estabilidad/INFORME.md) recoge las mediciones de la versión actual. Las nuevas hojas y láminas se documentan en [Inventario](calidad/INVENTARIO-RECURSOS.md).
+La [última auditoría](calidad/INFORME-FINAL-V12.md) recoge las mediciones de la versión actual. Las nuevas hojas y láminas se documentan en [Inventario](calidad/INVENTARIO-RECURSOS.md).
 
 ## Construcción y lectura
 
@@ -20,6 +20,12 @@ Se mantiene JavaScript modular nativo, HTML, CSS y Canvas 2D. Las escenas tienen
 | `src/web/scenes.js`, `routes.js`, `navigation.js` | Coordenadas, restricciones del suelo, órdenes, marcha y cancelación. |
 | `src/web/demos.js`, `terminal.js` y `audio.js` | Ejercicios, comandos locales y música con efectos sintetizados en `partitura.js`. |
 
+## Lectura y movimiento en V12
+
+`home.js` coloca el artículo profesional antes del teatro. `etapa.css` reserva dos columnas desde 971 px y una columna en pantallas estrechas. `nav.js` mide la barra al redimensionar y al cambiar de estado. La altura del escenario se adapta al espacio disponible sin cortar el artículo. La lista de estaciones permanece después. `etapas.mjs` contrasta el párrafo con el cuerpo de la experiencia al entrar y tras estabilizarse. Mide el enlace antes de interactuar.
+
+`evidencias.js` declara el origen de cada vista. `reading.js` genera los enlaces nativos y `profile-map.js` mejora la consulta con un diálogo. `motion.js` comparte el estado de pausa mediante almacenamiento de sesión. `paisajes.js` coordina los dos lienzos con áreas de recorte y un reloj común. `cielo.js` comparte el dibujo de aves y nubes con `effects.js`. Las animaciones no intervienen en la colocación del texto ni en las coordenadas de navegación.
+
 ## Escenas y entradas
 
 Las composiciones panorámicas son 2 a 1. La capa de efectos trabaja en 960 × 480 y el plano transitable usa porcentajes. El personaje ocupa de 40 a 43 % de la altura virtual antes del margen interno. Los controles se separan del plano inferior. El encuadre es fijo. Todos los elementos se posicionan con respecto al mismo rectángulo de mundo, incluido el recorte móvil de portada. El puntero solo interviene al elegir el suelo o un control. Pausa y movimiento reducido permiten abrir una estación en el acto y dejan a EGA donde estaba.
@@ -36,7 +42,7 @@ El progreso usa `eg-trayectoria-v1` por origen y recupera claves de `eg-v10-desc
 
 ## Inventario y procedencia
 
-Los PNG ilustrados se crearon para este proyecto mediante la herramienta integrada de generación de imágenes. Se incluyen los [textos de generación](../arte/prompts.json). Se empleó Sharp para aislar, alinear, convertir y empaquetar recursos. No se atribuye licencia abierta ni exclusividad sobre esas ilustraciones. Los edificios y equipos son interpretaciones. Las seis fotografías se examinaron localmente. Para orientar el dibujo se describieron cabello, barba, lentes, silueta y vestuario, sin enviar fotografías. En etapas intermedias se empleó como referencia la primera hoja ilustrada. El aspecto histórico es interpretativo.
+Los siete [maestros individuales](calidad/INVENTARIO-RECURSOS.md) se componen en local con SVG y Sharp. Los PNG de base anteriores se crearon para este proyecto mediante la herramienta integrada de generación de imágenes. Se incluyen los [textos de generación](../arte/prompts.json). Se empleó Sharp para aislar, alinear, convertir y empaquetar recursos. No se atribuye licencia abierta ni exclusividad sobre esas ilustraciones. Los edificios y equipos son interpretaciones. Las seis fotografías se examinaron localmente. Para orientar el dibujo se describieron cabello, barba, lentes, silueta y vestuario, sin enviar fotografías. En etapas intermedias se empleó como referencia la primera hoja ilustrada. El aspecto histórico es interpretativo.
 
 | Original de trabajo | Distribución y uso |
 |---|---|

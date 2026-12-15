@@ -1,34 +1,26 @@
-# Recursos y procedencia · EGA
+# Recursos y procedencia · V12
 
-Fecha de revisión 13 de diciembre de 2026. La producción usa recursos locales. Los enlaces a servicios externos quedan a elección del visitante.
+14 de diciembre de 2026 · [Inventario de 33 referencias y 5 tomas adicionales](INVENTARIO-CAPTURAS-PROYECTOS.md) · [Acceso a las URL](enlaces-v12.txt)
 
-## Archivo y biblioteca
+## Arte y evidencia
 
-Ilustraciones originales generadas para el portafolio con ImageGen y exportadas con Sharp por [portadas.mjs](../../scripts/portadas.mjs). Las imágenes publicadas son interpretaciones con texto alternativo y la leyenda «Ilustración conceptual». No se reutilizaron logotipos de instituciones, fotografías, gráficos de juegos ni capturas externas. No se presume una licencia abierta de esos sitios. Las condiciones de uso del generador aplican a las nuevas ilustraciones, sin declaración de exclusividad. Las [consignas](../../arte/consignas.json) acompañan los originales.
+El [manifiesto](../../src/evidencias.js) enlaza el identificador de cada proyecto con sus tomas, maestro PNG de 1494 × 966, WebP de igual tamaño, procedencia, uso, texto alternativo y revisión. Las vistas de la interfaz son evidencia. Las portadas interpretan el proyecto y las demostraciones se ejecutan con datos de ejemplo.
 
-| Lámina | Destino en public/assets/archivo, de izquierda a derecha por filas |
-|---|---|
-| archivo1.png | hormigon, michis, tenders, certificates, simulator, register, rag, graph, control |
-| archivo3.png | creative, electoral, boleta, rural, cesantia, contingencia, sep, compras, biblioteca |
-| mar.png | detector, buceo, sup. Las tres escenas son conceptuales. SUP carecía de fotografía. |
+| Proyecto | Maestro | Decisión artística | Vistas |
+|---|---|---|---:|
+| Mapa RCC | [tenders](../../arte/portadas/tenders.png) | Chile longitudinal, filtros y red territorial | 2 |
+| Simulador RCC | [simulator](../../arte/portadas/simulator.png) | Rutas de evaluación, formularios y planos | 6 |
+| Certificados | [certificates](../../arte/portadas/certificates.png) | Flujo de acceso e inscripción y documento ilustrativo | 1 |
+| Cesantía | [cesantia](../../arte/portadas/cesantia.png) | Solicitud de suspensión sin el aviso superpuesto | 1 |
+| Contingencia | [contingencia](../../arte/portadas/contingencia.png) | Acceso al beneficio de rebaja y documentación | 1 |
+| Hormigón | [hormigon](../../arte/portadas/hormigon.png) | Protagonista, ribera y objetivo de la misión | 3 |
+| Joso y Antu | [michis](../../arte/portadas/michis.png) | Ambos gatos en la habitación y un salto de Joso | 4 |
 
-Las portadas se recortan a 498 × 322 y los paisajes se exportan a 940 px de ancho. Se descartó una primera propuesta de la segunda lámina por los números generados sobre los documentos. La ilustración de actividades acuáticas no acredita lugar, modalidad ni certificación.
+[Ilustrar](../../scripts/ilustrar.mjs) reconstruye estos siete originales con composición, dibujo vectorial y rasterización local a escala de píxel. Se emplearon fondos ilustrados existentes y elementos visibles de las vistas revisadas, incluidos gráficos de los juegos. [Portadas](../../scripts/portadas.mjs) lee los maestros individuales sin modificarlos. Si falta uno se interrumpe la exportación. Las láminas previas de ImageGen `archivo1.png` y `archivo3.png` siguen suministrando los otros diez casos y la biblioteca a 498 × 322. De `mar.png` solo se exportan la franja superior y la inferior a 1252 × 412 para detección de metales y SUP. Son escenas interpretativas. Las [consignas](../../arte/consignas.json) son contexto de producción.
 
-## Portadas públicas revisadas con Chromium
+Se conserva la atribución de interfaces, marcas y personajes a sus titulares. Se utiliza el material revisado para mostrar los proyectos de Exequiel. No se infiere permiso general de redistribución, exclusividad artística ni respaldo institucional. Las referencias originales no son una dependencia del proceso de exportación.
 
-[Prueba reproducible](../../scripts/enlaces.mjs). Navegación hasta la portada, espera para JavaScript y lectura de título y presencia de lienzos. Sin formularios, autenticación ni RUT. Se optó por ilustrar los siete casos para tener un lenguaje gráfico coherente y evitar reproducir marcas, pantallas de acceso o datos de los servicios. La fecha corresponde a la revisión, no al lanzamiento.
-
-| Caso | Resultado de acceso | Procedencia del contenido |
-|---|---|---|
-| [Hormigón](https://mopzaniarcc.pages.dev/) | 200, dos lienzos | Juego educativo y público destinatario declarados por el titular |
-| [Joso y Antu](https://juego-joso-antu.pages.dev/) | 200, tres lienzos | Juego personal según el titular |
-| [Mapa RCC](https://maparcc.mop.gob.cl/) | Tiempo agotado la primera vez y 200 al repetir | Consulta territorial de empresas y obras |
-| [Certificados](https://certificadosproveedores.mop.gob.cl/) | 200 | Inscripción, PDF y mecanismo de verificación |
-| [Simulador](https://simuladordeobrasrcc.mop.gob.cl/) | 200 | Modalidades de experiencia, capacidad y evaluación conjunta |
-| [Cesantía](https://cesantia.ingresa.cl/) | 200 | Solicitud de suspensión de pago |
-| [Contingencia](https://contingencia.ingresa.cl/) | 200 | Solicitud de rebaja de cuota bajo condiciones |
-
-No hay fechas de lanzamiento verificadas de los 17 casos. El archivo agrupa la participación por etapa profesional y usa orden editorial estable para desempatar. Los dos proyectos personales sin fecha se intercalan en el grupo inicial según el encargo editorial. Su fecha de referencia es nula. El orden tampoco asigna un año a los juegos. La selección profesional separada destaca los dos beneficios, Servel y el simulador. El mapa utiliza identificadores de proyecto. [Criterio curricular y discrepancia de Servel](../FUENTES.md).
+Los 17 casos se ordenan por período profesional de participación, con orden editorial estable dentro del grupo. Los personales sin fecha van al final. No se inventan fechas de lanzamiento. [Discrepancia de Servel](../FUENTES.md).
 
 ## Mundo, marca, audio y documentos
 
@@ -37,4 +29,4 @@ No hay fechas de lanzamiento verificadas de los 17 casos. El archivo agrupa la p
 - [Partitura](../../src/web/partitura.js). Composición electrónica original por síntesis local, sin muestras de terceros. Cuatro compases, 72 pulsos por minuto, estéreo a 24 kHz. El final de cada envolvente se mezcla con el principio del bucle. Una única fuente, filtro por escena y ganancia compartida con los efectos. No se distribuyen pistas comerciales.
 - Space Grotesk, IBM Plex Sans, IBM Plex Mono y Silkscreen proceden de Fontsource. Versiones fijadas en package-lock.json y licencias OFL incluidas en public/fonts. Playwright, axe, Prettier y Sharp son herramientas de desarrollo.
 - El PDF público autorizado conserva el SHA-256 DE6AA934BEF9C7A36DD680CA454F96F2E682A26029C4795817FE2B9A354BA4D8. Coincide con una copia de consulta. Se utiliza el ejemplar de public. Los demás documentos, las fotos y las fichas de experiencia quedan excluidos.
-- Las capturas en esta carpeta y en [pruebas](../pruebas/) provienen de la aplicación servida por HTTP local con Playwright. Las de nombre antes corresponden a la base 52a49ba. Ninguna es una imagen de producción de un tercero.
+- [Capturas](capturas/) y [grabación](../pruebas/navegacion.webm) documentan pruebas locales. Los archivos `antes-<ancho>-<etapa>` corresponden al punto de partida 86f34a9. Los prefijados con `v12-` muestran la revisión actual.

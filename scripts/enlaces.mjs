@@ -1,3 +1,4 @@
+import { profile } from "../src/profile.js";
 import { browser } from "./chromium.mjs";
 const b = await browser();
 const urls = [
@@ -6,8 +7,11 @@ const urls = [
   "https://maparcc.mop.gob.cl/",
   "https://certificadosproveedores.mop.gob.cl/",
   "https://simuladordeobrasrcc.mop.gob.cl/",
+  "https://simuladordeobrasrcc.mop.gob.cl/Simulador/Crear?modo=obras",
+  "https://simuladordeobrasrcc.mop.gob.cl/Simulador/Capacidad",
   "https://cesantia.ingresa.cl/",
   "https://contingencia.ingresa.cl/",
+  profile.linkedin,
 ];
 for (const url of urls) {
   const p = await b.newPage();

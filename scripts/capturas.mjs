@@ -18,7 +18,7 @@ const snap = async (n) => {
     n,
     await p.evaluate(() =>
       Object.fromEntries(
-        [".timeline", "#place", "#shortcuts p", "#shortcuts a", "#person"].map(
+        [".timeline", "#place", "#brief p", "#brief a", "#person"].map(
           (sel) => {
             let rect = document.querySelector(sel)?.getBoundingClientRect();
             return [sel, rect && [Math.round(rect.y), Math.round(rect.bottom)]];
@@ -40,6 +40,7 @@ for (let [width, height] of [
   await p.click('[data-room="4"]');
   await p.waitForSelector("#place");
   await snap("mop" + width);
+  if (await p.isVisible("#verZona")) await p.click("#verZona");
   await p.click(".spot[data-id]");
   await p.waitForSelector(".restart");
   await snap("demo" + width);

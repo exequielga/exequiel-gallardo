@@ -533,6 +533,7 @@ try {
             nodes.every((n) => getComputedStyle(n).opacity === "1"),
         ),
     );
+    if (await page.isVisible("#verZona")) await page.tap("#verZona");
     await page.tap(".spot[data-id]:first-child");
     await page.waitForSelector("dialog[open]");
     await page.tap(".expediente summary");

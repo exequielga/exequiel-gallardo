@@ -15,6 +15,9 @@ import assert from "node:assert/strict";
 const flags = [];
 try {
   for (let [width, height] of [
+    [1920, 1080],
+    [1440, 900],
+    [1024, 768],
     [1366, 768],
     [1280, 720],
     [768, 1024],
@@ -29,6 +32,7 @@ try {
     for (let i = 0; i < 5; i++) {
       await p.click('[data-room="' + i + '"]');
       await p.waitForSelector("#person.ready");
+      if (await p.isVisible("#verZona")) await p.click("#verZona");
       const results = await p.evaluate(async () => {
         const violations = (
           await axe.run(document, {
@@ -44,6 +48,7 @@ try {
         rects.forEach((r, i) => {
           const n = list[i];
           if (!r.width) return;
+          const inTools = !!n.closest(".tools");
           const b = n.closest("button");
           if (
             n.matches("span") &&
@@ -55,8 +60,9 @@ try {
             r.left < 0 ||
             r.right > innerWidth ||
             r.top < 0 ||
-            r.bottom >
-              document.querySelector(".timeline").getBoundingClientRect().top
+            (!inTools &&
+              r.bottom >
+                document.querySelector(".timeline").getBoundingClientRect().top)
           )
             obs.push([n.innerText, r.toJSON()]);
           for (let j = 0; j < i; j++) {
@@ -73,6 +79,24 @@ try {
         });
         return { obs, violations };
       });
+      if (await p.locator(".tools .chat").count()) {
+        await p.focus(".tools .chat");
+        await p.waitForTimeout(40);
+        assert.ok(
+          await p.locator(".tools .chat").evaluate((n) => {
+            const r = n.getBoundingClientRect();
+            return (
+              r.top >= 0 &&
+              r.bottom <=
+                document.querySelector(".timeline").getBoundingClientRect()
+                  .top &&
+              document
+                .elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)
+                ?.closest("button") === n
+            );
+          }),
+        );
+      }
       flags.push({ width, stage: i + 1, ...results });
       if (results.obs.length || results.violations.length)
         console.log(JSON.stringify(flags.at(-1)));

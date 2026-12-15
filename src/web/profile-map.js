@@ -41,8 +41,5 @@ buttons.forEach(
     }),
 );
 select.onchange = () => choose(buttons[0]);
-const observer = new IntersectionObserver((items) =>
-  items.forEach((e) => e.target.classList.toggle("live", e.isIntersecting)),
-);
-document.querySelectorAll(".paisaje").forEach((el) => observer.observe(el));
 window.addEventListener("pageshow", filter);
+import "./paisajes.js";

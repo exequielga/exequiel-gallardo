@@ -26,6 +26,8 @@ for (const [name, engine, file] of [
     p.on("pageerror", (e) => row.errors.push(e.message));
     p.setDefaultTimeout(8000);
     for (const [width, height] of [
+      [1024, 768],
+      [1280, 720],
       [1366, 768],
       [1440, 900],
       [1920, 1080],
@@ -45,6 +47,7 @@ for (const [name, engine, file] of [
       }));
       assert.equal(state.overflow, 0);
       assert.ok(state.cta < state.rail);
+      if (await p.isVisible("#verZona")) await p.click("#verZona");
       await p.click(".spot[data-id]");
       await p.waitForSelector(".restart");
       await p.keyboard.press("Escape");

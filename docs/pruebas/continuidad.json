@@ -17,11 +17,6 @@
       "status": 200
     },
     {
-      "path": "/casos/michis.html",
-      "width": 320,
-      "status": 200
-    },
-    {
       "path": "/casos/tenders.html",
       "width": 320,
       "status": 200
@@ -57,11 +52,6 @@
       "status": 200
     },
     {
-      "path": "/casos/creative.html",
-      "width": 320,
-      "status": 200
-    },
-    {
       "path": "/casos/electoral.html",
       "width": 320,
       "status": 200
@@ -93,6 +83,16 @@
     },
     {
       "path": "/casos/compras.html",
+      "width": 320,
+      "status": 200
+    },
+    {
+      "path": "/casos/michis.html",
+      "width": 320,
+      "status": 200
+    },
+    {
+      "path": "/casos/creative.html",
       "width": 320,
       "status": 200
     }

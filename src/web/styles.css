@@ -1036,3 +1036,7 @@ body:is(.paused, .away, :has(dialog[open])) #world:before {
     font-size: 26px;
   }
 }
+body:is(.paired-stop, .paused) *,
+body:has(dialog[open]) [data-luz] {
+  animation-play-state: paused !important;
+}

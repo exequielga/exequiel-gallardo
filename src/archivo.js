@@ -13,10 +13,10 @@ export const juegos = [
     role: "Trabajé en una experiencia lúdica para explicar qué hace el Registro de Contratistas y Consultores.",
     team: "El juego se plantea como apoyo para quienes acompañan las visitas guiadas.",
     approach:
-      "Presentar el Registro a través de un juego de recorrido e infraestructura.",
+      "Convertir los requisitos del Registro en objetos que se recogen durante una partida, con una explicación previa y una meta de tiempo.",
     value:
       "Que las familias puedan conversar sobre el trabajo del Registro a partir de lo que exploran.",
-    tech: ["Desarrollo interactivo", "Juego web"],
+    tech: ["Desarrollo interactivo", "Gamificación", "Juego web"],
   },
   {
     id: "michis",
@@ -32,31 +32,36 @@ export const juegos = [
     role: "Desarrollé un juego web de plataformas en torno a Joso y Antu.",
     team: "Es parte de mi trabajo creativo independiente.",
     approach:
-      "Combinar los saltos entre plataformas con una historia entre hermanos.",
+      "Programar los rebotes y el desplazamiento entre plataformas. Usé animación y efectos visuales para que se entienda el salto de cada gato.",
     value: "Ofrecer una experiencia de juego breve y cercana.",
-    tech: ["Videojuegos web", "Diseño de interacción"],
+    tech: [
+      "Videojuegos web",
+      "Diseño de interacción",
+      "Animación",
+      "Dirección artística",
+    ],
   },
 ];
 const catalogo = {
   hormigon: [
     "Hijos de funcionarios y familias que visitan el MOP.",
-    "Un pequeño personaje con casco cruza un puente entre montañas.",
+    "Hormigón recoge requisitos junto al río, con las obras y la cordillera al fondo.",
   ],
   michis: [
     "Personas que disfrutan de los juegos de plataformas.",
-    "Dos gatos saltan entre plataformas bajo la luna.",
+    "Joso y Antu en su habitación junto a una partida de salto entre plataformas.",
   ],
   tenders: [
     "Contratistas, consultores y personas que buscan información territorial.",
-    "Mapa conceptual de Chile con marcadores de ubicación.",
+    "Mapa longitudinal de Chile junto a consultas por territorio, licitaciones y directorio del Registro.",
   ],
   certificates: [
     "Empresas y personas que necesitan acreditar una inscripción.",
-    "Documento ilustrativo con una marca de verificación.",
+    "Flujo de ingreso y selección de inscripción con un PDF de muestra sin validez.",
   ],
   simulator: [
     "Personas interesadas en los requisitos del Registro de Contratistas.",
-    "Maqueta de un puente sobre planos junto a un casco.",
+    "Selección de experiencia en obras y capacidad económica sobre planos de ingeniería.",
   ],
   register: [
     "Unidades del Registro que intervienen en las solicitudes.",
@@ -92,11 +97,11 @@ const catalogo = {
   ],
   cesantia: [
     "Personas con crédito CAE en situación de cesantía o desempleo.",
-    "Sobre con antecedentes y reloj de arena frente a una ventana.",
+    "Portátil con el acceso a la suspensión de pago del CAE junto a documentos y un reloj de arena.",
   ],
   contingencia: [
     "Personas que pagan el CAE y desean consultar una rebaja de cuota.",
-    "Monedas y calculadora sobre una mesa.",
+    "Postulación a la rebaja al 10 % de la renta con instructivos y acceso a la plataforma.",
   ],
   sep: [
     "Equipos que trabajan en evaluación educativa.",
@@ -107,6 +112,7 @@ const catalogo = {
     "Bodega de insumos con una faena minera al fondo.",
   ],
 };
+export const alternativa = (id) => catalogo[id][1];
 export const orden = Object.keys(catalogo);
 export function clasificar(p, career) {
   const job = career[5 - p.stage];
@@ -124,4 +130,4 @@ export function clasificar(p, career) {
   };
 }
 export const comparar = (a, b) =>
-  (b.stage || 5) - (a.stage || 5) || a.ordenEditorial - b.ordenEditorial;
+  b.stage - a.stage || a.ordenEditorial - b.ordenEditorial;

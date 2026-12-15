@@ -38,7 +38,18 @@ async function shot(p, name, fullPage = false) {
     true,
     name,
   );
-  await p.screenshot({ path: base + name + ".png", fullPage });
+  const frame = await p.screenshot({ fullPage });
+  // Un visor o el indexador de Windows puede retener brevemente el PNG anterior.
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await writeFile(base + name + ".png", frame);
+      return;
+    } catch (error) {
+      if (!["UNKNOWN", "EPERM", "EBUSY"].includes(error.code) || attempt >= 4)
+        throw error;
+      await new Promise((resolve) => setTimeout(resolve, 150 * 2 ** attempt));
+    }
+  }
 }
 async function axe(p, name) {
   await p.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
@@ -366,6 +377,7 @@ try {
     await shot(m, "inicio" + w);
     await m.tap("#explore");
     await shot(m, "ufro" + w);
+    if (await m.isVisible("#verZona")) await m.tap("#verZona");
     await m.tap('[data-id="software"]');
     await m.tap(".demo .actions button:nth-child(3)");
     await shot(m, "flujo" + w);

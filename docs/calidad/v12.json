@@ -1,0 +1,504 @@
+{
+  "covers": [
+    "tenders",
+    "simulator",
+    "certificates",
+    "cesantia",
+    "contingencia",
+    "hormigon",
+    "michis"
+  ],
+  "links": [
+    "/assets/evidencias/tenders/1.webp",
+    "/assets/evidencias/tenders/2.webp",
+    "/assets/evidencias/simulator/1.webp",
+    "/assets/evidencias/simulator/2.webp",
+    "/assets/evidencias/simulator/3.webp",
+    "/assets/evidencias/simulator/4.webp",
+    "/assets/evidencias/simulator/5.webp",
+    "/assets/evidencias/simulator/6.webp",
+    "/assets/evidencias/certificates/1.webp",
+    "/assets/evidencias/cesantia/1.webp",
+    "/assets/evidencias/contingencia/1.webp",
+    "/assets/evidencias/hormigon/1.webp",
+    "/assets/evidencias/hormigon/2.webp",
+    "/assets/evidencias/hormigon/3.webp",
+    "/assets/evidencias/michis/1.webp",
+    "/assets/evidencias/michis/2.webp",
+    "/assets/evidencias/michis/tutorial.webp",
+    "/assets/evidencias/michis/3.webp"
+  ],
+  "sea": [
+    [
+      {
+        "clouds": [
+          1968,
+          3009219072
+        ],
+        "waves": [
+          13599,
+          4098191493
+        ],
+        "person": [
+          0,
+          0
+        ],
+        "horizon": [
+          0,
+          0
+        ]
+      },
+      {
+        "clouds": [
+          1405,
+          2228843426
+        ],
+        "waves": [
+          3733,
+          392586380
+        ],
+        "person": [
+          0,
+          0
+        ],
+        "horizon": [
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      {
+        "clouds": [
+          1976,
+          2178296448
+        ],
+        "waves": [
+          13650,
+          3357553916
+        ],
+        "person": [
+          0,
+          0
+        ],
+        "horizon": [
+          0,
+          0
+        ]
+      },
+      {
+        "clouds": [
+          1424,
+          2616449145
+        ],
+        "waves": [
+          3662,
+          733725670
+        ],
+        "person": [
+          0,
+          0
+        ],
+        "horizon": [
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      {
+        "clouds": [
+          1988,
+          260611648
+        ],
+        "waves": [
+          12036,
+          1015867791
+        ],
+        "person": [
+          0,
+          0
+        ],
+        "horizon": [
+          0,
+          0
+        ]
+      },
+      {
+        "clouds": [
+          1422,
+          3090005598
+        ],
+        "waves": [
+          3688,
+          3137885686
+        ],
+        "person": [
+          0,
+          0
+        ],
+        "horizon": [
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      {
+        "clouds": [
+          2000,
+          2983511552
+        ],
+        "waves": [
+          13108,
+          3435393449
+        ],
+        "person": [
+          0,
+          0
+        ],
+        "horizon": [
+          0,
+          0
+        ]
+      },
+      {
+        "clouds": [
+          1441,
+          2330546308
+        ],
+        "waves": [
+          3627,
+          2134874116
+        ],
+        "person": [
+          0,
+          0
+        ],
+        "horizon": [
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      {
+        "clouds": [
+          2030,
+          3870708674
+        ],
+        "waves": [
+          13530,
+          1561514623
+        ],
+        "person": [
+          0,
+          0
+        ],
+        "horizon": [
+          0,
+          0
+        ]
+      },
+      {
+        "clouds": [
+          1474,
+          3994859841
+        ],
+        "waves": [
+          3737,
+          1953416892
+        ],
+        "person": [
+          0,
+          0
+        ],
+        "horizon": [
+          0,
+          0
+        ]
+      }
+    ]
+  ],
+  "reflow": [
+    {
+      "width": 683,
+      "height": 384,
+      "i": 1,
+      "overflow": 0,
+      "place": 120,
+      "body": "En mi primer trabajo profesional desarrollé software para proyectos de educación y gestión. Participé en sistemas para evaluaciones SEP y en el seguimiento de compras para Codelco. Analicé requerimientos, diseñé componentes y trabajé con Java, PHP y .NET.",
+      "end": 385.3125,
+      "start": 503.265625,
+      "bar": 318
+    },
+    {
+      "width": 683,
+      "height": 384,
+      "i": 2,
+      "overflow": 0,
+      "place": 120,
+      "body": "Durante ocho años coordiné equipos técnicos, áreas usuarias y proveedores, desde el análisis hasta las pruebas y el despliegue. Gestioné entregables, licencias, plazos, presupuestos y riesgos. Participé desde el origen en la concepción de las plataformas de cesantía y contingencia y fui su encargado técnico junto con profesionales de otras áreas.",
+      "end": 408.671875,
+      "start": 526.625,
+      "bar": 318
+    },
+    {
+      "width": 683,
+      "height": 384,
+      "i": 3,
+      "overflow": 0,
+      "place": 120,
+      "body": "Evalué alternativas y diseñé soluciones para empresas y particulares. Trabajé en una solución de boleta electrónica con equipos POS móviles y diseñé e implementé una red inalámbrica para una piscicultura rural.",
+      "end": 361.953125,
+      "start": 479.90625,
+      "bar": 318
+    },
+    {
+      "width": 683,
+      "height": 384,
+      "i": 4,
+      "overflow": 0,
+      "place": 120,
+      "body": "Gestioné información de un padrón nacional de aproximadamente 17 millones de registros y su historial. Implementé procesos ETL e interoperabilidad con otros organismos públicos, con validaciones y trazabilidad para cientos de miles de transacciones. Preparé información para auditorías y apoyé la operación previa a elecciones.",
+      "end": 408.671875,
+      "start": 526.625,
+      "bar": 318
+    },
+    {
+      "width": 683,
+      "height": 384,
+      "i": 5,
+      "overflow": 0,
+      "place": 120,
+      "body": "Lidero el control interno y la mejora continua en el Registro. Coordino con distintas unidades la gestión de riesgos, el seguimiento de indicadores y la modernización de procesos. Trabajo en automatización, integración, gobernanza de datos, seguridad e iniciativas de inteligencia artificial.",
+      "end": 385.3125,
+      "start": 503.265625,
+      "bar": 318
+    },
+    {
+      "width": 640,
+      "height": 360,
+      "i": 1,
+      "overflow": 0,
+      "place": 110,
+      "body": "En mi primer trabajo profesional desarrollé software para proyectos de educación y gestión. Participé en sistemas para evaluaciones SEP y en el seguimiento de compras para Codelco. Analicé requerimientos, diseñé componentes y trabajé con Java, PHP y .NET.",
+      "end": 368.15625,
+      "start": 478.109375,
+      "bar": 294
+    },
+    {
+      "width": 640,
+      "height": 360,
+      "i": 2,
+      "overflow": 0,
+      "place": 110,
+      "body": "Durante ocho años coordiné equipos técnicos, áreas usuarias y proveedores, desde el análisis hasta las pruebas y el despliegue. Gestioné entregables, licencias, plazos, presupuestos y riesgos. Participé desde el origen en la concepción de las plataformas de cesantía y contingencia y fui su encargado técnico junto con profesionales de otras áreas.",
+      "end": 391.515625,
+      "start": 501.46875,
+      "bar": 294
+    },
+    {
+      "width": 640,
+      "height": 360,
+      "i": 3,
+      "overflow": 0,
+      "place": 110,
+      "body": "Evalué alternativas y diseñé soluciones para empresas y particulares. Trabajé en una solución de boleta electrónica con equipos POS móviles y diseñé e implementé una red inalámbrica para una piscicultura rural.",
+      "end": 344.796875,
+      "start": 454.75,
+      "bar": 294
+    },
+    {
+      "width": 640,
+      "height": 360,
+      "i": 4,
+      "overflow": 0,
+      "place": 110,
+      "body": "Gestioné información de un padrón nacional de aproximadamente 17 millones de registros y su historial. Implementé procesos ETL e interoperabilidad con otros organismos públicos, con validaciones y trazabilidad para cientos de miles de transacciones. Preparé información para auditorías y apoyé la operación previa a elecciones.",
+      "end": 391.515625,
+      "start": 501.46875,
+      "bar": 294
+    },
+    {
+      "width": 640,
+      "height": 360,
+      "i": 5,
+      "overflow": 0,
+      "place": 110,
+      "body": "Lidero el control interno y la mejora continua en el Registro. Coordino con distintas unidades la gestión de riesgos, el seguimiento de indicadores y la modernización de procesos. Trabajo en automatización, integración, gobernanza de datos, seguridad e iniciativas de inteligencia artificial.",
+      "end": 368.15625,
+      "start": 478.109375,
+      "bar": 294
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "i": 1,
+      "overflow": 0,
+      "place": 120,
+      "body": "En mi primer trabajo profesional desarrollé software para proyectos de educación y gestión. Participé en sistemas para evaluaciones SEP y en el seguimiento de compras para Codelco. Analicé requerimientos, diseñé componentes y trabajé con Java, PHP y .NET.",
+      "end": 390.328125,
+      "start": 508.28125,
+      "bar": 324
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "i": 2,
+      "overflow": 0,
+      "place": 120,
+      "body": "Durante ocho años coordiné equipos técnicos, áreas usuarias y proveedores, desde el análisis hasta las pruebas y el despliegue. Gestioné entregables, licencias, plazos, presupuestos y riesgos. Participé desde el origen en la concepción de las plataformas de cesantía y contingencia y fui su encargado técnico junto con profesionales de otras áreas.",
+      "end": 413.6875,
+      "start": 531.640625,
+      "bar": 324
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "i": 3,
+      "overflow": 0,
+      "place": 120,
+      "body": "Evalué alternativas y diseñé soluciones para empresas y particulares. Trabajé en una solución de boleta electrónica con equipos POS móviles y diseñé e implementé una red inalámbrica para una piscicultura rural.",
+      "end": 366.96875,
+      "start": 484.921875,
+      "bar": 324
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "i": 4,
+      "overflow": 0,
+      "place": 120,
+      "body": "Gestioné información de un padrón nacional de aproximadamente 17 millones de registros y su historial. Implementé procesos ETL e interoperabilidad con otros organismos públicos, con validaciones y trazabilidad para cientos de miles de transacciones. Preparé información para auditorías y apoyé la operación previa a elecciones.",
+      "end": 413.6875,
+      "start": 531.640625,
+      "bar": 324
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "i": 5,
+      "overflow": 0,
+      "place": 120,
+      "body": "Lidero el control interno y la mejora continua en el Registro. Coordino con distintas unidades la gestión de riesgos, el seguimiento de indicadores y la modernización de procesos. Trabajo en automatización, integración, gobernanza de datos, seguridad e iniciativas de inteligencia artificial.",
+      "end": 390.328125,
+      "start": 508.28125,
+      "bar": 324
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "i": 1,
+      "overflow": 0,
+      "place": 110,
+      "body": "En mi primer trabajo profesional desarrollé software para proyectos de educación y gestión. Participé en sistemas para evaluaciones SEP y en el seguimiento de compras para Codelco. Analicé requerimientos, diseñé componentes y trabajé con Java, PHP y .NET.",
+      "end": 485.5625,
+      "start": 639.5625,
+      "bar": 574
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "i": 2,
+      "overflow": 0,
+      "place": 110,
+      "body": "Durante ocho años coordiné equipos técnicos, áreas usuarias y proveedores, desde el análisis hasta las pruebas y el despliegue. Gestioné entregables, licencias, plazos, presupuestos y riesgos. Participé desde el origen en la concepción de las plataformas de cesantía y contingencia y fui su encargado técnico junto con profesionales de otras áreas.",
+      "end": 506.609375,
+      "start": 660.609375,
+      "bar": 574
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "i": 3,
+      "overflow": 0,
+      "place": 110,
+      "body": "Evalué alternativas y diseñé soluciones para empresas y particulares. Trabajé en una solución de boleta electrónica con equipos POS móviles y diseñé e implementé una red inalámbrica para una piscicultura rural.",
+      "end": 455.078125,
+      "start": 609.078125,
+      "bar": 574
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "i": 4,
+      "overflow": 0,
+      "place": 110,
+      "body": "Gestioné información de un padrón nacional de aproximadamente 17 millones de registros y su historial. Implementé procesos ETL e interoperabilidad con otros organismos públicos, con validaciones y trazabilidad para cientos de miles de transacciones. Preparé información para auditorías y apoyé la operación previa a elecciones.",
+      "end": 504.203125,
+      "start": 658.203125,
+      "bar": 574
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "i": 5,
+      "overflow": 0,
+      "place": 110,
+      "body": "Lidero el control interno y la mejora continua en el Registro. Coordino con distintas unidades la gestión de riesgos, el seguimiento de indicadores y la modernización de procesos. Trabajo en automatización, integración, gobernanza de datos, seguridad e iniciativas de inteligencia artificial.",
+      "end": 506.515625,
+      "start": 660.515625,
+      "bar": 574
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "i": 1,
+      "overflow": 0,
+      "place": 110,
+      "body": "En mi primer trabajo profesional desarrollé software para proyectos de educación y gestión. Participé en sistemas para evaluaciones SEP y en el seguimiento de compras para Codelco. Analicé requerimientos, diseñé componentes y trabajé con Java, PHP y .NET.",
+      "end": 438.84375,
+      "start": 500.84375,
+      "bar": 728
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "i": 2,
+      "overflow": 0,
+      "place": 110,
+      "body": "Durante ocho años coordiné equipos técnicos, áreas usuarias y proveedores, desde el análisis hasta las pruebas y el despliegue. Gestioné entregables, licencias, plazos, presupuestos y riesgos. Participé desde el origen en la concepción de las plataformas de cesantía y contingencia y fui su encargado técnico junto con profesionales de otras áreas.",
+      "end": 459.890625,
+      "start": 521.890625,
+      "bar": 728
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "i": 3,
+      "overflow": 0,
+      "place": 110,
+      "body": "Evalué alternativas y diseñé soluciones para empresas y particulares. Trabajé en una solución de boleta electrónica con equipos POS móviles y diseñé e implementé una red inalámbrica para una piscicultura rural.",
+      "end": 410.765625,
+      "start": 472.765625,
+      "bar": 728
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "i": 4,
+      "overflow": 0,
+      "place": 110,
+      "body": "Gestioné información de un padrón nacional de aproximadamente 17 millones de registros y su historial. Implementé procesos ETL e interoperabilidad con otros organismos públicos, con validaciones y trazabilidad para cientos de miles de transacciones. Preparé información para auditorías y apoyé la operación previa a elecciones.",
+      "end": 480.84375,
+      "start": 544.796875,
+      "bar": 728
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "i": 5,
+      "overflow": 0,
+      "place": 110,
+      "body": "Lidero el control interno y la mejora continua en el Registro. Coordino con distintas unidades la gestión de riesgos, el seguimiento de indicadores y la modernización de procesos. Trabajo en automatización, integración, gobernanza de datos, seguridad e iniciativas de inteligencia artificial.",
+      "end": 457.484375,
+      "start": 519.484375,
+      "bar": 728
+    }
+  ],
+  "errors": [],
+  "public/": 101,
+  "dist/": 144,
+  "privateHashes": 26
+}

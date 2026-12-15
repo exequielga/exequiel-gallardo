@@ -140,7 +140,7 @@ function door(direction, then, destination = (room + direction + 5) % 5) {
 function goObject(i, inGuide = false, trigger) {
   cancel("otro objeto");
   readingPosition = trigger ? scrollY : undefined;
-  if (trigger || inGuide) revealFloor();
+  revealFloor();
   const button = all(".spot[data-id]")[i];
   guided = inGuide;
   if (guided) {
@@ -164,7 +164,7 @@ function guide(n) {
   guided = true;
   const index = Math.floor(n / 3);
   const next = () => goObject(n % 3, true);
-  if (room !== index) revealFloor();
+  revealFloor();
   if (room !== index) {
     $("#guide").classList.add("busy");
     $("#guide").lastChild.textContent = " Pausar guía";
@@ -199,8 +199,14 @@ $("[data-map]").onclick = () => {
   cancel("mapa");
   openMap();
 };
-$("#previous").onclick = () => door(-1);
-$("#next").onclick = () => door(1);
+$("#previous").onclick = () => {
+  revealFloor();
+  door(-1);
+};
+$("#next").onclick = () => {
+  revealFloor();
+  door(1);
+};
 async function terminalPanel() {
   const id = ++pending;
   const { terminal } = await import("./terminal.js");
@@ -351,7 +357,12 @@ function change(i, focus = true, record = true, reading = 0) {
     $("#dates").textContent = job.period;
     $("#place").textContent = rooms[i].place;
     $("#role").textContent = job.role;
-    $("#brief p").textContent = job.summary;
+    $("#brief p").textContent = job.body;
+    $("#related").innerHTML = projects
+      .filter((p) => p.stage === i + 1)
+      .slice(0, 2)
+      .map((p) => `<a href="/casos/${p.id}.html">${p.title} ↗</a>`)
+      .join("");
     $("#brief a").href = "/perfil.html#etapa-" + (i + 1);
   }
   rail.forEach((a, n) =>
@@ -374,7 +385,7 @@ function change(i, focus = true, record = true, reading = 0) {
     a.className = "spot";
     a.style.left = x + "%";
     a.style.top = y + "%";
-    a.style.setProperty("--spot-y", y + "%");
+
     a.dataset.x = x;
     if (quiet) a.setAttribute("aria-label", label);
     a.innerHTML = `<b aria-hidden="true"></b><span>${label}</span>`;
@@ -436,7 +447,7 @@ function change(i, focus = true, record = true, reading = 0) {
   const shortcuts = $("#shortcuts");
   shortcuts.replaceChildren();
   if (playing) {
-    shortcuts.innerHTML = `<div><span class="mono">Mi aporte · ${rooms[i].year}</span><p>${job.body}</p><a href="/perfil.html#etapa-${i + 1}">Ver experiencia y proyectos ↗</a></div><div id="lista"><span class="mono">Estaciones</span></div>`;
+    shortcuts.innerHTML = `<div id="lista"><span class="mono">Estaciones</span></div>`;
     rooms[i].objects.forEach((o, index) => {
       const b = document.createElement("button");
       b.textContent = o.title;
@@ -444,6 +455,7 @@ function change(i, focus = true, record = true, reading = 0) {
       $("#lista").append(b);
     });
   }
+  document.dispatchEvent(new Event("ega:stage"));
   scene(c, i + 1);
   update();
   if (playing) import("./demos.js").catch(() => {});
